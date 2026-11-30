@@ -266,6 +266,20 @@ top changes it by less than 0.01. The fit leaves about half of the
 variance unexplained at every point. The swaps in section 6 point the same
 way: $T = 3.3$ and $2.5$ add nothing to the answer.
 
+The same patching test with each period set, on the same held-out numbers and
+prompts (`helix_patching_periods/`, `scripts/helix_periods_analysis.py`),
+points 0 to 11:
+
+| Periods (with the line) | Share of the real vector's effect, $a$ | $b$ |
+|---|---|---|
+| $T = 100, 10, 5, 2$ | 0.69 to 0.74 | 0.69 to 0.74 |
+| $T = 100, 50, 10, 5, 2$ | 0.94 to 0.98 | 0.93 to 0.98 |
+| all 7 | 0.95 to 0.98 | 0.93 to 0.98 |
+
+The 4-period run reproduces the result above. Adding $T = 50$ raises the share
+from about 0.72 to 0.97; $T = 3.3$ and $2.5$ add nothing. The helix explains
+about half of the vector's variance but almost all of its effect on the answer.
+
 ## 6. Q2: which circles each pathway uses
 
 **Swap.** On the operand's token, at every point from the embedding to after
@@ -364,10 +378,11 @@ relies on when they agree is not tested here.
 
 | | This model | Their GPT-J (from their Table 1) |
 |---|---|---|
-| Helix patched into $a' + b$, share of the real vector | about 0.69 to 0.74 (held-out numbers) | about 0.86 |
-| Weakest point | the embedding (0.69) | layer 0's input |
+| Helix patched into $a' + b$, share of the real vector, their periods ($T = 2, 5, 10, 100$) | 0.69 to 0.74 | about 0.86 |
+| Same, with $T = 50$ added | 0.93 to 0.98 | not reported |
+| Weakest point | the embedding | layer 0's input |
 
-The same periods appear ($T = 2, 5, 10, 100$, here also 50). Patching vectors
+All shares are on held-out numbers. The same periods appear ($T = 2, 5, 10, 100$), and this model also uses $T = 50$. Patching vectors
 built from only part of the helix (post hoc): all circles 0.98 to 1.00 of the
 real vector's effect, fast part 0.36 to 0.51, slow part 0.41 to 0.44, single
 periods 0.06 to 0.44. These fits include the patched numbers, so they are
