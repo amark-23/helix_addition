@@ -1,0 +1,8 @@
+{
+  "layer": 15,
+  "numbers": "0-999",
+  "n_random": 200,
+  "seed": 0,
+  "random pool": "layer-15 features labeled unclear",
+  "measure": "decoder vector * final norm weight @ unembedding of the number tokens"
+}

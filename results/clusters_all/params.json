@@ -1,0 +1,15 @@
+{
+  "labels": "results/feature_labels",
+  "activations": "results/eq_activations",
+  "representation": "spectrum",
+  "settings": [
+    "kmeans 4",
+    "kmeans 6",
+    "kmeans 8",
+    "kmeans 12",
+    "kmeans 16",
+    "hdbscan"
+  ],
+  "n_components": 30,
+  "seed": 0
+}

@@ -153,3 +153,57 @@ def run_tens(model, pairs=None, folder=TENS_FOLDER, n_random=N_RANDOM):
         run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
         if k % 25 == 0:
             print(k, "of", len(todo), name)
+
+
+# ---- groups from the spectrum clustering: the pathways with their unclear neighbours ----
+
+CLUSTER_FOLDER = Path("results/q1_cluster_runs")
+CLUSTER_SETTING = "kmeans 8"
+CLUSTER_GROUPS = ["units neighbours", "tens neighbours", "units+", "tens+"]
+
+
+def neighbours(category, path="results/clusters_all/data.csv", setting=CLUSTER_SETTING):
+    """Unclear features in the cluster that holds most of a known pathway (units or tens)."""
+    df = pd.read_csv(path)
+    c = df[df["category"] == category][setting].mode()[0]
+    return df[(df[setting] == c) & (df["category"] == "unclear")][["layer", "feature"]].reset_index(drop=True)
+
+
+def cluster_plan(labels=None, n_random=N_RANDOM):
+    """The unclear neighbours alone, and each pathway together with them, each with n_random
+    layer-matched random groups of its own size.
+    units = last digit; tens = magnitude + comparison + mixed family."""
+    labels = load_labels() if labels is None else labels
+    units = supernode(labels, "last digit")
+    tens = pd.concat([supernode(labels, f) for f in ["magnitude", "comparison", "mixed"]]).drop_duplicates()
+    un, tn = neighbours("units"), neighbours("tens")
+    runs = {"units neighbours": un, "tens neighbours": tn,
+            "units+": pd.concat([units, un]).drop_duplicates().reset_index(drop=True),
+            "tens+": pd.concat([tens, tn]).drop_duplicates().reset_index(drop=True)}
+    for i, name in enumerate(CLUSTER_GROUPS):
+        for k in range(n_random):
+            runs[f"random | {name} | {k:03d}"] = random_group(labels, runs[name], seed=60_000 + 1000 * i + k)
+    return runs
+
+
+def run_clusters(model, pairs=None, folder=CLUSTER_FOLDER, n_random=N_RANDOM):
+    """Every run of cluster_plan() not saved yet (resumable). Watches the last-digit and magnitude supernodes."""
+    from helixadd import intervene
+
+    labels = load_labels()
+    runs = cluster_plan(labels, n_random)
+    pairs = eval_pairs() if pairs is None else pairs
+    (folder / "runs").mkdir(parents=True, exist_ok=True)
+    (folder / "params.json").write_text(json.dumps({
+        "groups": CLUSTER_GROUPS, "n_random": n_random, "n_eval": len(pairs), "position": intervene.EQ, "value": 0.0,
+        "labels": "results/feature_labels", "clusters": "results/clusters_all", "setting": CLUSTER_SETTING,
+        "units": "last digit", "tens": "magnitude + comparison + mixed family"}, indent=2))
+    pd.DataFrame([(n, len(g)) for n, g in runs.items()], columns=["run", "n_features"]).to_csv(folder / "plan.csv", index=False)
+    watch = {name: intervene.by_layer(g["layer"], g["feature"])
+             for name, g in [("last digit", supernode(labels, "last digit")), ("magnitude", supernode(labels, "magnitude"))]}
+    todo = [n for n in runs if not (folder / "runs" / file_name(n)).exists()]
+    print(f"{len(runs) - len(todo)} of {len(runs)} runs already saved; {len(todo)} to go")
+    for k, name in enumerate(todo):
+        run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
+        if k % 25 == 0:
+            print(k, "of", len(todo), name)
