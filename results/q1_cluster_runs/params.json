@@ -1,0 +1,17 @@
+{
+  "groups": [
+    "units neighbours",
+    "tens neighbours",
+    "units+",
+    "tens+"
+  ],
+  "n_random": 100,
+  "n_eval": 998,
+  "position": 43,
+  "value": 0.0,
+  "labels": "results/feature_labels",
+  "clusters": "results/clusters_all",
+  "setting": "kmeans 8",
+  "units": "last digit",
+  "tens": "magnitude + comparison + mixed family"
+}

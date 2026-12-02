@@ -635,3 +635,77 @@ def run_carry_check(model, data, pairs, seed=0, folder=CARRY_FOLDER):
             directions = None if kept is None else [circle_directions(C, kept) for C in fits]
             run_one(model, quads, pos, dirs, directions, ref, watch, save_logits=True).to_csv(f, index=False)
             print(pos, label, "saved")
+
+
+# ---- swaps watched on the cluster groups ----
+
+CLUSTER_SWAP_FOLDER = Path("results/q2_cluster_swaps")
+N_CLUSTER_RANDOM = 20
+
+
+def cluster_watch():
+    """The Q1 supernodes and the four cluster groups, as {name: {layer: feature ids}}."""
+    from helixadd.intervene import by_layer
+    from helixadd.q1 import cluster_plan
+
+    watch = supernode_groups()
+    for name, g in cluster_plan(n_random=0).items():
+        watch[name] = by_layer(g["layer"], g["feature"])
+    return watch
+
+
+def cluster_swap_plan():
+    """(name, operand, pair set, periods or None for random, random index)."""
+    runs = []
+    for p in ["a", "b"]:
+        for ps, periods in [("digit", DIGIT_WITH_2), ("slow", SLOW)]:
+            runs.append((f"{p} {ps} swap", p, ps, periods, None))
+            for k in range(N_CLUSTER_RANDOM):
+                runs.append((f"{p} {ps} random {k:02d}", p, ps, None, k))
+    return runs
+
+
+def run_cluster_swaps(model, data, pairs, seed=0, folder=CLUSTER_SWAP_FOLDER):
+    """Fast (+ T = 2) and slow swaps on both operands, each with N_CLUSTER_RANDOM random-direction swaps of the
+    same size (outside every circle and the line), watched on the supernodes and the cluster groups."""
+    import json
+
+    from helixadd.helix import circle_directions, fit
+
+    folder = Path(folder)
+    (folder / "runs").mkdir(parents=True, exist_ok=True)
+    (folder / "reference").mkdir(parents=True, exist_ok=True)
+    (folder / "params.json").write_text(json.dumps({
+        "points": POINTS, "periods": Q2_PERIODS, "fast": DIGIT_WITH_2, "slow": SLOW, "seed": seed,
+        "n_prompts": len(pairs), "n_random": N_CLUSTER_RANDOM, "clusters": "results/clusters_all"}, indent=2))
+    watch = cluster_watch()
+    cache = {}
+    for name, pos, ps, periods, k in cluster_swap_plan():
+        f = folder / "runs" / f"{name.replace(' ', '_')}.csv"
+        if f.exists():
+            continue
+        if pos not in cache:
+            dirs = point_directions(data, pos)
+            fits = [fit(np.arange(100), data[pos][i], Q2_PERIODS)[1] for i in POINTS]
+            rest13 = []                                   # number space minus every circle and the line
+            for i, C in zip(POINTS, fits):
+                helix = orthonormal(C)
+                rest13.append(orthonormal(dirs[i]["rest"] - dirs[i]["rest"] @ helix.T @ helix))
+            cache[pos] = (dirs, fits, rest13)
+        dirs, fits, rest13 = cache[pos]
+        quads = swap_pairs(ps, pos, pairs, seed)
+        ref_file = folder / "reference" / f"{pos}_{ps}.npz"
+        if ref_file.exists():
+            z = np.load(ref_file)
+            ref = {w: {n: z[f"{w}|{n}"] for n in watch} for w in ["clean", "target"]}
+        else:
+            ref = reference(model, quads, watch)
+            np.savez_compressed(ref_file, **{f"{w}|{n}": v for w, d in ref.items() for n, v in d.items()})
+        if periods is not None:
+            directions = [circle_directions(C, periods) for C in fits]
+        else:
+            size = len(circle_directions(fits[0], DIGIT_WITH_2 if ps == "digit" else SLOW))
+            rng = np.random.default_rng(70_000 + 1000 * (pos == "b") + 100 * (ps == "slow") + k)
+            directions = [random_directions(x, size, rng) for x in rest13]
+        run_one(model, quads, pos, dirs, directions, ref, watch).to_csv(f, index=False)
+        print(name, "saved")

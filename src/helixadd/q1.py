@@ -207,3 +207,76 @@ def run_clusters(model, pairs=None, folder=CLUSTER_FOLDER, n_random=N_RANDOM):
         run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
         if k % 25 == 0:
             print(k, "of", len(todo), name)
+
+
+OTHER_FOLDER = Path("results/q1_other_unclear")
+
+
+def other_unclear(path="results/clusters_all/data.csv", setting=CLUSTER_SETTING):
+    """Unclear features in the clusters that hold none of the units, tens, mostly active or mod 100 features."""
+    df = pd.read_csv(path)
+    known = {df[df["category"] == c][setting].mode()[0] for c in ["units", "tens", "mostly active", "mod 100"]}
+    keep = (df["category"] == "unclear") & ~df[setting].isin(known)
+    return df[keep][["layer", "feature"]].reset_index(drop=True)
+
+
+def run_other_unclear(model, pairs=None, folder=OTHER_FOLDER):
+    """The other unclear features switched off together at "=" (no random baseline: too few features are left
+    to draw a layer-matched random group of this size)."""
+    from helixadd import intervene
+
+    labels = load_labels()
+    group = other_unclear()
+    pairs = eval_pairs() if pairs is None else pairs
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "params.json").write_text(json.dumps({
+        "n_features": len(group), "n_eval": len(pairs), "position": intervene.EQ, "value": 0.0,
+        "clusters": "results/clusters_all", "setting": CLUSTER_SETTING}, indent=2))
+    watch = {name: intervene.by_layer(g["layer"], g["feature"])
+             for name, g in [("last digit", supernode(labels, "last digit")), ("magnitude", supernode(labels, "magnitude"))]}
+    run_one(model, group, pairs, watch).to_csv(folder / "data.csv", index=False)
+
+
+WHOLE_FOLDER = Path("results/q1_whole_clusters")
+N_WHOLE_RANDOM = 20
+
+
+def whole_cluster_plan(labels=None, n_random=N_WHOLE_RANDOM, path="results/clusters_all/data.csv",
+                       setting=CLUSTER_SETTING):
+    """Each cluster as k-means made it, with n_random layer-matched random groups where the pool has
+    enough features in every layer (else none)."""
+    labels = load_labels() if labels is None else labels
+    df = pd.read_csv(path)
+    runs = {}
+    for c in sorted(df[setting].unique()):
+        name = f"cluster {c}"
+        runs[name] = df[df[setting] == c][["layer", "feature"]].reset_index(drop=True)
+        try:
+            for k in range(n_random):
+                runs[f"random | {name} | {k:03d}"] = random_group(labels, runs[name], seed=80_000 + 1000 * int(c) + k)
+        except AssertionError:
+            for k in range(n_random):
+                runs.pop(f"random | {name} | {k:03d}", None)
+    return runs
+
+
+def run_whole_clusters(model, pairs=None, folder=WHOLE_FOLDER, n_random=N_WHOLE_RANDOM):
+    """Every run of whole_cluster_plan() not saved yet (resumable)."""
+    from helixadd import intervene
+
+    labels = load_labels()
+    runs = whole_cluster_plan(labels, n_random)
+    pairs = eval_pairs() if pairs is None else pairs
+    (folder / "runs").mkdir(parents=True, exist_ok=True)
+    (folder / "params.json").write_text(json.dumps({
+        "n_random": n_random, "n_eval": len(pairs), "position": intervene.EQ, "value": 0.0,
+        "clusters": "results/clusters_all", "setting": CLUSTER_SETTING}, indent=2))
+    pd.DataFrame([(n, len(g)) for n, g in runs.items()], columns=["run", "n_features"]).to_csv(folder / "plan.csv", index=False)
+    watch = {name: intervene.by_layer(g["layer"], g["feature"])
+             for name, g in [("last digit", supernode(labels, "last digit")), ("magnitude", supernode(labels, "magnitude"))]}
+    todo = [n for n in runs if not (folder / "runs" / file_name(n)).exists()]
+    print(f"{len(runs) - len(todo)} of {len(runs)} runs already saved; {len(todo)} to go")
+    for k, name in enumerate(todo):
+        run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
+        if k % 25 == 0:
+            print(k, "of", len(todo), name)

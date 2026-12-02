@@ -1,0 +1,405 @@
+run,n_features
+units neighbours,232
+tens neighbours,326
+units+,340
+tens+,645
+random | units neighbours | 000,232
+random | units neighbours | 001,232
+random | units neighbours | 002,232
+random | units neighbours | 003,232
+random | units neighbours | 004,232
+random | units neighbours | 005,232
+random | units neighbours | 006,232
+random | units neighbours | 007,232
+random | units neighbours | 008,232
+random | units neighbours | 009,232
+random | units neighbours | 010,232
+random | units neighbours | 011,232
+random | units neighbours | 012,232
+random | units neighbours | 013,232
+random | units neighbours | 014,232
+random | units neighbours | 015,232
+random | units neighbours | 016,232
+random | units neighbours | 017,232
+random | units neighbours | 018,232
+random | units neighbours | 019,232
+random | units neighbours | 020,232
+random | units neighbours | 021,232
+random | units neighbours | 022,232
+random | units neighbours | 023,232
+random | units neighbours | 024,232
+random | units neighbours | 025,232
+random | units neighbours | 026,232
+random | units neighbours | 027,232
+random | units neighbours | 028,232
+random | units neighbours | 029,232
+random | units neighbours | 030,232
+random | units neighbours | 031,232
+random | units neighbours | 032,232
+random | units neighbours | 033,232
+random | units neighbours | 034,232
+random | units neighbours | 035,232
+random | units neighbours | 036,232
+random | units neighbours | 037,232
+random | units neighbours | 038,232
+random | units neighbours | 039,232
+random | units neighbours | 040,232
+random | units neighbours | 041,232
+random | units neighbours | 042,232
+random | units neighbours | 043,232
+random | units neighbours | 044,232
+random | units neighbours | 045,232
+random | units neighbours | 046,232
+random | units neighbours | 047,232
+random | units neighbours | 048,232
+random | units neighbours | 049,232
+random | units neighbours | 050,232
+random | units neighbours | 051,232
+random | units neighbours | 052,232
+random | units neighbours | 053,232
+random | units neighbours | 054,232
+random | units neighbours | 055,232
+random | units neighbours | 056,232
+random | units neighbours | 057,232
+random | units neighbours | 058,232
+random | units neighbours | 059,232
+random | units neighbours | 060,232
+random | units neighbours | 061,232
+random | units neighbours | 062,232
+random | units neighbours | 063,232
+random | units neighbours | 064,232
+random | units neighbours | 065,232
+random | units neighbours | 066,232
+random | units neighbours | 067,232
+random | units neighbours | 068,232
+random | units neighbours | 069,232
+random | units neighbours | 070,232
+random | units neighbours | 071,232
+random | units neighbours | 072,232
+random | units neighbours | 073,232
+random | units neighbours | 074,232
+random | units neighbours | 075,232
+random | units neighbours | 076,232
+random | units neighbours | 077,232
+random | units neighbours | 078,232
+random | units neighbours | 079,232
+random | units neighbours | 080,232
+random | units neighbours | 081,232
+random | units neighbours | 082,232
+random | units neighbours | 083,232
+random | units neighbours | 084,232
+random | units neighbours | 085,232
+random | units neighbours | 086,232
+random | units neighbours | 087,232
+random | units neighbours | 088,232
+random | units neighbours | 089,232
+random | units neighbours | 090,232
+random | units neighbours | 091,232
+random | units neighbours | 092,232
+random | units neighbours | 093,232
+random | units neighbours | 094,232
+random | units neighbours | 095,232
+random | units neighbours | 096,232
+random | units neighbours | 097,232
+random | units neighbours | 098,232
+random | units neighbours | 099,232
+random | tens neighbours | 000,326
+random | tens neighbours | 001,326
+random | tens neighbours | 002,326
+random | tens neighbours | 003,326
+random | tens neighbours | 004,326
+random | tens neighbours | 005,326
+random | tens neighbours | 006,326
+random | tens neighbours | 007,326
+random | tens neighbours | 008,326
+random | tens neighbours | 009,326
+random | tens neighbours | 010,326
+random | tens neighbours | 011,326
+random | tens neighbours | 012,326
+random | tens neighbours | 013,326
+random | tens neighbours | 014,326
+random | tens neighbours | 015,326
+random | tens neighbours | 016,326
+random | tens neighbours | 017,326
+random | tens neighbours | 018,326
+random | tens neighbours | 019,326
+random | tens neighbours | 020,326
+random | tens neighbours | 021,326
+random | tens neighbours | 022,326
+random | tens neighbours | 023,326
+random | tens neighbours | 024,326
+random | tens neighbours | 025,326
+random | tens neighbours | 026,326
+random | tens neighbours | 027,326
+random | tens neighbours | 028,326
+random | tens neighbours | 029,326
+random | tens neighbours | 030,326
+random | tens neighbours | 031,326
+random | tens neighbours | 032,326
+random | tens neighbours | 033,326
+random | tens neighbours | 034,326
+random | tens neighbours | 035,326
+random | tens neighbours | 036,326
+random | tens neighbours | 037,326
+random | tens neighbours | 038,326
+random | tens neighbours | 039,326
+random | tens neighbours | 040,326
+random | tens neighbours | 041,326
+random | tens neighbours | 042,326
+random | tens neighbours | 043,326
+random | tens neighbours | 044,326
+random | tens neighbours | 045,326
+random | tens neighbours | 046,326
+random | tens neighbours | 047,326
+random | tens neighbours | 048,326
+random | tens neighbours | 049,326
+random | tens neighbours | 050,326
+random | tens neighbours | 051,326
+random | tens neighbours | 052,326
+random | tens neighbours | 053,326
+random | tens neighbours | 054,326
+random | tens neighbours | 055,326
+random | tens neighbours | 056,326
+random | tens neighbours | 057,326
+random | tens neighbours | 058,326
+random | tens neighbours | 059,326
+random | tens neighbours | 060,326
+random | tens neighbours | 061,326
+random | tens neighbours | 062,326
+random | tens neighbours | 063,326
+random | tens neighbours | 064,326
+random | tens neighbours | 065,326
+random | tens neighbours | 066,326
+random | tens neighbours | 067,326
+random | tens neighbours | 068,326
+random | tens neighbours | 069,326
+random | tens neighbours | 070,326
+random | tens neighbours | 071,326
+random | tens neighbours | 072,326
+random | tens neighbours | 073,326
+random | tens neighbours | 074,326
+random | tens neighbours | 075,326
+random | tens neighbours | 076,326
+random | tens neighbours | 077,326
+random | tens neighbours | 078,326
+random | tens neighbours | 079,326
+random | tens neighbours | 080,326
+random | tens neighbours | 081,326
+random | tens neighbours | 082,326
+random | tens neighbours | 083,326
+random | tens neighbours | 084,326
+random | tens neighbours | 085,326
+random | tens neighbours | 086,326
+random | tens neighbours | 087,326
+random | tens neighbours | 088,326
+random | tens neighbours | 089,326
+random | tens neighbours | 090,326
+random | tens neighbours | 091,326
+random | tens neighbours | 092,326
+random | tens neighbours | 093,326
+random | tens neighbours | 094,326
+random | tens neighbours | 095,326
+random | tens neighbours | 096,326
+random | tens neighbours | 097,326
+random | tens neighbours | 098,326
+random | tens neighbours | 099,326
+random | units+ | 000,340
+random | units+ | 001,340
+random | units+ | 002,340
+random | units+ | 003,340
+random | units+ | 004,340
+random | units+ | 005,340
+random | units+ | 006,340
+random | units+ | 007,340
+random | units+ | 008,340
+random | units+ | 009,340
+random | units+ | 010,340
+random | units+ | 011,340
+random | units+ | 012,340
+random | units+ | 013,340
+random | units+ | 014,340
+random | units+ | 015,340
+random | units+ | 016,340
+random | units+ | 017,340
+random | units+ | 018,340
+random | units+ | 019,340
+random | units+ | 020,340
+random | units+ | 021,340
+random | units+ | 022,340
+random | units+ | 023,340
+random | units+ | 024,340
+random | units+ | 025,340
+random | units+ | 026,340
+random | units+ | 027,340
+random | units+ | 028,340
+random | units+ | 029,340
+random | units+ | 030,340
+random | units+ | 031,340
+random | units+ | 032,340
+random | units+ | 033,340
+random | units+ | 034,340
+random | units+ | 035,340
+random | units+ | 036,340
+random | units+ | 037,340
+random | units+ | 038,340
+random | units+ | 039,340
+random | units+ | 040,340
+random | units+ | 041,340
+random | units+ | 042,340
+random | units+ | 043,340
+random | units+ | 044,340
+random | units+ | 045,340
+random | units+ | 046,340
+random | units+ | 047,340
+random | units+ | 048,340
+random | units+ | 049,340
+random | units+ | 050,340
+random | units+ | 051,340
+random | units+ | 052,340
+random | units+ | 053,340
+random | units+ | 054,340
+random | units+ | 055,340
+random | units+ | 056,340
+random | units+ | 057,340
+random | units+ | 058,340
+random | units+ | 059,340
+random | units+ | 060,340
+random | units+ | 061,340
+random | units+ | 062,340
+random | units+ | 063,340
+random | units+ | 064,340
+random | units+ | 065,340
+random | units+ | 066,340
+random | units+ | 067,340
+random | units+ | 068,340
+random | units+ | 069,340
+random | units+ | 070,340
+random | units+ | 071,340
+random | units+ | 072,340
+random | units+ | 073,340
+random | units+ | 074,340
+random | units+ | 075,340
+random | units+ | 076,340
+random | units+ | 077,340
+random | units+ | 078,340
+random | units+ | 079,340
+random | units+ | 080,340
+random | units+ | 081,340
+random | units+ | 082,340
+random | units+ | 083,340
+random | units+ | 084,340
+random | units+ | 085,340
+random | units+ | 086,340
+random | units+ | 087,340
+random | units+ | 088,340
+random | units+ | 089,340
+random | units+ | 090,340
+random | units+ | 091,340
+random | units+ | 092,340
+random | units+ | 093,340
+random | units+ | 094,340
+random | units+ | 095,340
+random | units+ | 096,340
+random | units+ | 097,340
+random | units+ | 098,340
+random | units+ | 099,340
+random | tens+ | 000,645
+random | tens+ | 001,645
+random | tens+ | 002,645
+random | tens+ | 003,645
+random | tens+ | 004,645
+random | tens+ | 005,645
+random | tens+ | 006,645
+random | tens+ | 007,645
+random | tens+ | 008,645
+random | tens+ | 009,645
+random | tens+ | 010,645
+random | tens+ | 011,645
+random | tens+ | 012,645
+random | tens+ | 013,645
+random | tens+ | 014,645
+random | tens+ | 015,645
+random | tens+ | 016,645
+random | tens+ | 017,645
+random | tens+ | 018,645
+random | tens+ | 019,645
+random | tens+ | 020,645
+random | tens+ | 021,645
+random | tens+ | 022,645
+random | tens+ | 023,645
+random | tens+ | 024,645
+random | tens+ | 025,645
+random | tens+ | 026,645
+random | tens+ | 027,645
+random | tens+ | 028,645
+random | tens+ | 029,645
+random | tens+ | 030,645
+random | tens+ | 031,645
+random | tens+ | 032,645
+random | tens+ | 033,645
+random | tens+ | 034,645
+random | tens+ | 035,645
+random | tens+ | 036,645
+random | tens+ | 037,645
+random | tens+ | 038,645
+random | tens+ | 039,645
+random | tens+ | 040,645
+random | tens+ | 041,645
+random | tens+ | 042,645
+random | tens+ | 043,645
+random | tens+ | 044,645
+random | tens+ | 045,645
+random | tens+ | 046,645
+random | tens+ | 047,645
+random | tens+ | 048,645
+random | tens+ | 049,645
+random | tens+ | 050,645
+random | tens+ | 051,645
+random | tens+ | 052,645
+random | tens+ | 053,645
+random | tens+ | 054,645
+random | tens+ | 055,645
+random | tens+ | 056,645
+random | tens+ | 057,645
+random | tens+ | 058,645
+random | tens+ | 059,645
+random | tens+ | 060,645
+random | tens+ | 061,645
+random | tens+ | 062,645
+random | tens+ | 063,645
+random | tens+ | 064,645
+random | tens+ | 065,645
+random | tens+ | 066,645
+random | tens+ | 067,645
+random | tens+ | 068,645
+random | tens+ | 069,645
+random | tens+ | 070,645
+random | tens+ | 071,645
+random | tens+ | 072,645
+random | tens+ | 073,645
+random | tens+ | 074,645
+random | tens+ | 075,645
+random | tens+ | 076,645
+random | tens+ | 077,645
+random | tens+ | 078,645
+random | tens+ | 079,645
+random | tens+ | 080,645
+random | tens+ | 081,645
+random | tens+ | 082,645
+random | tens+ | 083,645
+random | tens+ | 084,645
+random | tens+ | 085,645
+random | tens+ | 086,645
+random | tens+ | 087,645
+random | tens+ | 088,645
+random | tens+ | 089,645
+random | tens+ | 090,645
+random | tens+ | 091,645
+random | tens+ | 092,645
+random | tens+ | 093,645
+random | tens+ | 094,645
+random | tens+ | 095,645
+random | tens+ | 096,645
+random | tens+ | 097,645
+random | tens+ | 098,645
+random | tens+ | 099,645
