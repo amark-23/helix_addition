@@ -68,15 +68,21 @@ def file_name(name):
 
 
 def run_one(model, group, pairs, watch, batch=64):
-    """One run: the group switched off on every pair. One row per prompt."""
+    """One run: the group switched off on every pair. One row per prompt. If the group has a
+    "value" column, each feature is set to that value instead of 0."""
     from helixadd import intervene      # needs torch: imported here so the plan can be built without it
 
     g = intervene.by_layer(group["layer"], group["feature"])
+    values = None
+    if "value" in group:
+        values = {}
+        for layer, v in zip(group["layer"], group["value"]):
+            values.setdefault(int(layer), []).append(float(v))
     rows = []
     for i in range(0, len(pairs), batch):
         chunk = pairs[i:i + batch]
         texts, logits, sums = intervene.suppress_generate(model, [make_prompt(a, b) for a, b in chunk], g,
-                                                          watch=watch)
+                                                          watch=watch, values=values)
         for j, (a, b) in enumerate(chunk):
             pred = parse_answer(texts[j])
             answer_id = model.tokenizer.convert_tokens_to_ids(str(a + b))
@@ -280,3 +286,64 @@ def run_whole_clusters(model, pairs=None, folder=WHOLE_FOLDER, n_random=N_WHOLE_
         run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
         if k % 25 == 0:
             print(k, "of", len(todo), name)
+
+
+
+# ---- cluster 5 split: dense features vs the rest, switched off and set to their mean ----
+
+SPLIT_FOLDER = Path("results/q1_cluster5_split")
+N_SPLIT_RANDOM = 20
+DENSE = 0.9                    # fires on more than this share of prompts: the "mostly active" rule
+
+
+def feature_means(group, path="results/eq_activations/data.npz"):
+    """Each feature's mean activation at "=" over all collected prompts (0 where it does not fire)."""
+    import numpy as np
+
+    acts = np.load(path)
+    n = len(acts["a"])
+    key = pd.MultiIndex.from_arrays([acts["layer"], acts["feature"]])
+    total = pd.Series(acts["value"], index=key).groupby(level=[0, 1]).sum()
+    return total.reindex(pd.MultiIndex.from_frame(group[["layer", "feature"]])).fillna(0).to_numpy() / n
+
+
+def split_plan(labels=None, n_random=N_SPLIT_RANDOM, path="results/clusters_all/data.csv", setting=CLUSTER_SETTING):
+    labels = load_labels() if labels is None else labels
+    df = pd.read_csv(path)
+    c5 = df[df[setting] == df[df["category"] == "mostly active"][setting].mode()[0]]
+    dense = c5[c5["n_prompts"] > DENSE * 9992]
+    rest = c5.drop(dense.index)
+    parts = {"dense": dense, "rest": rest}
+    for c in ["units", "tens"]:
+        parts[f"cluster {c}"] = df[df[setting] == df[df["category"] == c][setting].mode()[0]]
+    runs = {}
+    for name, g in parts.items():
+        g = g[["layer", "feature"]].reset_index(drop=True)
+        if name in ["dense", "rest"]:
+            runs[f"{name}, zero"] = g
+        runs[f"{name}, mean"] = g.assign(value=feature_means(g))
+    for k in range(n_random):
+        runs[f"random | rest, zero | {k:03d}"] = random_group(labels, runs["rest, zero"], seed=90_000 + k)
+    return runs
+
+
+def run_split(model, pairs=None, folder=SPLIT_FOLDER, n_random=N_SPLIT_RANDOM):
+    """Every run of split_plan() not saved yet (resumable)."""
+    from helixadd import intervene
+
+    labels = load_labels()
+    runs = split_plan(labels, n_random)
+    pairs = eval_pairs() if pairs is None else pairs
+    (folder / "runs").mkdir(parents=True, exist_ok=True)
+    (folder / "params.json").write_text(json.dumps({
+        "n_random": n_random, "n_eval": len(pairs), "position": intervene.EQ, "dense": f"fires on > {DENSE:.0%} of prompts",
+        "mean": "mean activation at = over the 9,992 prompts of eq_activations, 0 where off",
+        "clusters": "results/clusters_all", "setting": CLUSTER_SETTING}, indent=2))
+    pd.DataFrame([(n, len(g)) for n, g in runs.items()], columns=["run", "n_features"]).to_csv(folder / "plan.csv", index=False)
+    watch = {name: intervene.by_layer(g["layer"], g["feature"])
+             for name, g in [("last digit", supernode(labels, "last digit")), ("magnitude", supernode(labels, "magnitude"))]}
+    todo = [n for n in runs if not (folder / "runs" / file_name(n)).exists()]
+    print(f"{len(runs) - len(todo)} of {len(runs)} runs already saved; {len(todo)} to go")
+    for name in todo:
+        run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
+        print(name, "saved")

@@ -1,0 +1,8 @@
+{
+  "n_random": 20,
+  "n_eval": 998,
+  "position": 43,
+  "value": 0.0,
+  "clusters": "results/clusters_all",
+  "setting": "kmeans 8"
+}

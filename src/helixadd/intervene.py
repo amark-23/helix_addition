@@ -19,16 +19,18 @@ def by_layer(layers, features):
     return {layer: torch.tensor(feats) for layer, feats in group.items()}
 
 
-def make_hooks(model, group, store):
+def make_hooks(model, group, store, values=None):
     """Hooks that switch off the group's features at position EQ.
 
     group: {layer: feature ids}. store: a dict the hooks fill with each layer's
     activations of the group's features (before switching off), {layer: (batch, k)}.
+    values: {layer: (k,) target activations}, same order as group; default 0 (switched off).
     """
     hooks = []
     for layer, feats in group.items():
         W_dec = model.transcoders._get_decoder_vectors(layer, feats).to(model.cfg.device)   # (k, d_model)
         feats = feats.to(model.cfg.device)
+        target = 0 if values is None else torch.as_tensor(values[layer], device=model.cfg.device)
 
         def read_input(x, hook, layer=layer, feats=feats):
             # x: the MLP input, (batch, positions, d_model)
@@ -36,11 +38,12 @@ def make_hooks(model, group, store):
             store[layer] = acts[:, feats]                                # (batch, k)
             return x
 
-        def fix_output(out, hook, layer=layer, W_dec=W_dec):
+        def fix_output(out, hook, layer=layer, W_dec=W_dec, target=target):
             # out: the MLP output, (batch, positions, d_model)
-            # at position EQ, add (0 - activation) x decoder vector, summed over the group's features:
+            # at position EQ, add (target - activation) x decoder vector, summed over the group's features:
             # (batch, k) @ (k, d_model) -> (batch, d_model)
-            out[:, EQ, :] += (0 - store[layer]) @ W_dec
+            t = target if isinstance(target, int) else target.to(store[layer].dtype)
+            out[:, EQ, :] += ((t - store[layer]) @ W_dec).to(out.dtype)
             return out
 
         hooks.append((f"blocks.{layer}.{model.feature_input_hook}", read_input))
@@ -71,7 +74,7 @@ def make_watch_hooks(model, watch, sums):
 
 
 @torch.no_grad()
-def suppress_generate(model, prompts, group, max_new_tokens=4, watch=None):
+def suppress_generate(model, prompts, group, max_new_tokens=4, watch=None, values=None):
     """Greedy generation with the group switched off at "=", for a batch of prompts.
 
     Returns the generated text of every prompt, the logits at the first
@@ -82,7 +85,7 @@ def suppress_generate(model, prompts, group, max_new_tokens=4, watch=None):
     from helixadd.model import tokenize
 
     store, sums, first_sums = {}, {}, {}
-    hooks = make_hooks(model, group, store) + (make_watch_hooks(model, watch, sums) if watch is not None else [])
+    hooks = make_hooks(model, group, store, values) + (make_watch_hooks(model, watch, sums) if watch is not None else [])
     tokens = tokenize(model, prompts)                 # (batch, 44)
     n_prompt = tokens.shape[1]
     first_logits = None
