@@ -644,12 +644,12 @@ N_CLUSTER_RANDOM = 20
 
 
 def cluster_watch():
-    """The Q1 supernodes and the four cluster groups, as {name: {layer: feature ids}}."""
+    """The Q1 supernodes and the final cluster groups, as {name: {layer: feature ids}}."""
     from helixadd.intervene import by_layer
-    from helixadd.q1 import cluster_plan
+    from helixadd.q1 import final_groups
 
     watch = supernode_groups()
-    for name, g in cluster_plan(n_random=0).items():
+    for name, g in final_groups().items():
         watch[name] = by_layer(g["layer"], g["feature"])
     return watch
 
@@ -667,7 +667,7 @@ def cluster_swap_plan():
 
 def run_cluster_swaps(model, data, pairs, seed=0, folder=CLUSTER_SWAP_FOLDER):
     """Fast (+ T = 2) and slow swaps on both operands, each with N_CLUSTER_RANDOM random-direction swaps of the
-    same size (outside every circle and the line), watched on the supernodes and the cluster groups."""
+    same size (outside every circle and the line), watched on the supernodes and the final cluster groups."""
     import json
 
     from helixadd.helix import circle_directions, fit

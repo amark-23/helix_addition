@@ -347,3 +347,18 @@ def run_split(model, pairs=None, folder=SPLIT_FOLDER, n_random=N_SPLIT_RANDOM):
     for name in todo:
         run_one(model, runs[name], pairs, watch).to_csv(folder / "runs" / file_name(name), index=False)
         print(name, "saved")
+
+
+# ---- final groups: the clusters, without their dense features ----
+
+def final_groups(path="results/clusters_all/data.csv", setting=CLUSTER_SETTING):
+    """units: the units cluster; tens: the tens cluster and the non-dense part of the dense cluster.
+    Features on more than DENSE of the prompts are left out everywhere. Also the two tens parts separately."""
+    df = pd.read_csv(path)
+    cluster_of = {c: df[df["category"] == c][setting].mode()[0] for c in ["units", "tens", "mostly active"]}
+    keep = df["n_prompts"] <= DENSE * 9992
+    pick = lambda clusters: df[df[setting].isin(clusters) & keep][["layer", "feature"]].reset_index(drop=True)
+    return {"units": pick([cluster_of["units"]]),
+            "tens": pick([cluster_of["tens"], cluster_of["mostly active"]]),
+            "tens, cluster 3": pick([cluster_of["tens"]]),
+            "tens, cluster 5 rest": pick([cluster_of["mostly active"]])}

@@ -1,0 +1,9 @@
+{
+  "n_random": 20,
+  "n_eval": 998,
+  "position": 43,
+  "dense": "fires on > 90% of prompts",
+  "mean": "mean activation at = over the 9,992 prompts of eq_activations, 0 where off",
+  "clusters": "results/clusters_all",
+  "setting": "kmeans 8"
+}

@@ -1,6 +1,5 @@
-"""Swaps watched on the cluster groups: mean shift of each group toward the a' + b run, against the
-95th percentile of the random-direction swaps; exact a' + b answers. Then the other unclear features
-switched off: outcome shares.
+"""Swaps watched on the final groups: mean shift of each group toward the a' + b run, against the
+95th percentile of the random-direction swaps; exact a' + b answers.
 
 Output: printed tables and results/q2_cluster_swaps/summary.csv.
 """
@@ -9,7 +8,7 @@ import pandas as pd
 
 from helixadd.q2 import CLUSTER_SWAP_FOLDER, N_CLUSTER_RANDOM
 
-GROUPS = ["last digit", "units neighbours", "units+", "magnitude", "tens neighbours", "tens+"]
+GROUPS = ["last digit", "units", "magnitude", "tens", "tens, cluster 3", "tens, cluster 5 rest"]
 runs = CLUSTER_SWAP_FOLDER / "runs"
 
 rows = []
@@ -26,5 +25,3 @@ df = pd.DataFrame(rows)
 df.to_csv(CLUSTER_SWAP_FOLDER / "summary.csv", index=False)
 print(df.pivot_table(index=["swap", "group"], columns="operand", values=["shift", "random p95"]).round(2).to_string())
 
-other = pd.read_csv("results/q1_other_unclear/data.csv")
-print("\nOther unclear features switched off:", other["outcome"].value_counts(normalize=True).round(3).to_dict())

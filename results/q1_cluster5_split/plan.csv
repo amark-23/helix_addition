@@ -1,0 +1,27 @@
+run,n_features
+"dense, zero",260
+"dense, mean",260
+"rest, zero",344
+"rest, mean",344
+"cluster units, mean",337
+"cluster tens, mean",497
+"random | rest, zero | 000",344
+"random | rest, zero | 001",344
+"random | rest, zero | 002",344
+"random | rest, zero | 003",344
+"random | rest, zero | 004",344
+"random | rest, zero | 005",344
+"random | rest, zero | 006",344
+"random | rest, zero | 007",344
+"random | rest, zero | 008",344
+"random | rest, zero | 009",344
+"random | rest, zero | 010",344
+"random | rest, zero | 011",344
+"random | rest, zero | 012",344
+"random | rest, zero | 013",344
+"random | rest, zero | 014",344
+"random | rest, zero | 015",344
+"random | rest, zero | 016",344
+"random | rest, zero | 017",344
+"random | rest, zero | 018",344
+"random | rest, zero | 019",344
