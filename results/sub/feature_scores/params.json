@@ -1,0 +1,85 @@
+{
+  "source": "results/sub/eq_activations",
+  "min_prompts": 20,
+  "family": {
+    "a mod 10": "last digit",
+    "b mod 10": "last digit",
+    "diff mod 10": "last digit",
+    "units (a, b)": "last digit",
+    "borrow": "last digit",
+    "a // 10": "magnitude",
+    "b // 10": "magnitude",
+    "diff // 10": "magnitude",
+    "tens (a, b)": "magnitude",
+    "a = b": "magnitude",
+    "diff": "exact diff",
+    "sum mod 10": "addition",
+    "sum // 10": "addition",
+    "a range": "magnitude",
+    "b range": "magnitude",
+    "diff range": "magnitude",
+    "tens separate": "magnitude",
+    "units separate": "last digit"
+  },
+  "role": {
+    "a mod 10": "operand",
+    "b mod 10": "operand",
+    "a // 10": "operand",
+    "b // 10": "operand",
+    "a range": "operand",
+    "b range": "operand",
+    "tens separate": "operand",
+    "units separate": "operand",
+    "diff mod 10": "difference",
+    "diff // 10": "difference",
+    "diff": "difference",
+    "diff range": "difference",
+    "a = b": "difference",
+    "units (a, b)": "lookup table",
+    "tens (a, b)": "lookup table",
+    "borrow": "lookup table",
+    "sum mod 10": "sum",
+    "sum // 10": "sum"
+  },
+  "range_lengths": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "nested": {
+    "diff": [
+      "diff mod 10",
+      "diff // 10",
+      "a = b",
+      "diff range"
+    ],
+    "units (a, b)": [
+      "a mod 10",
+      "b mod 10",
+      "diff mod 10",
+      "borrow",
+      "sum mod 10"
+    ],
+    "tens (a, b)": [
+      "a // 10",
+      "b // 10"
+    ]
+  },
+  "delta": 0.05,
+  "interaction": {
+    "tens (a, b)": "tens separate",
+    "units (a, b)": "units separate"
+  },
+  "delta_int": 0.1,
+  "flexible": "tens (a, b)",
+  "delta_flex": 0.2,
+  "mostly_active": 0.9,
+  "r2_min": 0.6,
+  "margin_min": 0.15,
+  "bases": [
+    "value",
+    "shape"
+  ],
+  "additive_fit": "least squares"
+}

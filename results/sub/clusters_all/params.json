@@ -1,0 +1,14 @@
+{
+  "labels": "results/sub/feature_scores",
+  "activations": "results/sub/eq_activations",
+  "representation": "spectrum, mean removed inside a >= b",
+  "settings": [
+    "kmeans 4",
+    "kmeans 6",
+    "kmeans 8",
+    "kmeans 12",
+    "kmeans 16"
+  ],
+  "n_components": 30,
+  "seed": 0
+}

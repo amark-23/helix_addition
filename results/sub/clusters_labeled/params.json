@@ -1,0 +1,15 @@
+{
+  "labels": "results/sub/feature_scores",
+  "method": "kmeans",
+  "ks": [
+    4,
+    6,
+    8,
+    12
+  ],
+  "centers": [
+    "triangle",
+    "square"
+  ],
+  "target": "coarse category of labeled, not mostly active features"
+}
