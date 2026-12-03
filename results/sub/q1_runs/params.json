@@ -1,0 +1,18 @@
+{
+  "n_prompts": 1000,
+  "prompt_seed": 0,
+  "n_eval": 1000,
+  "n_random": 20,
+  "with_random": [
+    "units",
+    "tens",
+    "diff",
+    "dense cluster rest"
+  ],
+  "position": 43,
+  "dense": "fires on > 90% of prompts",
+  "mean": "mean activation at = over the 5,046 prompts, 0 where off",
+  "clusters": "results/sub/clusters_all/data.csv",
+  "setting": "kmeans 8",
+  "random pool": "non-dense scored features, layer-matched"
+}

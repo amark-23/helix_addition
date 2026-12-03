@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from helixadd.groups import random_near
 from helixadd.q1 import file_name
 from helixadd.readout import outcome, parse_answer
 from helixsub.prompts import is_borrow, make_prompt, sample_pairs
@@ -73,29 +74,6 @@ def plan(n_random=N_RANDOM):
         for k in range(n_random):
             runs[f"random | {name}, zero | {k:03d}"] = random_near(labels, g[name], seed=100_000 + 1000 * i + k)
     return runs
-
-
-def random_near(labels, group, seed):
-    """Like helixadd.groups.random_group (layer-matched, non-dense, never from the group), except that
-    when a layer has too few candidates, the missing features come from the nearest layer with spare ones."""
-    rng = np.random.default_rng(seed)
-    pool = labels[labels["role"] != "mostly active"][["layer", "feature"]]
-    pool = pool[(pool.merge(group, how="left", indicator=True)["_merge"] == "left_only").to_numpy()]
-    need = group["layer"].value_counts().to_dict()
-    have = pool["layer"].value_counts().to_dict()
-    own = {layer: min(n, have.get(layer, 0)) for layer, n in need.items()}    # what each layer can give itself
-    spare = {layer: n - own.get(layer, 0) for layer, n in have.items()}        # left over in each layer
-    take = dict(own)
-    for layer in sorted(need):
-        short = need[layer] - own[layer]
-        for other in sorted(spare, key=lambda l: (abs(l - layer), l)):          # nearest layers first
-            moved = min(short, spare[other])
-            take[other] = take.get(other, 0) + moved
-            spare[other] -= moved
-            short -= moved
-        assert short == 0, f"not enough features near layer {layer}"
-    parts = [pool[pool["layer"] == layer].sample(n=n, random_state=rng) for layer, n in sorted(take.items()) if n]
-    return pd.concat(parts).reset_index(drop=True)
 
 
 def run_one(model, group, pairs, watch, batch=64):

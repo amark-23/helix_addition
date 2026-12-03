@@ -1,0 +1,92 @@
+run,n_features
+clean,0
+"units, zero",276
+"tens, zero",438
+"diff, zero",393
+"dense cluster rest, zero",341
+"sparse, zero",2509
+"dense, zero",309
+"units, mean",276
+"tens, mean",438
+"diff, mean",393
+"dense, mean",309
+"random | units, zero | 000",276
+"random | units, zero | 001",276
+"random | units, zero | 002",276
+"random | units, zero | 003",276
+"random | units, zero | 004",276
+"random | units, zero | 005",276
+"random | units, zero | 006",276
+"random | units, zero | 007",276
+"random | units, zero | 008",276
+"random | units, zero | 009",276
+"random | units, zero | 010",276
+"random | units, zero | 011",276
+"random | units, zero | 012",276
+"random | units, zero | 013",276
+"random | units, zero | 014",276
+"random | units, zero | 015",276
+"random | units, zero | 016",276
+"random | units, zero | 017",276
+"random | units, zero | 018",276
+"random | units, zero | 019",276
+"random | tens, zero | 000",438
+"random | tens, zero | 001",438
+"random | tens, zero | 002",438
+"random | tens, zero | 003",438
+"random | tens, zero | 004",438
+"random | tens, zero | 005",438
+"random | tens, zero | 006",438
+"random | tens, zero | 007",438
+"random | tens, zero | 008",438
+"random | tens, zero | 009",438
+"random | tens, zero | 010",438
+"random | tens, zero | 011",438
+"random | tens, zero | 012",438
+"random | tens, zero | 013",438
+"random | tens, zero | 014",438
+"random | tens, zero | 015",438
+"random | tens, zero | 016",438
+"random | tens, zero | 017",438
+"random | tens, zero | 018",438
+"random | tens, zero | 019",438
+"random | diff, zero | 000",393
+"random | diff, zero | 001",393
+"random | diff, zero | 002",393
+"random | diff, zero | 003",393
+"random | diff, zero | 004",393
+"random | diff, zero | 005",393
+"random | diff, zero | 006",393
+"random | diff, zero | 007",393
+"random | diff, zero | 008",393
+"random | diff, zero | 009",393
+"random | diff, zero | 010",393
+"random | diff, zero | 011",393
+"random | diff, zero | 012",393
+"random | diff, zero | 013",393
+"random | diff, zero | 014",393
+"random | diff, zero | 015",393
+"random | diff, zero | 016",393
+"random | diff, zero | 017",393
+"random | diff, zero | 018",393
+"random | diff, zero | 019",393
+"random | dense cluster rest, zero | 000",341
+"random | dense cluster rest, zero | 001",341
+"random | dense cluster rest, zero | 002",341
+"random | dense cluster rest, zero | 003",341
+"random | dense cluster rest, zero | 004",341
+"random | dense cluster rest, zero | 005",341
+"random | dense cluster rest, zero | 006",341
+"random | dense cluster rest, zero | 007",341
+"random | dense cluster rest, zero | 008",341
+"random | dense cluster rest, zero | 009",341
+"random | dense cluster rest, zero | 010",341
+"random | dense cluster rest, zero | 011",341
+"random | dense cluster rest, zero | 012",341
+"random | dense cluster rest, zero | 013",341
+"random | dense cluster rest, zero | 014",341
+"random | dense cluster rest, zero | 015",341
+"random | dense cluster rest, zero | 016",341
+"random | dense cluster rest, zero | 017",341
+"random | dense cluster rest, zero | 018",341
+"random | dense cluster rest, zero | 019",341
