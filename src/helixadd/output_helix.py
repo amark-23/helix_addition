@@ -168,6 +168,14 @@ def design(a, b, periods=PERIODS):
     return B - B.mean(axis=0), columns
 
 
+def pinv(B, cutoff=1e-10):
+    """Pseudo-inverse that drops directions with singular value below cutoff x the largest.
+    The design has exactly-zero columns (sin(pi n) = 0 for period 2), which must not be inverted."""
+    U, S, Vt = np.linalg.svd(B, full_matrices=False)
+    keep = S > cutoff * S.max()
+    return (Vt[keep].T / S[keep]) @ U[:, keep].T
+
+
 def suppress_plan(n_random=N_SUPPRESS_RANDOM):
     """{name: group}: clean, the final units and tens groups, and layer-matched random groups of each."""
     from helixadd.groups import load_labels, random_near
@@ -203,7 +211,7 @@ def collect_suppressed(model, folder=SUPPRESS_FOLDER, data_folder=FOLDER, batch=
         return out
 
     B, _ = design(a, b)
-    pinv = torch.tensor(np.linalg.pinv(B), dtype=torch.float32)            # (columns, prompts)
+    pinv_B = torch.tensor(pinv(B), dtype=torch.float32)            # (columns, prompts)
     names = {f"blocks.{p - 1}.hook_resid_post": p for p in SUPPRESS_POINTS}
     coef = np.zeros((len(runs), len(SUPPRESS_POINTS), B.shape[1], model.cfg.d_model), dtype=np.float32)
     for r, (name, group) in enumerate(runs.items()):
@@ -224,7 +232,7 @@ def collect_suppressed(model, folder=SUPPRESS_FOLDER, data_folder=FOLDER, batch=
                 X[p].append(kept[p])
         for j, p in enumerate(SUPPRESS_POINTS):
             Xp = torch.cat(X[p])
-            coef[r, j] = (pinv @ (Xp - Xp.mean(dim=0))).numpy()             # least-squares fit, one per point
+            coef[r, j] = (pinv_B @ (Xp - Xp.mean(dim=0))).numpy()             # least-squares fit, one per point
         print(r + 1, "of", len(runs), name)
     out = {"coef": coef, "a": a, "b": b}
     save_arrays(folder, params, **out)
@@ -237,7 +245,10 @@ def circle_strength(coef, a, b, periods=PERIODS):
     B, columns = design(a, b, periods)
     out = np.zeros(coef.shape[:2] + (len(periods),))
     for k, T in enumerate(periods):
-        part = np.einsum("pc,rjcd->rjpd", B[:, columns[T]], coef[:, :, columns[T]])   # the circle's contribution
-        var = (part ** 2).sum(axis=(2, 3))                                            # (runs, points)
+        # variance of the circle's contribution B_T C_T, summed over prompts and dimensions:
+        # ||B_T C_T||^2 = sum over c, e of (B_T^T B_T)[c, e] (C_T C_T^T)[c, e]
+        G = B[:, columns[T]].T @ B[:, columns[T]]                                       # (2, 2)
+        C = coef[:, :, columns[T]].astype(np.float64)                                    # (runs, points, 2, d)
+        var = np.einsum("ce,rjcd,rjed->rj", G, C, C)                                     # (runs, points)
         out[:, :, k] = var / var[0]
     return out

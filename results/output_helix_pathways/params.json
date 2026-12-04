@@ -1,0 +1,11 @@
+{
+  "source": "results/output_helix_suppressed",
+  "periods": [
+    2,
+    5,
+    10,
+    50,
+    100
+  ],
+  "strength": "variance of the circle / variance in the clean run"
+}

@@ -1,0 +1,45 @@
+{
+  "prompts": "the 2000 sampled prompts of results/eq_resid",
+  "points": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "periods": [
+    2,
+    5,
+    10,
+    50,
+    100
+  ],
+  "runs": [
+    "clean",
+    "units",
+    "tens",
+    "random | units | 000",
+    "random | units | 001",
+    "random | units | 002",
+    "random | units | 003",
+    "random | units | 004",
+    "random | units | 005",
+    "random | units | 006",
+    "random | units | 007",
+    "random | units | 008",
+    "random | units | 009",
+    "random | tens | 000",
+    "random | tens | 001",
+    "random | tens | 002",
+    "random | tens | 003",
+    "random | tens | 004",
+    "random | tens | 005",
+    "random | tens | 006",
+    "random | tens | 007",
+    "random | tens | 008",
+    "random | tens | 009"
+  ],
+  "groups": "helixadd.q1.final_groups()",
+  "random": "random_near, layer-matched, seeds 110_000+",
+  "position": 43
+}
