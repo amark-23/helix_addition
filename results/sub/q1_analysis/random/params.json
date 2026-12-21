@@ -1,0 +1,4 @@
+{
+  "source": "results/sub/q1_runs/runs",
+  "stats": "mean, 95th percentile, max over the random groups"
+}

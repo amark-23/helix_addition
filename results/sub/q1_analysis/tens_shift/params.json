@@ -1,0 +1,9 @@
+{
+  "runs": {
+    "subtraction, units cluster, zero": "results/sub/q1_runs/runs/units,_zero.csv",
+    "subtraction, units cluster, mean": "results/sub/q1_runs/runs/units,_mean.csv",
+    "addition, last digit supernode, zero": "results/q1_runs/runs/last_digit.csv",
+    "addition, units cluster, mean": "results/q1_cluster5_split/runs/cluster_units,_mean.csv"
+  },
+  "shift": "pred // 10 - correct // 10 on prompts with outcome M or B, clipped to [-3, 3]"
+}
