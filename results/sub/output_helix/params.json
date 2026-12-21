@@ -1,0 +1,21 @@
+{
+  "data": "results/sub/eq_resid",
+  "periods": [
+    2,
+    5,
+    10,
+    50,
+    100
+  ],
+  "folds": 5,
+  "seed": 0,
+  "models": [
+    "a, b helices",
+    "+ diff circles",
+    "+ shuffled diff circles",
+    "+ diff digits, one-hot",
+    "+ diff, one-hot",
+    "diff helix alone"
+  ],
+  "r2": "held-out, all 2048 dimensions together"
+}
