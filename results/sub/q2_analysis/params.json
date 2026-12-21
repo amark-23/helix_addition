@@ -1,0 +1,4 @@
+{
+  "source": "results/sub/q2_swaps/runs",
+  "measure": "mean shift towards the target run at \"=\""
+}

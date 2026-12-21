@@ -1,0 +1,4 @@
+{
+  "source": "results/sub/q2_swaps",
+  "measures": "medians over prompts of |x - clean| / |clean|"
+}
