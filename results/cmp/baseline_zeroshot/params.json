@@ -1,0 +1,30 @@
+{
+  "templates": {
+    "max": "calc: max({a},{b})=",
+    "min": "calc: min({a},{b})=",
+    "gt": "calc: {a}>{b}=",
+    "cmp": "calc: {a}?{b}=",
+    "larger": "Q: Which is larger, {a} or {b}? A:"
+  },
+  "examples": [
+    [
+      31,
+      45
+    ],
+    [
+      78,
+      29
+    ],
+    [
+      52,
+      58
+    ],
+    [
+      64,
+      64
+    ]
+  ],
+  "few_shot": false,
+  "pairs": "2000 random (seed 0) + every a = b",
+  "max_new_tokens": 4
+}
