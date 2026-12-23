@@ -324,8 +324,38 @@ def strength():
     save(fig, "circle_strength")
 
 
+# ---------------------------------------------------------------- features of the other tasks
+TASK_FEATURES = {
+    "subtraction": ("results/sub", [(14, 89209, "units lookup"), (11, 81487, "units of $b$"),
+                                    (12, 130753, "tens lookup"), (11, 8276, "tens of $b$"),
+                                    (15, 83584, "difference $a-b$"), (12, 52061, "$a = b$")]),
+    "max$(a,b)$": ("results/cmp", [(12, 82878, "units lookup"), (12, 106234, "units, additive"),
+                                   (11, 80000, "tens lookup"), (12, 116054, "tens of min"),
+                                   (14, 128315, "max$(a,b)$"), (8, 87698, "$a = b$")]),
+}
+
+
+def task_features():
+    """Labeled features of subtraction and max(a, b), one row per task; grey: no prompt (b > a)."""
+    fig, axes = plt.subplots(2, 6, figsize=(WIDE, 3.2))
+    for row, (task, (root, feats)) in zip(axes, TASK_FEATURES.items()):
+        acts = np.load(f"{root}/eq_activations/data.npz")
+        scores = pd.read_csv(f"{root}/feature_scores/data.csv").set_index(["layer", "feature"])
+        for ax, (layer, feature, name) in zip(row, feats):
+            r2 = scores.loc[(layer, feature), "best_r2"]
+            if root.endswith("sub"):
+                ax.imshow(np.triu(np.ones((100, 100)), 1), origin="lower", cmap="Greys", vmin=0, vmax=8)
+            ax.imshow(operand_grid(acts, layer, feature), origin="lower", cmap="viridis")
+            ax.set_xticks([]); ax.set_yticks([]); ax.spines[:].set_visible(True)
+            ax.set_title(f"{name}\nL{layer} #{feature}, $R^2$ {r2:.2f}", fontsize=6.5)
+        row[0].set_ylabel(task, fontsize=8)
+    fig.tight_layout(h_pad=1.4, w_pad=0.4)
+    save(fig, "task_features")
+
+
 if __name__ == "__main__":
-    for f in [overview, circles, patching, spectrum_method, clusters, q1_bars, q2_bars, answer, strength]:
+    for f in [overview, circles, patching, spectrum_method, clusters, q1_bars, q2_bars, answer, strength,
+              task_features]:
         try:
             f()
         except Exception as e:                       # keep going; report which figure failed
