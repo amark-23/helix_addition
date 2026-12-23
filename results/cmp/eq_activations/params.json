@@ -1,0 +1,11 @@
+{
+  "model": "meta-llama/Llama-3.2-1B",
+  "transcoders": "llama",
+  "dtype": "float16",
+  "prefix": "calc: max(31,45)=45\ncalc: max(78,29)=78\ncalc: max(52,58)=58\ncalc: max(64,64)=64\n",
+  "pairs": "all_pairs()",
+  "position": "last",
+  "circuit_tracer": "0.5.3",
+  "transformers": "4.57.3",
+  "torch": "2.11.0+cu130"
+}

@@ -1,0 +1,9 @@
+{
+  "labels": "results/cmp/feature_scores",
+  "representation": "spectrum, full grid",
+  "settings": [
+    "kmeans 8"
+  ],
+  "n_components": 30,
+  "seed": 0
+}

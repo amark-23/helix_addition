@@ -1,0 +1,13 @@
+{
+  "labels": "results/cmp/feature_scores",
+  "coarse": {
+    "last digit": "units",
+    "magnitude": "tens",
+    "order": "order",
+    "exact max": "max"
+  },
+  "method": "kmeans",
+  "representation": "spectrum",
+  "n_components": 30,
+  "seed": 0
+}

@@ -1,0 +1,3236 @@
+layer,feature,n_prompts,best_var,family,category,total activation,kmeans 8
+0,1085,9996,tens separate,unclear,mostly active,1429.73779296875,0
+0,1614,9996,max,unclear,mostly active,1522.6959228515625,0
+0,16449,9996,tens separate,magnitude,mostly active,1793.1353759765625,0
+0,19029,9996,max,unclear,mostly active,1746.6676025390625,0
+0,20589,9996,b // 10,unclear,mostly active,2618.82763671875,0
+0,23331,9996,b // 10,magnitude,mostly active,1719.5323486328125,0
+0,28034,9996,tens separate,magnitude,mostly active,1165.0435180664062,1
+0,32010,9996,max,unclear,mostly active,1313.46240234375,0
+0,36827,9996,b // 10,unclear,mostly active,928.3525390625,3
+0,38470,9996,b // 10,magnitude,mostly active,257.6390075683594,1
+0,39297,9996,max,unclear,mostly active,3132.534423828125,0
+0,40522,9996,b // 10,magnitude,mostly active,3298.4052734375,0
+0,41344,9996,max,unclear,mostly active,1064.189697265625,0
+0,44690,9996,b // 10,unclear,mostly active,1365.674560546875,1
+0,49723,9996,b // 10,unclear,mostly active,1930.803955078125,0
+0,60469,4329,b // 10,magnitude,tens,77.76319462060928,1
+0,65364,9996,b // 10,unclear,mostly active,2757.906982421875,0
+0,65663,9996,b // 10,unclear,mostly active,516.1534118652344,1
+0,67379,9996,b // 10,unclear,mostly active,2010.2108154296875,0
+0,71428,9996,tens separate,unclear,mostly active,547.8477172851562,3
+0,77028,9996,max,unclear,mostly active,2099.92626953125,0
+0,77076,9996,tens separate,magnitude,mostly active,1920.4913330078125,1
+0,81778,9996,b // 10,unclear,mostly active,702.8628540039062,3
+0,81812,9996,b // 10,unclear,mostly active,1335.7607421875,0
+0,95113,9996,b // 10,unclear,mostly active,1189.441650390625,0
+0,104360,9996,b // 10,unclear,mostly active,988.2122802734375,0
+0,107240,9996,b // 10,unclear,mostly active,1293.7506103515625,0
+0,109953,9996,b // 10,magnitude,mostly active,1424.3592529296875,0
+0,110612,9996,tens separate,magnitude,mostly active,1436.8021240234375,0
+0,111343,9996,tens separate,unclear,mostly active,1034.0271606445312,0
+0,122403,9996,b // 10,magnitude,mostly active,644.6018981933594,1
+1,5930,9996,b // 10,magnitude,mostly active,274.09942626953125,1
+1,12266,8862,tens separate,unclear,unclear,362.0182081460953,1
+1,12980,66,max,unclear,unclear,0.524078369140625,0
+1,20430,9935,tens separate,unclear,mostly active,403.661737203598,1
+1,36719,9996,max,unclear,mostly active,825.2889404296875,1
+1,37949,9996,tens separate,magnitude,mostly active,1497.6835327148438,1
+1,52718,9996,tens separate,unclear,mostly active,1851.029541015625,1
+1,54309,9996,tens separate,unclear,mostly active,5560.5322265625,1
+1,73204,9883,max,unclear,mostly active,309.531280875206,1
+1,74687,9996,units separate,unclear,mostly active,1447.9295043945312,1
+1,77450,9996,b mod 10,unclear,mostly active,2535.920166015625,0
+1,88927,9996,tens separate,unclear,mostly active,999.8709106445312,1
+1,97550,9996,tens separate,unclear,mostly active,3408.49169921875,0
+1,106777,200,b range,unclear,unclear,21.126754760742188,3
+1,108025,9996,tens separate,unclear,mostly active,932.9297180175781,1
+1,116307,9996,tens separate,magnitude,mostly active,1045.1688232421875,1
+1,120040,9996,tens separate,magnitude,mostly active,833.0223999023438,1
+1,128227,9996,tens separate,magnitude,mostly active,774.8536071777344,1
+2,1200,363,max,unclear,unclear,1.411855697631836,0
+2,2348,9996,tens separate,unclear,mostly active,222.71290969848633,1
+2,5666,9975,max,mixed,mostly active,362.69639325141907,1
+2,9073,9996,tens separate,unclear,mostly active,318.1861267089844,1
+2,10343,9996,max,unclear,mostly active,1716.9033203125,1
+2,13966,1738,b // 10,unclear,unclear,16.025262355804443,1
+2,15310,4440,max,unclear,unclear,34.49705761671066,5
+2,15755,353,b range,magnitude,tens,3.259596109390259,3
+2,16390,675,max,unclear,unclear,5.551799833774567,6
+2,22532,5675,b // 10,magnitude,tens,69.82651221752167,1
+2,25642,2468,tens separate,magnitude,tens,55.43505412340164,1
+2,30736,8695,max,unclear,unclear,139.8591464161873,1
+2,32040,9996,max,unclear,mostly active,2412.9000244140625,1
+2,33235,9996,tens separate,unclear,mostly active,1268.5614013671875,1
+2,37714,9996,max,unclear,mostly active,1933.382080078125,1
+2,39690,309,b range,unclear,unclear,2.2686768770217896,3
+2,39959,9996,max,unclear,mostly active,1703.361572265625,5
+2,43674,1784,b // 10,magnitude,tens,14.01279228925705,1
+2,43706,9996,tens separate,magnitude,mostly active,2432.19580078125,1
+2,46391,1980,max,unclear,unclear,105.19276356697083,5
+2,56696,9996,max,unclear,mostly active,1033.9784240722656,5
+2,57277,1595,max,unclear,unclear,9.652348935604095,1
+2,61037,8881,tens separate,magnitude,tens,204.27416783571243,1
+2,64966,9996,tens separate,unclear,mostly active,1402.3810729980469,1
+2,66294,7726,b // 10,unclear,unclear,112.49566227197647,1
+2,68219,84,max,unclear,unclear,2.4674837589263916,0
+2,71256,9996,max,unclear,mostly active,712.4417724609375,1
+2,77250,9996,tens separate,unclear,mostly active,481.2266731262207,1
+2,80578,9940,tens separate,unclear,mostly active,215.239360332489,1
+2,82521,9996,max,unclear,mostly active,516.8323059082031,1
+2,83044,9996,tens separate,unclear,mostly active,7677.05224609375,0
+2,91965,597,max,unclear,unclear,3.105098605155945,5
+2,92370,9750,tens separate,magnitude,mostly active,1026.876967906952,7
+2,93313,9391,tens separate,unclear,mostly active,164.06278085708618,1
+2,95239,9871,tens separate,magnitude,mostly active,233.91450929641724,1
+2,95439,1325,max,unclear,unclear,12.39025229215622,1
+2,95447,9989,max,exact max,mostly active,538.447392642498,1
+2,102098,9996,tens separate,magnitude,mostly active,222.53793334960938,1
+2,104746,1061,b range,magnitude,tens,11.667681396007538,1
+2,104922,9991,tens separate,unclear,mostly active,667.1301555633545,1
+2,108293,1348,max,unclear,unclear,13.785099267959595,5
+2,114217,9996,tens separate,unclear,mostly active,1166.5947875976562,5
+2,116244,5647,max,unclear,unclear,34.8324294090271,1
+2,118241,24,min range,unclear,unclear,0.6258620023727417,0
+2,120377,9996,max,unclear,mostly active,1490.4398193359375,1
+2,121227,9996,tens separate,magnitude,mostly active,2675.2508544921875,1
+2,122099,9803,tens separate,unclear,mostly active,744.0376179218292,1
+2,124750,3536,tens separate,magnitude,tens,76.69240117073059,1
+2,128107,9996,max,unclear,mostly active,1474.6302795410156,1
+2,129408,6894,tens separate,unclear,unclear,74.12373715639114,1
+2,130304,9996,max,unclear,mostly active,1414.5716552734375,5
+3,1515,37,b range,unclear,unclear,0.23030006885528564,3
+3,2429,9773,tens separate,unclear,mostly active,645.2314701080322,1
+3,4594,9993,tens separate,magnitude,mostly active,2845.526081085205,1
+3,7062,124,a range,unclear,unclear,0.7357901930809021,0
+3,8260,108,max,unclear,unclear,0.8115878701210022,0
+3,8579,9901,max,unclear,mostly active,1544.2723878622055,5
+3,10422,239,b range,unclear,unclear,4.165955424308777,3
+3,10691,4958,tens separate,unclear,unclear,55.686039090156555,1
+3,11683,35,diff range,unclear,unclear,0.26731014251708984,0
+3,13665,9996,tens separate,mixed,mostly active,2253.1357421875,1
+3,14029,9765,max,unclear,mostly active,224.72018909454346,1
+3,15864,164,max,unclear,unclear,0.8569622039794922,0
+3,19859,7051,max,unclear,unclear,310.4450879096985,1
+3,20659,263,a = b,unclear,unclear,3.8209677934646606,2
+3,21656,9995,max,exact max,mostly active,2992.5087280273438,1
+3,23288,9679,tens separate,unclear,mostly active,473.5918837785721,1
+3,26853,74,max,unclear,unclear,0.560727059841156,0
+3,30369,82,a range,unclear,unclear,1.0944643020629883,0
+3,33017,106,b range,unclear,unclear,0.53017258644104,0
+3,34878,7342,tens separate,unclear,unclear,298.7964640259743,1
+3,34895,9996,max,unclear,mostly active,2229.9376220703125,5
+3,36402,9351,tens separate,magnitude,mostly active,297.55920350551605,7
+3,42690,4176,tens separate,unclear,unclear,107.17653089761734,7
+3,44014,9955,min range,unclear,mostly active,910.1766684055328,1
+3,44067,9996,max,unclear,mostly active,3753.48291015625,1
+3,45586,5260,b // 10,unclear,unclear,48.301285326480865,1
+3,46748,9251,max,unclear,mostly active,194.75984716415405,1
+3,49113,9970,max,unclear,mostly active,2729.007318496704,5
+3,49326,9996,max,unclear,mostly active,1661.2762145996094,5
+3,54611,9996,max,unclear,mostly active,958.9262084960938,1
+3,59526,9500,tens separate,unclear,mostly active,524.9081760048866,7
+3,59828,9206,tens separate,mixed,mostly active,487.88022089004517,7
+3,59885,833,max,unclear,unclear,18.974404215812683,5
+3,60025,75,max,unclear,unclear,0.611123263835907,0
+3,65412,5858,tens separate,magnitude,tens,193.5464043021202,7
+3,67897,9996,tens separate,unclear,mostly active,2571.62939453125,5
+3,68921,6480,tens separate,unclear,unclear,394.60380190610886,7
+3,71942,28,max range,unclear,unclear,2.6414936780929565,0
+3,74401,9994,max,mixed,mostly active,872.407470703125,1
+3,76040,111,b range,unclear,unclear,0.8456748723983765,0
+3,76356,442,max,unclear,unclear,3.7627970576286316,5
+3,79510,2924,tens separate,unclear,unclear,44.0415775179863,1
+3,80320,8952,tens separate,unclear,unclear,314.85451316833496,1
+3,81926,9926,tens separate,unclear,mostly active,299.32367861270905,1
+3,82561,6141,max,unclear,unclear,327.2279486656189,1
+3,84817,9996,tens separate,unclear,mostly active,1083.2595672607422,1
+3,92164,9894,max,unclear,mostly active,1289.444610118866,1
+3,92682,9996,tens separate,unclear,mostly active,1466.2575073242188,1
+3,93859,9996,tens separate,unclear,mostly active,1712.6663818359375,1
+3,95111,9988,tens separate,unclear,mostly active,538.1435341835022,1
+3,95333,4695,tens separate,magnitude,tens,124.16202348470688,7
+3,95854,6796,tens separate,unclear,unclear,215.19558429718018,7
+3,97740,109,max,unclear,unclear,2.4427230954170227,0
+3,100603,9992,max,unclear,mostly active,2966.2432975769043,5
+3,101748,3344,max,unclear,unclear,58.59397250413895,7
+3,102357,5747,tens separate,magnitude,tens,233.78163588047028,7
+3,105343,1457,tens separate,unclear,unclear,16.598149836063385,1
+3,105354,9996,b // 10,unclear,mostly active,3866.19873046875,1
+3,105851,7722,tens separate,unclear,unclear,180.3914117217064,1
+3,109815,9937,tens separate,magnitude,mostly active,2108.823941707611,1
+3,110611,25,a = b,unclear,unclear,0.20842373371124268,0
+3,110785,2802,max,unclear,unclear,14.636763215065002,5
+3,116181,1030,b range,magnitude,tens,30.111575603485107,1
+3,116752,102,b range,unclear,unclear,5.555327415466309,3
+3,117725,344,a = b,unclear,unclear,5.546987235546112,2
+3,118041,134,max,unclear,unclear,1.9834368228912354,5
+3,120315,8248,tens separate,unclear,unclear,103.90277779102325,1
+3,120720,9880,max,unclear,mostly active,635.0938220024109,1
+3,121392,28,a range,unclear,unclear,0.08632087707519531,0
+3,123888,6036,min range,unclear,unclear,280.9634481072426,7
+3,124525,37,b range,unclear,unclear,1.0562996864318848,0
+3,127611,6538,max,unclear,unclear,128.85095274448395,1
+3,130297,34,a = b,unclear,unclear,0.8377752304077148,2
+3,131054,104,max,unclear,unclear,2.936075210571289,3
+4,426,9956,tens separate,mixed,mostly active,945.6425168514252,7
+4,1551,32,min range,unclear,unclear,0.10068923234939575,0
+4,3088,9996,tens separate,magnitude,mostly active,1293.5523300170898,7
+4,3099,9996,tens separate,magnitude,mostly active,893.0206146240234,1
+4,3497,109,max,unclear,unclear,1.5660805702209473,0
+4,3889,69,max,unclear,unclear,2.8172836303710938,0
+4,4161,189,b range,unclear,unclear,1.973015546798706,0
+4,4992,21,max,unclear,unclear,0.19684696197509766,2
+4,6666,9996,tens separate,unclear,mostly active,565.6527938842773,7
+4,8198,99,max,unclear,unclear,5.274688720703125,3
+4,8493,5257,tens separate,magnitude,tens,502.33499282598495,7
+4,11103,24,a range,unclear,unclear,0.11280941963195801,0
+4,11651,9996,tens separate,unclear,mostly active,3360.98291015625,1
+4,12299,8390,max,unclear,unclear,113.46068507432938,1
+4,13908,3311,max,unclear,unclear,46.40484827756882,5
+4,15534,27,min // 10,unclear,unclear,1.147939682006836,0
+4,15579,41,b range,unclear,unclear,2.855815887451172,3
+4,16570,86,min range,unclear,unclear,0.2793395519256592,0
+4,19567,127,min range,unclear,unclear,1.2698990106582642,5
+4,23333,5018,tens separate,unclear,unclear,86.76327002048492,7
+4,23809,9994,tens separate,unclear,mostly active,1127.7471652030945,1
+4,25851,6386,tens separate,unclear,unclear,192.27201479673386,1
+4,26103,45,max,unclear,unclear,1.834723949432373,3
+4,26197,61,b range,unclear,unclear,0.25738275051116943,0
+4,26284,9965,tens separate,unclear,mostly active,1618.6742916107178,1
+4,27699,9996,max,unclear,mostly active,2953.233154296875,1
+4,28455,1378,max,unclear,unclear,31.8969104886055,5
+4,29253,7436,"tens (a, b)",magnitude,tens,147.2788090109825,1
+4,29532,4064,tens separate,unclear,unclear,76.57868331670761,1
+4,29659,4660,tens separate,unclear,unclear,62.94465488195419,1
+4,33625,89,max,unclear,unclear,6.163700103759766,3
+4,34255,150,max,unclear,unclear,9.980436325073242,4
+4,34912,91,max,unclear,unclear,3.9737510681152344,0
+4,35291,41,max,unclear,unclear,1.9291958808898926,0
+4,38193,184,b range,unclear,unclear,14.217811346054077,3
+4,38499,93,b range,unclear,unclear,1.2980856895446777,3
+4,38646,30,max,unclear,unclear,1.0879135131835938,3
+4,39855,9996,tens separate,unclear,mostly active,1962.49072265625,1
+4,40820,70,b // 10,unclear,unclear,0.720468282699585,0
+4,40984,42,b range,unclear,unclear,0.2782902717590332,0
+4,41861,401,max,unclear,unclear,3.3452718257904053,6
+4,44560,477,max,unclear,unclear,6.858737230300903,3
+4,45118,9199,tens separate,unclear,mostly active,244.88983911275864,1
+4,45930,88,b range,unclear,unclear,6.135957717895508,3
+4,47458,742,min range,unclear,unclear,7.023234605789185,5
+4,47648,2332,max,unclear,unclear,38.513638377189636,1
+4,47678,73,min range,unclear,unclear,0.8061918616294861,0
+4,51377,281,max,unclear,unclear,2.952658534049988,0
+4,51747,90,b range,unclear,unclear,3.4945499897003174,3
+4,51847,9993,tens separate,unclear,mostly active,1095.240240097046,1
+4,53999,7017,min // 10,magnitude,tens,450.6374189853668,7
+4,55263,9767,tens separate,magnitude,mostly active,840.6069626808167,1
+4,55673,49,max,unclear,unclear,1.3799214959144592,0
+4,55818,1486,max,unclear,unclear,14.720154881477356,3
+4,57770,208,min range,unclear,unclear,3.2098084092140198,5
+4,58915,122,b range,unclear,unclear,9.75993824005127,3
+4,59177,9996,tens separate,unclear,mostly active,1437.7491455078125,1
+4,59178,944,max,unclear,unclear,19.225305438041687,6
+4,60315,1201,"tens (a, b)",magnitude,tens,83.80772095918655,1
+4,62300,8910,tens separate,magnitude,tens,368.67843359708786,7
+4,63171,444,min // 10,unclear,unclear,8.968072593212128,6
+4,65215,6196,tens separate,unclear,unclear,125.59231573343277,7
+4,66210,6910,tens separate,unclear,unclear,178.82168793678284,1
+4,66345,6523,tens separate,unclear,unclear,186.29078578948975,1
+4,67654,9996,tens separate,unclear,mostly active,455.2722415924072,7
+4,67768,2671,max,unclear,unclear,48.197246849536896,7
+4,69215,153,b range,unclear,unclear,12.455008029937744,3
+4,69710,138,a range,unclear,unclear,1.6043797731399536,5
+4,70808,168,max,unclear,unclear,3.3155648708343506,0
+4,71858,3675,tens separate,unclear,unclear,36.30939894914627,7
+4,71940,21,max range,unclear,unclear,0.058728814125061035,0
+4,72400,46,min range,unclear,unclear,2.620656967163086,0
+4,73949,270,b range,unclear,unclear,23.564075589179993,3
+4,74923,428,max,unclear,unclear,17.880483210086823,3
+4,74974,637,max,unclear,unclear,11.798319160938263,6
+4,75466,450,b range,unclear,unclear,60.197014808654785,6
+4,76074,4917,tens separate,magnitude,tens,187.9091938138008,1
+4,76100,1171,max,unclear,unclear,29.265747904777527,5
+4,78285,7199,b // 10,unclear,unclear,108.40772199630737,1
+4,78385,62,b range,unclear,unclear,3.005725145339966,3
+4,78495,7862,max,unclear,unclear,308.7863938808441,7
+4,79388,9674,tens separate,unclear,mostly active,400.51156067848206,1
+4,82993,473,min range,unclear,unclear,17.875401973724365,5
+4,86739,44,min range,unclear,unclear,0.426469087600708,0
+4,87397,258,max,unclear,unclear,6.270195364952087,0
+4,87712,52,b range,unclear,unclear,2.379905641078949,0
+4,88379,23,b range,unclear,unclear,0.05489158630371094,0
+4,88732,518,tens separate,unclear,unclear,11.69404286146164,6
+4,88947,8815,tens separate,unclear,unclear,231.124857544899,1
+4,90664,9696,tens separate,unclear,mostly active,1295.669596195221,1
+4,92120,4384,b // 10,unclear,unclear,90.8448098897934,1
+4,92569,295,b range,unclear,unclear,22.092458724975586,3
+4,93170,1887,tens separate,unclear,unclear,38.400530219078064,1
+4,93849,626,b // 10,unclear,unclear,18.727952361106873,1
+4,94437,102,b range,unclear,unclear,3.178982734680176,3
+4,96492,173,min range,unclear,unclear,1.4399182796478271,0
+4,96525,9855,"tens (a, b)",unclear,mostly active,1011.7919609546661,1
+4,96644,50,min mod 10,unclear,unclear,2.27199125289917,0
+4,97685,9996,tens separate,magnitude,mostly active,1359.3143920898438,1
+4,98679,191,min // 10,unclear,unclear,2.2291535139083862,0
+4,98943,287,"tens (a, b)",unclear,unclear,20.405139446258545,6
+4,100904,3662,max,unclear,unclear,61.82909297943115,5
+4,101004,31,diff range,unclear,unclear,0.3628568649291992,0
+4,102740,118,b range,unclear,unclear,11.765885353088379,3
+4,103421,9995,max,exact max,mostly active,1161.941089630127,1
+4,103798,391,b range,unclear,unclear,1.9167870879173279,3
+4,105908,4031,b // 10,unclear,unclear,33.22583258152008,1
+4,106816,57,b range,unclear,unclear,0.7536439895629883,3
+4,109643,243,b range,unclear,unclear,1.5222235321998596,3
+4,111721,9780,max,unclear,mostly active,1240.2679915428162,1
+4,113379,851,a = b,unclear,unclear,6.029874622821808,2
+4,114019,525,b range,unclear,unclear,13.816283345222473,3
+4,114050,29,max,unclear,unclear,0.5210977792739868,0
+4,114888,37,diff range,unclear,unclear,0.38834989070892334,0
+4,115672,9817,tens separate,unclear,mostly active,921.7066450119019,7
+4,118048,315,max,unclear,unclear,4.737349689006805,3
+4,118496,9990,max,unclear,mostly active,2108.079334259033,1
+4,118944,9186,tens separate,unclear,mostly active,550.0856746435165,1
+4,121468,850,tens separate,unclear,unclear,5.858974039554596,6
+4,121806,58,min range,unclear,unclear,3.080336809158325,3
+4,123719,170,max,unclear,unclear,12.952044010162354,3
+4,125357,47,b range,unclear,unclear,1.4107078909873962,0
+4,129455,35,max,unclear,unclear,0.46434807777404785,0
+4,130561,7322,b // 10,unclear,unclear,131.98665553331375,1
+5,382,110,a range,unclear,unclear,2.2094194293022156,5
+5,1492,310,max,unclear,unclear,2.097185254096985,0
+5,2543,51,b range,unclear,unclear,0.8138960599899292,3
+5,3070,2632,tens separate,unclear,unclear,65.90709257125854,7
+5,4148,150,max,unclear,unclear,6.678752541542053,3
+5,4499,4585,tens separate,unclear,unclear,119.28397351503372,7
+5,6110,9835,tens separate,unclear,mostly active,549.1961394548416,1
+5,8165,9092,max,unclear,mostly active,542.4167481064796,7
+5,14827,41,max,unclear,unclear,1.0130414962768555,0
+5,16229,9996,b // 10,unclear,mostly active,2050.8184204101562,1
+5,19857,9996,tens separate,unclear,mostly active,2755.63671875,1
+5,20377,1750,tens separate,unclear,unclear,38.32183063030243,7
+5,21073,541,diff range,unclear,unclear,4.284738123416901,6
+5,23921,8265,max,mixed,mixed,180.97265273332596,1
+5,24026,4666,tens separate,magnitude,tens,603.0420827865601,1
+5,26378,69,max,unclear,unclear,1.0969572067260742,3
+5,27590,328,max,unclear,unclear,4.151867985725403,5
+5,31326,9996,tens separate,magnitude,mostly active,3548.34521484375,7
+5,31658,9996,tens separate,unclear,mostly active,4718.164978027344,1
+5,31906,8333,tens separate,magnitude,tens,345.9744104743004,1
+5,34523,204,max,unclear,unclear,2.024739980697632,0
+5,34952,263,max,unclear,unclear,3.751923680305481,5
+5,35796,63,b range,unclear,unclear,1.4381308555603027,3
+5,38824,2338,a // 10,unclear,unclear,58.43915373086929,7
+5,42097,111,max,unclear,unclear,1.3763208389282227,0
+5,50377,1516,max,unclear,unclear,15.527471721172333,7
+5,52499,33,a range,unclear,unclear,0.5523805618286133,0
+5,55125,9239,max,unclear,mostly active,279.4791387319565,7
+5,56184,9996,tens separate,mixed,mostly active,1398.3923950195312,7
+5,58332,213,max,unclear,unclear,5.138218402862549,3
+5,58552,109,b range,unclear,unclear,2.206594228744507,3
+5,59590,9947,tens separate,unclear,mostly active,574.6799224615097,1
+5,61653,512,max,unclear,unclear,14.95237284898758,3
+5,61977,9984,tens separate,magnitude,mostly active,704.2494782209396,7
+5,62224,90,a range,unclear,unclear,1.8209903240203857,5
+5,62735,178,min range,unclear,unclear,2.426162600517273,0
+5,63885,3088,tens separate,unclear,unclear,201.35089772939682,7
+5,65776,24,max,unclear,unclear,0.6377077102661133,0
+5,65802,882,max,unclear,unclear,40.99466699361801,1
+5,66288,1125,diff range,unclear,unclear,15.302860856056213,6
+5,66536,4450,max,unclear,unclear,46.706671476364136,1
+5,68539,2366,max,unclear,unclear,43.8959636092186,5
+5,75320,135,max,unclear,unclear,0.7820267677307129,0
+5,77121,1255,tens separate,unclear,unclear,10.964121222496033,1
+5,78565,108,max,unclear,unclear,1.7612083554267883,3
+5,78717,9996,tens separate,magnitude,mostly active,2559.4237060546875,1
+5,82110,9959,max,unclear,mostly active,1200.2552042007446,1
+5,83367,8885,tens separate,unclear,unclear,794.9481139779091,1
+5,84240,3161,tens separate,unclear,unclear,56.99514788389206,1
+5,84873,9968,tens separate,unclear,mostly active,598.5629301071167,7
+5,85146,8906,tens separate,unclear,unclear,347.9464240670204,1
+5,86245,4882,tens separate,unclear,unclear,61.668241798877716,7
+5,89135,296,"tens (a, b)",unclear,unclear,5.331115663051605,6
+5,89423,9521,tens separate,magnitude,mostly active,689.5751112103462,7
+5,90865,76,a range,unclear,unclear,1.0976521968841553,0
+5,92381,312,max,unclear,unclear,6.9941558837890625,6
+5,93962,938,a range,unclear,unclear,16.817889750003815,5
+5,95802,9994,tens separate,mixed,mostly active,894.9462945461273,7
+5,98319,9941,max,unclear,mostly active,790.0199337005615,1
+5,100122,47,max,unclear,unclear,0.44423598051071167,3
+5,100245,7159,max,unclear,unclear,110.17187565565109,1
+5,100531,8176,"tens (a, b)",unclear,unclear,368.43432182073593,7
+5,101267,3117,"tens (a, b)",unclear,unclear,65.96014922857285,1
+5,102525,3496,tens separate,unclear,unclear,58.83084815740585,7
+5,104301,35,max,unclear,unclear,0.9406437873840332,6
+5,104564,5117,b // 10,unclear,unclear,74.15140581130981,1
+5,104769,9087,tens separate,magnitude,mostly active,157.6294520497322,1
+5,105485,9996,max,unclear,mostly active,1541.406620502472,1
+5,105930,9996,tens separate,unclear,mostly active,978.7859802246094,1
+5,106108,402,max,unclear,unclear,17.51961189508438,5
+5,107333,2134,tens separate,unclear,unclear,25.91777068376541,7
+5,108188,365,max,unclear,unclear,1.6274617910385132,3
+5,109243,1216,b range,magnitude,tens,61.79842567443848,1
+5,109766,9568,tens separate,magnitude,mostly active,577.0201246142387,7
+5,110185,9996,max,unclear,mostly active,3124.4495849609375,1
+5,110820,598,max,unclear,unclear,12.835121870040894,6
+5,111042,40,min range,unclear,unclear,0.4599308967590332,0
+5,111202,80,b range,unclear,unclear,0.8230878114700317,3
+5,111248,62,a range,unclear,unclear,0.8628230094909668,0
+5,115300,40,b range,unclear,unclear,0.6769582629203796,3
+5,115414,1466,tens separate,unclear,unclear,7.937898099422455,6
+5,115525,25,min range,unclear,unclear,1.2164459228515625,0
+5,116449,837,tens separate,unclear,unclear,11.783502399921417,6
+5,118595,343,b range,unclear,unclear,15.848174810409546,3
+5,119373,30,max,unclear,unclear,0.1028594970703125,0
+5,119727,9932,tens separate,magnitude,mostly active,757.1744365692139,1
+5,120366,42,max,unclear,unclear,0.6187567710876465,0
+5,121404,121,max,unclear,unclear,6.581431269645691,3
+5,121601,85,b range,unclear,unclear,3.16845703125,3
+5,122620,126,max,unclear,unclear,2.55676531791687,3
+5,123810,153,max,unclear,unclear,2.3039889335632324,3
+5,124039,90,min range,unclear,unclear,0.6030980348587036,0
+5,124291,292,max,unclear,unclear,5.309682548046112,0
+5,128378,891,min // 10,unclear,unclear,11.850658774375916,5
+5,130761,24,max range,unclear,unclear,1.4610004425048828,0
+5,130986,337,a range,unclear,unclear,9.52240651845932,5
+6,1039,98,b range,unclear,unclear,2.937490463256836,3
+6,2003,9989,tens separate,unclear,mostly active,459.4902174472809,7
+6,2699,925,max,unclear,unclear,16.142304241657257,1
+6,2700,101,a range,unclear,unclear,0.9474477767944336,0
+6,3065,78,b range,unclear,unclear,1.8835492134094238,3
+6,5988,7821,tens separate,magnitude,tens,446.16619753837585,7
+6,7818,1101,tens separate,unclear,unclear,38.923956990242004,6
+6,8468,21,min range,unclear,unclear,0.17406129837036133,0
+6,8648,593,tens separate,unclear,unclear,3.773038923740387,5
+6,9057,423,b range,unclear,unclear,2.367941975593567,3
+6,9635,305,b range,unclear,unclear,24.378138542175293,3
+6,10617,1085,max,unclear,unclear,9.082028090953827,6
+6,12348,116,diff range,unclear,unclear,0.9415962100028992,0
+6,12375,3192,tens separate,unclear,unclear,239.57734960317612,1
+6,13010,3107,tens separate,unclear,unclear,29.200487077236176,1
+6,13036,22,max range,unclear,unclear,0.358461856842041,0
+6,13530,2104,"tens (a, b)",unclear,unclear,16.860536992549896,7
+6,13780,3677,tens separate,unclear,unclear,62.96169054508209,1
+6,14962,5232,"tens (a, b)",magnitude,tens,182.23173636198044,1
+6,15605,21,max,unclear,unclear,0.22166776657104492,0
+6,16295,150,max,unclear,unclear,1.7283441424369812,5
+6,16502,9626,min // 10,magnitude,mostly active,922.1735633611679,7
+6,17035,88,diff range,unclear,unclear,1.3008396625518799,3
+6,17212,1136,b range,magnitude,tens,79.99663603305817,1
+6,19716,77,max,unclear,unclear,1.4262235164642334,5
+6,21344,9830,tens separate,magnitude,mostly active,575.6045889854431,7
+6,21458,94,b range,unclear,unclear,2.0978596210479736,3
+6,21496,1852,tens separate,unclear,unclear,49.42539209127426,1
+6,21921,638,min // 10,unclear,unclear,11.788958370685577,6
+6,25592,2368,max,unclear,unclear,38.91272687911987,1
+6,25689,9917,b // 10,magnitude,mostly active,1607.3738069534302,1
+6,26327,372,"tens (a, b)",unclear,unclear,18.59164583683014,6
+6,29164,3956,tens separate,unclear,unclear,44.00741970539093,7
+6,32008,100,b range,unclear,unclear,9.954437255859375,3
+6,32489,1237,b // 10,unclear,unclear,14.077147841453552,3
+6,32565,9444,tens separate,mixed,mostly active,385.59208327531815,7
+6,33492,117,max,unclear,unclear,1.8197061419487,3
+6,34196,794,b range,unclear,unclear,41.323949098587036,3
+6,35236,1672,tens separate,unclear,unclear,41.59904497861862,7
+6,35514,9990,tens separate,unclear,mostly active,338.51054763793945,1
+6,35805,100,b range,unclear,unclear,1.6987069249153137,3
+6,35930,9996,tens separate,unclear,mostly active,657.8991928100586,7
+6,36348,358,b range,unclear,unclear,12.237599194049835,3
+6,36600,2804,tens separate,unclear,unclear,61.111728847026825,7
+6,37825,8058,min // 10,magnitude,tens,251.217433989048,7
+6,38390,96,b range,unclear,unclear,4.978504180908203,3
+6,39327,345,max,unclear,unclear,2.285915970802307,0
+6,40034,640,min // 10,unclear,unclear,12.239664196968079,3
+6,40105,5166,min // 10,unclear,unclear,217.99845039844513,1
+6,41210,9374,tens separate,unclear,mostly active,249.96228355169296,1
+6,41344,2286,diff range,unclear,unclear,63.46768659353256,7
+6,41788,7989,tens separate,magnitude,tens,439.62908416986465,7
+6,41824,7111,b // 10,unclear,unclear,213.28950345516205,1
+6,42461,3452,max,unclear,unclear,81.90774148702621,5
+6,42966,254,a = b,unclear,unclear,2.363424301147461,2
+6,43317,3680,tens separate,unclear,unclear,49.33624875545502,7
+6,43494,432,b range,unclear,unclear,5.5600738525390625,6
+6,43591,3364,tens separate,unclear,unclear,90.27264440059662,7
+6,43819,7739,tens separate,unclear,unclear,267.7724762558937,7
+6,44089,670,tens separate,unclear,unclear,5.4273911118507385,3
+6,45873,71,max,unclear,unclear,1.434788465499878,3
+6,46074,217,min range,unclear,unclear,2.1971851587295532,6
+6,46779,9996,tens separate,unclear,mostly active,911.0429382324219,1
+6,48189,100,b range,unclear,unclear,8.350692749023438,3
+6,49364,2684,min // 10,magnitude,tens,80.78271526098251,7
+6,49824,81,b range,unclear,unclear,4.23912239074707,3
+6,50450,871,tens separate,unclear,unclear,10.945499420166016,6
+6,50794,9979,tens separate,unclear,mostly active,782.4579157829285,1
+6,50805,2871,tens separate,unclear,unclear,54.914719462394714,1
+6,52349,3669,a // 10,magnitude,tens,141.67054039239883,7
+6,53737,9802,min // 10,unclear,mostly active,1697.0431156158447,1
+6,53790,8406,max,unclear,unclear,371.8497306704521,1
+6,54876,958,"tens (a, b)",unclear,unclear,18.09286469221115,6
+6,55172,34,max range,unclear,unclear,0.2289128303527832,0
+6,55683,30,b range,unclear,unclear,0.39560747146606445,0
+6,56641,429,max,unclear,unclear,5.36486428976059,3
+6,58134,100,min range,unclear,unclear,0.7657589912414551,3
+6,58549,233,diff range,unclear,unclear,2.1065415740013123,0
+6,60375,578,"tens (a, b)",unclear,unclear,4.220106840133667,6
+6,60864,4692,tens separate,unclear,unclear,101.04683846235275,7
+6,61286,9254,max,unclear,mostly active,295.98349463939667,1
+6,61499,6008,tens separate,magnitude,tens,185.03656023740768,7
+6,62788,56,min range,unclear,unclear,0.19534969329833984,0
+6,62922,165,diff range,unclear,unclear,1.7455973029136658,0
+6,63150,682,max,unclear,unclear,6.427211046218872,3
+6,64212,9061,tens separate,unclear,mostly active,420.66148215532303,7
+6,64317,432,a range,unclear,unclear,8.48554015159607,5
+6,65304,286,min range,unclear,unclear,12.211935222148895,5
+6,66797,47,diff range,unclear,unclear,0.46449971199035645,0
+6,67186,9702,max,unclear,mostly active,887.9194513559341,1
+6,67298,140,a range,unclear,unclear,1.8272002339363098,6
+6,67333,9986,max,unclear,mostly active,541.4986830353737,1
+6,67406,7811,tens separate,unclear,unclear,352.26434779167175,1
+6,67730,270,min // 10,unclear,unclear,1.9075252413749695,3
+6,67791,9996,max,unclear,mostly active,1544.44384765625,5
+6,67884,60,min // 10,unclear,unclear,0.38860225677490234,0
+6,68428,26,max,unclear,unclear,1.2039203643798828,0
+6,69852,200,b range,unclear,unclear,3.2403112649917603,3
+6,71226,9996,tens separate,magnitude,mostly active,1266.2782592773438,7
+6,72232,37,b range,unclear,unclear,0.30013954639434814,3
+6,72691,53,diff range,unclear,unclear,0.3086671233177185,2
+6,73192,7781,max,unclear,unclear,233.3781977891922,1
+6,73247,658,b range,unclear,unclear,24.34778141975403,3
+6,74233,3356,min // 10,unclear,unclear,48.62733602523804,1
+6,75198,4842,max,unclear,unclear,90.41881328821182,1
+6,75208,435,max,unclear,unclear,7.84053510427475,3
+6,76577,7930,tens separate,unclear,unclear,281.39821261167526,7
+6,76786,3629,min range,unclear,unclear,35.39819115400314,1
+6,76991,490,b range,unclear,unclear,31.043288707733154,3
+6,77549,152,b range,unclear,unclear,3.3468713760375977,3
+6,79780,681,a range,unclear,unclear,10.016041576862335,6
+6,79968,213,min range,unclear,unclear,2.6831284165382385,3
+6,81421,9147,tens separate,magnitude,mostly active,394.0605889558792,7
+6,81884,1297,max,unclear,unclear,36.784743309020996,5
+6,83067,108,max,unclear,unclear,1.5492488145828247,0
+6,84321,9995,max,unclear,mostly active,390.46440410614014,1
+6,85149,1099,min range,unclear,unclear,76.91116958856583,1
+6,85666,1174,max,unclear,unclear,24.796382308006287,7
+6,87076,58,max,unclear,unclear,0.6480734944343567,6
+6,88331,9983,tens separate,unclear,mostly active,2360.258544921875,1
+6,88448,9780,tens separate,magnitude,mostly active,553.7073769569397,7
+6,88467,81,b range,unclear,unclear,4.238378524780273,3
+6,89238,9996,b // 10,magnitude,mostly active,1331.4175987243652,1
+6,89504,37,b range,unclear,unclear,0.12262958288192749,0
+6,91109,6361,tens separate,mixed,mixed,217.44875574111938,7
+6,91799,504,a range,unclear,unclear,6.537761032581329,5
+6,92021,723,"tens (a, b)",magnitude,tens,28.15359139442444,6
+6,92167,281,max,unclear,unclear,8.022228956222534,0
+6,92234,184,b range,unclear,unclear,3.154683828353882,3
+6,93356,101,a range,unclear,unclear,1.100309133529663,0
+6,94387,9996,tens separate,magnitude,mostly active,1838.3033752441406,1
+6,95006,4981,tens separate,unclear,unclear,63.0218003988266,1
+6,95117,240,max,unclear,unclear,4.401707589626312,0
+6,97097,1105,tens separate,unclear,unclear,27.63479995727539,7
+6,97754,125,b range,unclear,unclear,3.568942427635193,3
+6,97936,9935,tens separate,unclear,mostly active,585.9288479685783,7
+6,98187,148,b range,unclear,unclear,22.152909755706787,3
+6,98597,3672,tens separate,unclear,unclear,74.74949413537979,7
+6,99927,103,b range,unclear,unclear,1.680314540863037,3
+6,100608,9993,tens separate,magnitude,mostly active,825.916971206665,7
+6,100957,63,max,unclear,unclear,2.5271849632263184,0
+6,101083,35,b range,unclear,unclear,1.407163381576538,3
+6,101974,51,a range,unclear,unclear,0.2484266757965088,0
+6,102043,9996,tens separate,unclear,mostly active,2657.216064453125,7
+6,102046,138,"tens (a, b)",unclear,unclear,1.8414747714996338,6
+6,102090,29,max,unclear,unclear,0.2469615936279297,0
+6,102105,5350,tens separate,unclear,unclear,122.83330416679382,7
+6,106657,40,b range,unclear,unclear,0.358306884765625,3
+6,108347,42,max,unclear,unclear,0.9878278970718384,0
+6,109459,1226,max,unclear,unclear,10.3809175491333,6
+6,109550,279,b range,unclear,unclear,13.872498512268066,3
+6,110000,6575,tens separate,unclear,unclear,214.59860688447952,7
+6,111265,46,max,unclear,unclear,1.296931266784668,0
+6,112949,7725,max,unclear,unclear,237.0968451499939,1
+6,113464,316,max,unclear,unclear,11.074413061141968,3
+6,114839,9996,tens separate,unclear,mostly active,1114.7157592773438,1
+6,115425,6337,a // 10,unclear,unclear,129.13486701250076,7
+6,115977,9996,tens separate,magnitude,mostly active,1455.5118865966797,1
+6,117378,4926,tens separate,unclear,unclear,165.42864537239075,7
+6,117651,6723,tens separate,magnitude,tens,320.39379382133484,7
+6,120010,9996,tens separate,unclear,mostly active,1150.9388122558594,1
+6,120904,6417,min // 10,magnitude,tens,777.6730344295502,1
+6,120979,9981,tens separate,magnitude,mostly active,1423.0890827178955,7
+6,121227,4873,tens separate,unclear,unclear,167.65357571840286,7
+6,121288,9860,tens separate,magnitude,mostly active,1369.1820559501648,1
+6,122017,279,max,unclear,unclear,12.614919185638428,5
+6,122497,8894,tens separate,magnitude,tens,338.77751702070236,1
+6,123130,23,a range,unclear,unclear,0.2698073387145996,0
+6,124028,109,min range,unclear,unclear,0.8981136083602905,3
+6,124918,111,max,unclear,unclear,1.4037470817565918,0
+6,126079,9996,tens separate,unclear,mostly active,2613.699462890625,1
+6,128755,9980,tens separate,unclear,mostly active,1270.319791316986,1
+6,129649,731,max,unclear,unclear,7.344450354576111,6
+6,129995,51,b range,unclear,unclear,0.9095878601074219,3
+6,130545,193,"tens (a, b)",unclear,unclear,5.596978783607483,6
+6,130813,9996,tens separate,magnitude,mostly active,3992.824951171875,7
+7,532,813,max,unclear,unclear,8.31525456905365,5
+7,541,56,max,exact max,max,2.6962896585464478,3
+7,1515,77,b range,unclear,unclear,3.1472299098968506,3
+7,1682,45,min range,unclear,unclear,1.3803035020828247,0
+7,1814,41,max,unclear,unclear,0.35660386085510254,0
+7,2152,590,b range,magnitude,tens,21.73106276988983,1
+7,2534,34,max,unclear,unclear,0.45873022079467773,0
+7,2706,283,min // 10,unclear,unclear,4.933770656585693,2
+7,3129,9996,tens separate,magnitude,mostly active,1494.8892822265625,1
+7,3171,7560,tens separate,unclear,unclear,618.7911735773087,1
+7,3182,985,tens separate,unclear,unclear,37.78971457481384,6
+7,3702,3044,tens separate,unclear,unclear,47.81067329645157,7
+7,4445,222,"tens (a, b)",unclear,unclear,8.913136005401611,6
+7,5441,9927,min // 10,unclear,mostly active,1064.0338960886002,1
+7,5838,92,a = b,unclear,unclear,3.5522823333740234,2
+7,5968,9110,"tens (a, b)",magnitude,mostly active,1006.1249021887779,1
+7,6052,3633,tens separate,magnitude,tens,118.88499385118484,1
+7,7306,9141,tens separate,unclear,mostly active,786.8084555864334,1
+7,7408,9286,tens separate,unclear,mostly active,641.7302549481392,7
+7,7745,27,max,unclear,unclear,0.9723014831542969,0
+7,9396,91,max,unclear,unclear,3.307698965072632,3
+7,11425,216,max,unclear,unclear,17.43315029144287,3
+7,12037,6811,max,unclear,unclear,183.32653415203094,1
+7,12795,165,b range,unclear,unclear,6.143358111381531,3
+7,13169,248,max,unclear,unclear,7.252615451812744,0
+7,13951,28,min range,unclear,unclear,2.0113210678100586,0
+7,14129,7330,tens separate,unclear,unclear,197.38416814804077,1
+7,15321,8078,tens separate,magnitude,tens,352.63794779777527,7
+7,15395,8583,max,unclear,unclear,463.8845964670181,1
+7,16407,9949,max,unclear,mostly active,1552.264254808426,1
+7,16865,31,a = b,unclear,unclear,1.8477439880371094e-06,2
+7,17820,496,"tens (a, b)",unclear,unclear,20.8244189620018,6
+7,18607,9865,tens separate,magnitude,mostly active,741.154403924942,7
+7,18629,7460,tens separate,unclear,unclear,363.54128390550613,1
+7,19910,87,b range,unclear,unclear,2.664181709289551,3
+7,20823,633,max,unclear,unclear,9.269562363624573,6
+7,22776,287,max,unclear,unclear,5.676591992378235,3
+7,22942,5266,tens separate,unclear,unclear,0.00031387805938720703,7
+7,27262,121,max,unclear,unclear,6.397711157798767,3
+7,27409,605,a range,unclear,unclear,23.15132188796997,5
+7,27414,95,max,unclear,unclear,1.9145526885986328,0
+7,27514,159,b range,unclear,unclear,1.4793384671211243,3
+7,27890,9996,"tens (a, b)",magnitude,mostly active,11016.109375,1
+7,28534,29,diff range,unclear,unclear,0.36296147108078003,0
+7,28692,2064,b // 10,unclear,unclear,82.32131743431091,1
+7,29112,28,b range,unclear,unclear,0.18879717588424683,3
+7,29402,2775,min range,unclear,unclear,123.00611352920532,1
+7,30116,80,max,unclear,unclear,1.039742887020111,3
+7,30481,4559,tens separate,unclear,unclear,68.29308640956879,1
+7,30829,4970,tens separate,magnitude,tens,225.34357744455338,1
+7,31357,9652,tens separate,unclear,mostly active,972.9438876509666,7
+7,31511,5466,"tens (a, b)",unclear,unclear,161.6376212835312,1
+7,31564,647,tens separate,unclear,unclear,21.941683053970337,6
+7,32195,9996,tens separate,mixed,mostly active,2033.7220458984375,7
+7,32423,201,max,unclear,unclear,8.773283004760742,0
+7,32982,9994,tens separate,magnitude,mostly active,1431.549809217453,7
+7,33657,652,a range,unclear,unclear,17.17499542236328,5
+7,34405,759,max,unclear,unclear,20.33365488052368,3
+7,34537,6998,tens separate,mixed,mixed,666.8912155032158,7
+7,34559,92,max,unclear,unclear,4.791977882385254,0
+7,34967,9986,tens separate,magnitude,mostly active,1380.670998096466,7
+7,37148,2831,max,unclear,unclear,176.55621939897537,1
+7,37613,3005,min // 10,magnitude,tens,73.99548280239105,7
+7,38996,9996,tens separate,unclear,mostly active,3406.83447265625,1
+7,39619,24,min range,unclear,unclear,1.042062759399414,0
+7,39632,550,b range,unclear,unclear,18.300222873687744,1
+7,39683,113,b range,unclear,unclear,3.377077579498291,3
+7,40264,393,a range,unclear,unclear,9.689001142978668,6
+7,40278,9864,tens separate,unclear,mostly active,455.47332298755646,7
+7,40924,39,max,unclear,unclear,0.4601249694824219,3
+7,41132,9673,tens separate,unclear,mostly active,743.6101474165916,1
+7,41155,7176,max,unclear,unclear,416.6731102466583,1
+7,41915,3394,"tens (a, b)",magnitude,tens,258.1774397492409,7
+7,42980,9342,tens separate,magnitude,mostly active,998.5176846981049,7
+7,43071,9996,tens separate,magnitude,mostly active,1933.7650146484375,7
+7,43579,9996,"tens (a, b)",unclear,mostly active,1798.9676666259766,1
+7,46750,420,max,mixed,mixed,11.03475934267044,6
+7,47400,71,b range,unclear,unclear,1.2233085632324219,3
+7,48017,9996,tens separate,unclear,mostly active,2406.2689208984375,7
+7,48501,786,min // 10,unclear,unclear,27.208709120750427,6
+7,50557,137,b range,unclear,unclear,9.499210953712463,3
+7,50701,20,diff range,unclear,unclear,0.047355055809020996,0
+7,50901,8837,tens separate,magnitude,tens,392.53519999980927,7
+7,52825,9994,tens separate,unclear,mostly active,762.8178911209106,7
+7,53112,9995,tens separate,unclear,mostly active,2603.673508644104,1
+7,53179,166,a = b,unclear,unclear,9.188557386398315,2
+7,54214,107,b range,unclear,unclear,0.9571611881256104,6
+7,54673,50,max,exact max,max,1.9095020294189453,3
+7,55351,58,a range,unclear,unclear,0.8209261894226074,0
+7,55697,2267,min // 10,unclear,unclear,17.809932470321655,1
+7,55871,1486,"tens (a, b)",unclear,unclear,100.77664399147034,7
+7,56222,1431,"tens (a, b)",magnitude,tens,23.678701519966125,7
+7,56322,2218,tens separate,unclear,unclear,20.851056277751923,1
+7,57582,9996,tens separate,unclear,mostly active,5590.741943359375,1
+7,58148,3627,max,unclear,unclear,145.90174478292465,5
+7,58847,45,max,unclear,unclear,0.9096695184707642,3
+7,59364,1413,tens separate,unclear,unclear,34.84740686416626,5
+7,60547,63,max,unclear,unclear,1.8310060501098633,3
+7,60691,9957,tens separate,unclear,mostly active,1803.3375860452652,7
+7,60837,2205,diff range,unclear,unclear,56.610686898231506,6
+7,62016,186,b range,unclear,unclear,2.0923378467559814,6
+7,62291,98,max,unclear,unclear,6.205828666687012,3
+7,62698,1330,tens separate,unclear,unclear,58.74923849105835,5
+7,63132,96,min range,unclear,unclear,1.3327969312667847,0
+7,64073,98,min range,unclear,unclear,1.347362995147705,0
+7,64129,7232,tens separate,mixed,mixed,139.507803440094,1
+7,64707,88,b range,unclear,unclear,3.294704258441925,3
+7,64943,9996,tens separate,magnitude,mostly active,1120.6551818847656,7
+7,66246,97,max,unclear,unclear,0.854531466960907,3
+7,67189,3478,"tens (a, b)",magnitude,tens,248.77837044000626,7
+7,67400,5958,tens separate,unclear,unclear,202.69305157661438,7
+7,67758,9995,tens separate,unclear,mostly active,845.8064880371094,7
+7,67763,309,"tens (a, b)",unclear,unclear,6.976952910423279,6
+7,68165,9996,tens separate,magnitude,mostly active,1949.7714233398438,7
+7,68530,9107,tens separate,magnitude,mostly active,312.0668672323227,7
+7,68836,393,"tens (a, b)",unclear,unclear,16.78505778312683,6
+7,68953,30,a range,unclear,unclear,0.3941335678100586,0
+7,69092,6794,max,unclear,unclear,237.58952552080154,7
+7,70453,141,a = b,order,order,23.210022926330566,2
+7,71801,2196,min range,magnitude,tens,193.77565813064575,1
+7,72249,9869,a = b,order,mostly active,985.1572892665863,7
+7,72408,688,max,unclear,unclear,29.33722895383835,5
+7,73513,7846,"tens (a, b)",unclear,unclear,185.77022963762283,1
+7,73549,42,min range,unclear,unclear,0.20174658298492432,0
+7,73988,1797,max,exact max,max,29.33872151374817,5
+7,74265,124,b range,unclear,unclear,4.288633346557617,3
+7,74752,9996,tens separate,magnitude,mostly active,1556.3533325195312,7
+7,75232,46,b range,unclear,unclear,0.5202405452728271,3
+7,75537,9967,max,unclear,mostly active,973.8311643600464,1
+7,76034,9978,tens separate,unclear,mostly active,1400.4669227600098,7
+7,78276,131,max,unclear,unclear,0.8159974217414856,3
+7,78340,9995,min // 10,unclear,mostly active,1209.4212799072266,7
+7,78409,27,max,unclear,unclear,0.18021631240844727,0
+7,78427,3480,max,unclear,unclear,85.57716774940491,1
+7,79974,41,a = b,unclear,unclear,0.8056845664978027,0
+7,81939,293,max,unclear,unclear,1.950686752796173,5
+7,82735,2432,"tens (a, b)",unclear,unclear,45.65443480014801,6
+7,83118,141,max,unclear,unclear,4.679635167121887,2
+7,83345,3965,tens separate,magnitude,tens,145.15233153104782,1
+7,83513,4840,tens separate,unclear,unclear,103.47244191169739,1
+7,83590,1489,b // 10,magnitude,tens,28.1772723197937,1
+7,84114,3354,tens separate,unclear,unclear,38.49296563863754,1
+7,88339,9996,tens separate,unclear,mostly active,2712.755859375,7
+7,88465,47,a = b,unclear,unclear,1.3568770289421082,0
+7,88957,9735,tens separate,magnitude,mostly active,561.531641304493,1
+7,89284,297,min range,unclear,unclear,8.686079263687134,5
+7,91589,9993,max,unclear,mostly active,1706.6291732788086,7
+7,91976,703,max,unclear,unclear,23.530177891254425,3
+7,93632,2819,tens separate,unclear,unclear,51.98444139957428,7
+7,94043,380,max // 10,unclear,unclear,10.508826792240143,6
+7,94117,536,max,unclear,unclear,7.865440368652344,5
+7,94277,5483,tens separate,magnitude,tens,379.90364933013916,1
+7,94431,9618,tens separate,magnitude,mostly active,771.641809463501,7
+7,94599,455,min // 10,unclear,unclear,3.337227523326874,5
+7,95090,119,a range,unclear,unclear,2.650299549102783,5
+7,95127,23,max,unclear,unclear,0.7106771469116211,0
+7,95316,9390,tens separate,magnitude,mostly active,1236.7246465682983,7
+7,96704,142,b range,unclear,unclear,6.737309694290161,3
+7,99561,1371,diff range,unclear,unclear,38.352623641490936,7
+7,99955,425,b range,unclear,unclear,9.76402872800827,3
+7,100852,491,"tens (a, b)",unclear,unclear,12.018633604049683,6
+7,102461,3712,tens separate,unclear,unclear,101.74848872423172,7
+7,102520,66,max,unclear,unclear,1.951422929763794,0
+7,104618,935,tens separate,unclear,unclear,17.53683775663376,1
+7,105916,77,max,unclear,unclear,1.844607412815094,6
+7,105955,5340,tens separate,unclear,unclear,130.40307706594467,7
+7,107575,48,b range,unclear,unclear,1.024674892425537,3
+7,109628,9992,tens separate,unclear,mostly active,1037.315800666809,7
+7,111160,801,"tens (a, b)",unclear,unclear,8.937220335006714,6
+7,111616,9996,tens separate,magnitude,mostly active,1211.7183227539062,7
+7,111637,825,min range,unclear,unclear,14.867562055587769,1
+7,111916,2302,b // 10,magnitude,tens,181.57274889945984,1
+7,112294,40,min range,unclear,unclear,0.6843628883361816,3
+7,112562,24,diff range,unclear,unclear,0.3547630310058594,0
+7,112569,291,max,unclear,unclear,8.62416958808899,5
+7,112979,6350,tens separate,magnitude,tens,291.62164956331253,7
+7,114249,20,a range,unclear,unclear,0.40524864196777344,0
+7,116075,120,b range,unclear,unclear,9.402177333831787,3
+7,116427,3259,tens separate,unclear,unclear,40.83626353740692,7
+7,117129,1290,"tens (a, b)",unclear,unclear,51.01431995630264,6
+7,117284,228,max,unclear,unclear,4.696054816246033,5
+7,117535,3872,tens separate,unclear,unclear,153.011787712574,7
+7,117621,1199,tens separate,unclear,unclear,24.406515896320343,6
+7,119930,40,a range,unclear,unclear,1.1438887119293213,0
+7,120291,9996,tens separate,magnitude,mostly active,2921.67333984375,7
+7,120363,29,diff range,unclear,unclear,0.3037843704223633,0
+7,121081,28,b range,unclear,unclear,0.1995430588722229,0
+7,121662,236,min // 10,unclear,unclear,3.287540376186371,0
+7,121769,26,b range,unclear,unclear,0.9137210845947266,0
+7,122635,8561,tens separate,magnitude,tens,720.9650988578796,7
+7,122888,2398,tens separate,unclear,unclear,88.30168217420578,5
+7,122919,902,"tens (a, b)",unclear,unclear,21.532407641410828,6
+7,122964,337,b range,unclear,unclear,7.176170170307159,3
+7,123742,6026,max,unclear,unclear,73.90041482448578,1
+7,123878,188,max,unclear,unclear,3.161885917186737,0
+7,124396,9996,tens separate,magnitude,mostly active,2591.5011596679688,1
+7,125648,3646,tens separate,unclear,unclear,123.5774832367897,7
+7,126958,194,a range,unclear,unclear,1.96206396818161,5
+7,127936,20,a range,unclear,unclear,0.56732177734375,0
+7,130264,191,b range,unclear,unclear,12.353889405727386,3
+7,131032,209,diff range,unclear,unclear,2.3811309337615967,6
+8,866,1364,"tens (a, b)",unclear,unclear,22.801932394504547,7
+8,1205,9996,b // 10,magnitude,mostly active,3897.312255859375,1
+8,1223,4203,tens separate,magnitude,tens,134.07738023996353,7
+8,1431,5776,min // 10,magnitude,tens,1000.9696134924889,7
+8,1504,38,max,unclear,unclear,0.46900683641433716,3
+8,2014,205,max,unclear,unclear,2.947514533996582,3
+8,2398,82,a = b,order,order,5.5552473068237305,2
+8,3231,3926,tens separate,unclear,unclear,179.60447996854782,1
+8,3690,95,max,mixed,mixed,3.2116003036499023,6
+8,4047,9048,"tens (a, b)",magnitude,mostly active,389.7320395708084,1
+8,4565,8583,tens separate,magnitude,tens,986.1180257201195,7
+8,4674,7707,tens separate,unclear,unclear,500.697615981102,7
+8,4805,203,max,unclear,unclear,5.820742726325989,3
+8,5146,47,a = b,unclear,unclear,1.69950270652771,2
+8,6246,192,max,unclear,unclear,3.926728367805481,6
+8,6865,64,min range,unclear,unclear,6.068915843963623,0
+8,8819,47,max,unclear,unclear,1.112671136856079,0
+8,9465,472,max,unclear,unclear,5.225403964519501,0
+8,9683,9996,max,unclear,mostly active,3343.88427734375,7
+8,10553,489,a = b,order,order,33.882784366607666,2
+8,10591,9996,max,unclear,mostly active,5788.6064453125,1
+8,10886,1109,a range,unclear,unclear,7.3931490778923035,6
+8,11458,83,a range,unclear,unclear,5.449684143066406,5
+8,12097,2621,min // 10,magnitude,tens,73.30648148059845,7
+8,12561,9996,tens separate,unclear,mostly active,7921.51123046875,7
+8,12943,3332,"tens (a, b)",magnitude,tens,95.89613234996796,7
+8,14878,9996,tens separate,unclear,mostly active,2487.6145629882812,7
+8,15173,506,b range,magnitude,tens,57.92029666900635,3
+8,15622,137,max,unclear,unclear,3.1731810569763184,2
+8,17006,556,b range,unclear,unclear,10.494478404521942,5
+8,17088,234,max,unclear,unclear,4.026751697063446,6
+8,18575,4224,"tens (a, b)",magnitude,tens,90.88834184408188,7
+8,19487,400,min range,unclear,unclear,14.845904290676117,5
+8,19904,539,max,unclear,unclear,5.984750151634216,6
+8,20028,7050,tens separate,unclear,unclear,275.06563782691956,7
+8,20131,1426,b // 10,unclear,unclear,11.506335854530334,6
+8,20642,60,a = b,unclear,unclear,4.058351516723633,2
+8,21396,647,a = b,unclear,unclear,12.184991002082825,2
+8,21465,6342,tens separate,unclear,unclear,207.4768198132515,7
+8,22365,70,max,unclear,unclear,0.8687951564788818,0
+8,22632,215,min range,unclear,unclear,8.095280528068542,5
+8,23374,5175,"tens (a, b)",unclear,unclear,178.31338506937027,7
+8,23663,55,a = b,unclear,unclear,1.2078251838684082,2
+8,24506,1041,a // 10,unclear,unclear,14.867805004119873,6
+8,24822,302,diff range,unclear,unclear,4.9458810687065125,6
+8,25737,1338,tens separate,unclear,unclear,34.60301613807678,6
+8,26566,21,max,unclear,unclear,0.3530106544494629,0
+8,26821,2063,b // 10,magnitude,tens,96.81585597991943,1
+8,27069,41,min range,unclear,unclear,0.79425048828125,0
+8,30130,4817,b // 10,magnitude,tens,710.8047744035721,1
+8,31767,1484,"tens (a, b)",unclear,unclear,143.456214427948,7
+8,33528,7178,"tens (a, b)",unclear,unclear,197.6164762377739,1
+8,33869,9515,tens separate,unclear,mostly active,780.3461948037148,1
+8,33908,575,max,unclear,unclear,25.205127358436584,5
+8,34613,8458,tens separate,magnitude,tens,517.0710358023643,7
+8,35810,5283,max,unclear,unclear,359.25913190841675,7
+8,36594,30,b range,unclear,unclear,0.6846637725830078,0
+8,36924,9996,tens separate,unclear,mostly active,1888.5157470703125,7
+8,38187,110,a = b,order,order,12.274805068969727,2
+8,38328,24,diff range,unclear,unclear,0.4405403137207031,0
+8,38771,38,a range,unclear,unclear,0.7223963737487793,5
+8,40107,1123,"tens (a, b)",unclear,unclear,17.6878000497818,7
+8,40403,7221,"tens (a, b)",magnitude,tens,242.66514670848846,7
+8,40652,8197,"tens (a, b)",magnitude,tens,586.0014261007309,7
+8,40738,1316,"tens (a, b)",unclear,unclear,30.756350457668304,7
+8,41076,9645,tens separate,unclear,mostly active,1216.3654367923737,7
+8,41351,9989,tens separate,unclear,mostly active,1999.6865119934082,7
+8,42581,3139,"tens (a, b)",unclear,unclear,99.16009992361069,7
+8,42618,97,a = b,order,order,11.716135025024414,2
+8,42620,9996,min // 10,magnitude,mostly active,5214.5015869140625,7
+8,42671,204,max,unclear,unclear,3.6485771536827087,5
+8,43045,6184,"tens (a, b)",magnitude,tens,224.6471397280693,7
+8,43215,9970,max,unclear,mostly active,2961.3149223327637,7
+8,43628,1038,tens separate,unclear,unclear,23.751254677772522,3
+8,43645,41,max range,unclear,unclear,0.9030993580818176,0
+8,43810,1297,max,unclear,unclear,29.668738424777985,6
+8,44595,1164,"tens (a, b)",unclear,unclear,29.990158200263977,2
+8,44927,1613,"tens (a, b)",magnitude,tens,91.97957825660706,7
+8,45200,398,a range,unclear,unclear,4.300033628940582,6
+8,45402,9986,tens separate,unclear,mostly active,3408.0899682044983,1
+8,45860,3640,tens separate,unclear,unclear,148.19414007663727,7
+8,48471,3337,tens separate,unclear,unclear,62.85545575618744,1
+8,49069,206,max // 10,unclear,unclear,3.5797447562217712,6
+8,49139,8531,"tens (a, b)",unclear,unclear,545.6293191313744,1
+8,49179,29,b range,unclear,unclear,0.45257073640823364,0
+8,49992,5873,"tens (a, b)",magnitude,tens,606.9795162081718,7
+8,49996,398,min // 10,unclear,unclear,26.60459852218628,2
+8,50425,9791,tens separate,unclear,mostly active,815.0124794244766,7
+8,50426,91,b range,unclear,unclear,0.86005699634552,0
+8,51022,9719,"tens (a, b)",magnitude,mostly active,1086.7012012600899,7
+8,51317,76,b range,unclear,unclear,1.714483916759491,3
+8,51511,1134,max,unclear,unclear,44.96523457765579,7
+8,52265,9075,max // 10,magnitude,mostly active,1033.9041623473167,7
+8,53475,9996,tens separate,unclear,mostly active,1197.9257507324219,1
+8,54303,9996,tens separate,magnitude,mostly active,7263.590576171875,7
+8,54529,7689,tens separate,unclear,unclear,391.9531235098839,7
+8,54600,7340,tens separate,mixed,mixed,674.3059195876122,7
+8,54925,1875,"tens (a, b)",unclear,unclear,70.72322964668274,7
+8,54931,3875,tens separate,unclear,unclear,127.54728162288666,7
+8,55680,2113,"tens (a, b)",magnitude,tens,141.7077518105507,6
+8,56254,4424,tens separate,unclear,unclear,95.25423556566238,1
+8,56803,9996,"tens (a, b)",unclear,mostly active,3248.66357421875,7
+8,57372,80,min range,unclear,unclear,2.1611486673355103,3
+8,57470,176,min range,unclear,unclear,1.6573333740234375,0
+8,58088,96,max,unclear,unclear,2.7279276847839355,0
+8,58779,569,tens separate,unclear,unclear,24.70607739686966,3
+8,59609,5928,"tens (a, b)",magnitude,tens,243.13103049993515,7
+8,60065,571,min range,unclear,unclear,22.7111337184906,1
+8,60697,70,b range,unclear,unclear,3.2826693058013916,3
+8,60701,56,a = b,unclear,unclear,0.5137495994567871,0
+8,61263,28,diff range,unclear,unclear,0.23704278469085693,0
+8,61727,6263,"tens (a, b)",magnitude,tens,309.49868458509445,7
+8,62025,35,a = b,unclear,unclear,4.157867431640625,2
+8,62028,9890,tens separate,magnitude,mostly active,880.6031241416931,7
+8,62706,702,max,unclear,unclear,23.450077295303345,5
+8,63402,9241,tens separate,unclear,mostly active,556.3407730460167,1
+8,64114,168,a = b,unclear,unclear,3.1757014989852905,0
+8,64379,2238,max,unclear,unclear,32.80332988500595,1
+8,64767,22,max,unclear,unclear,0.4763498306274414,0
+8,64969,607,diff range,unclear,unclear,18.92444121837616,6
+8,65053,3751,tens separate,unclear,unclear,100.1842914223671,7
+8,65249,301,max,unclear,unclear,12.17172783613205,5
+8,65784,823,"tens (a, b)",magnitude,tens,31.645869493484497,7
+8,66057,7911,min // 10,magnitude,tens,605.1687613129616,7
+8,67701,3646,"tens (a, b)",unclear,unclear,151.4240139722824,7
+8,68220,445,"tens (a, b)",unclear,unclear,3.7302456498146057,6
+8,68255,2022,"tens (a, b)",magnitude,tens,23.59583282470703,7
+8,68857,7690,min // 10,unclear,unclear,359.02044039964676,7
+8,68939,2479,max,mixed,mixed,40.97085726261139,7
+8,69125,144,a = b,order,order,19.338135719299316,2
+8,69219,9996,tens separate,unclear,mostly active,5468.1917724609375,1
+8,69321,3355,tens separate,unclear,unclear,55.52422219514847,7
+8,69385,20,max,unclear,unclear,0.344024658203125,0
+8,69453,118,a range,unclear,unclear,3.457586169242859,0
+8,69724,518,a range,unclear,unclear,31.13110786676407,6
+8,71323,9872,tens separate,magnitude,mostly active,1369.7907787561417,1
+8,72479,9804,"tens (a, b)",magnitude,mostly active,2780.0070633888245,1
+8,72606,9549,tens separate,unclear,mostly active,1020.9495303034782,7
+8,72706,9988,tens separate,unclear,mostly active,2120.549747467041,7
+8,73251,9985,tens separate,mixed,mostly active,1135.8620104789734,7
+8,74184,67,b range,unclear,unclear,1.7640082240104675,3
+8,74282,53,min range,unclear,unclear,1.0118534564971924,0
+8,74478,328,"tens (a, b)",unclear,unclear,6.575636506080627,6
+8,74757,9637,tens separate,unclear,mostly active,265.1824099421501,1
+8,74769,356,"tens (a, b)",unclear,unclear,10.461971759796143,6
+8,75450,9551,max,mixed,mostly active,537.7541460990906,7
+8,75515,752,max,unclear,unclear,25.928759396076202,5
+8,77412,109,min // 10,unclear,unclear,3.485746383666992,6
+8,78207,1315,tens separate,unclear,unclear,17.216250360012054,3
+8,78489,318,max,unclear,unclear,7.647319734096527,0
+8,78548,238,b range,unclear,unclear,5.0683441162109375,3
+8,79185,67,max,unclear,unclear,2.020946741104126,3
+8,79309,231,a = b,order,order,9.688673734664917,2
+8,80999,454,diff range,unclear,unclear,2.0038333535194397,6
+8,81031,74,max,unclear,unclear,5.1864283084869385,2
+8,82888,58,max,unclear,unclear,0.9484279751777649,0
+8,83351,4236,tens separate,unclear,unclear,205.4897763133049,7
+8,84162,390,a = b,unclear,unclear,15.303945779800415,5
+8,84179,123,max,unclear,unclear,0.6378013491630554,0
+8,84494,69,b range,unclear,unclear,0.9752862453460693,0
+8,84615,8347,tens separate,magnitude,tens,917.4305502176285,1
+8,85288,9972,tens separate,unclear,mostly active,2826.732015609741,7
+8,85492,3506,a // 10,unclear,unclear,157.61544597148895,7
+8,86377,9973,tens separate,unclear,mostly active,1270.7856345176697,1
+8,86534,9996,"tens (a, b)",magnitude,mostly active,3500.9373168945312,7
+8,86843,1682,a = b,order,order,357.0617825984955,2
+8,87107,9996,tens separate,unclear,mostly active,4731.6378173828125,1
+8,87177,9996,"tens (a, b)",unclear,mostly active,4294.79736328125,1
+8,87440,20,min // 10,unclear,unclear,0.2561044692993164,0
+8,87698,224,a = b,order,order,44.28736877441406,2
+8,88334,9996,tens separate,magnitude,mostly active,3236.1595458984375,1
+8,88887,65,a range,unclear,unclear,0.8246471881866455,5
+8,89224,9996,tens separate,magnitude,mostly active,7827.624267578125,7
+8,89505,9261,tens separate,magnitude,mostly active,760.46546626091,7
+8,90625,22,a = b,unclear,unclear,0.9590682983398438,2
+8,91331,186,max,unclear,unclear,2.251866936683655,6
+8,91405,4041,"tens (a, b)",magnitude,tens,345.70760732889175,7
+8,91852,6312,max,unclear,unclear,201.04649758338928,7
+8,92125,22,a = b,unclear,unclear,0.46403586864471436,0
+8,92512,112,a = b,unclear,unclear,3.8855093717575073,2
+8,92543,9024,tens separate,mixed,mostly active,578.0276569128036,7
+8,92976,99,diff range,unclear,unclear,2.5563161969184875,2
+8,93483,9780,"tens (a, b)",magnitude,mostly active,1869.1961488723755,7
+8,94513,48,a = b,unclear,unclear,0.18703162670135498,0
+8,97812,9600,max,unclear,mostly active,903.2949631214142,1
+8,98359,29,min range,unclear,unclear,0.2608304023742676,0
+8,99237,9945,a = b,unclear,mostly active,3844.3024287223816,7
+8,100065,284,diff range,unclear,unclear,8.149139165878296,2
+8,100580,371,max,unclear,unclear,4.497505605220795,5
+8,100630,709,b // 10,unclear,unclear,14.009137451648712,5
+8,100814,9967,tens separate,magnitude,mostly active,1315.0601414442062,7
+8,101445,27,diff range,unclear,unclear,0.13103759288787842,0
+8,101675,9996,tens separate,magnitude,mostly active,1812.4363403320312,7
+8,102102,99,a = b,unclear,unclear,5.687540531158447,2
+8,102120,134,a = b,unclear,unclear,5.873689889907837,2
+8,102279,22,a = b,unclear,unclear,1.9761333465576172,2
+8,102922,124,max,unclear,unclear,2.8140684366226196,3
+8,103221,7728,tens separate,magnitude,tens,358.81418228149414,7
+8,103321,1183,"tens (a, b)",magnitude,tens,58.70169895887375,7
+8,103566,312,min range,unclear,unclear,6.518638074398041,6
+8,103962,6473,tens separate,unclear,unclear,344.8487700223923,7
+8,104671,39,a = b,unclear,unclear,1.6646077632904053,2
+8,106008,26,min range,unclear,unclear,0.23932325839996338,0
+8,106157,85,a range,unclear,unclear,2.4854440689086914,5
+8,107173,9802,max,unclear,mostly active,1485.3938958644867,1
+8,107347,9996,tens separate,unclear,mostly active,6217.8297119140625,7
+8,109259,1054,tens separate,unclear,unclear,34.70442533493042,3
+8,109539,43,b range,unclear,unclear,0.8083403706550598,3
+8,109596,34,diff range,unclear,unclear,0.23691093921661377,0
+8,112008,1358,"tens (a, b)",unclear,unclear,34.031727373600006,3
+8,112256,113,a = b,order,order,11.166655540466309,2
+8,112567,7808,"tens (a, b)",magnitude,tens,1079.975485265255,7
+8,113058,9804,tens separate,unclear,mostly active,1775.5233263969421,1
+8,113223,462,tens separate,unclear,unclear,5.769592106342316,6
+8,113489,9995,max,exact max,mostly active,1831.589319229126,7
+8,114163,9991,tens separate,unclear,mostly active,1762.1326179504395,7
+8,114544,199,a range,unclear,unclear,3.523284912109375,5
+8,114571,9330,tens separate,magnitude,mostly active,1379.0688321590424,7
+8,115531,117,a = b,order,order,14.967326164245605,2
+8,116309,3198,tens separate,unclear,unclear,117.32731956243515,5
+8,116362,1189,max,unclear,unclear,50.992407381534576,1
+8,116412,97,max,unclear,unclear,3.391411781311035,3
+8,116516,125,"tens (a, b)",unclear,unclear,1.7977782487869263,6
+8,117213,2854,tens separate,unclear,unclear,48.373628199100494,7
+8,117280,3377,min // 10,unclear,unclear,129.14049822092056,7
+8,117849,157,max,unclear,unclear,5.019214868545532,3
+8,118562,44,max,unclear,unclear,0.7976932525634766,6
+8,119558,703,b // 10,unclear,unclear,27.948263943195343,1
+8,119899,88,max,unclear,unclear,2.07368803024292,0
+8,120531,8806,tens separate,magnitude,tens,568.4242818951607,7
+8,120741,2147,tens separate,unclear,unclear,51.3647283911705,1
+8,121302,464,min // 10,unclear,unclear,18.262144565582275,6
+8,121663,8499,tens separate,magnitude,tens,739.5601365566254,1
+8,123154,117,a = b,unclear,unclear,12.7098970413208,2
+8,124049,645,b range,unclear,unclear,17.761008143424988,6
+8,124539,358,a = b,order,order,7.942530274391174,2
+8,124591,266,a = b,unclear,unclear,9.496431052684784,2
+8,124784,39,a = b,unclear,unclear,3.3059463500976562,2
+8,124916,511,max,unclear,unclear,3.045797348022461e-05,6
+8,126495,60,max,unclear,unclear,3.5827178955078125,5
+8,126525,9932,tens separate,unclear,mostly active,1001.4482065439224,1
+8,126672,1267,max,mixed,mixed,29.39488410949707,6
+8,127084,9985,tens separate,unclear,mostly active,2083.1684472560883,7
+8,127205,3537,tens separate,unclear,unclear,145.94002574682236,7
+8,128495,3989,tens separate,magnitude,tens,322.66072368621826,1
+8,129876,3144,min // 10,mixed,mixed,63.98179775476456,7
+9,439,42,a = b,unclear,unclear,1.8919696807861328,2
+9,1019,68,diff range,unclear,unclear,1.0776596069335938,0
+9,3752,48,diff range,unclear,unclear,2.1331706047058105,2
+9,4000,43,diff range,unclear,unclear,0.6233401298522949,0
+9,4843,9842,"tens (a, b)",mixed,mostly active,2557.8718395233154,7
+9,4939,33,diff range,unclear,unclear,1.1010627746582031,0
+9,6014,74,a = b,order,order,4.647467613220215,2
+9,6326,1065,"tens (a, b)",unclear,unclear,45.673504412174225,7
+9,7517,7811,b // 10,unclear,unclear,453.0014149546623,1
+9,7798,87,a = b,order,order,6.756996154785156,2
+9,7812,45,a = b,unclear,unclear,1.1105175018310547,2
+9,8016,352,diff range,unclear,unclear,10.782393097877502,2
+9,8590,5280,"tens (a, b)",magnitude,tens,371.9688199162483,1
+9,8624,7056,tens separate,unclear,unclear,281.0966919064522,7
+9,9121,1614,max,unclear,unclear,23.298771560192108,1
+9,10620,5934,"tens (a, b)",magnitude,tens,1113.4066093564034,7
+9,10958,3452,"tens (a, b)",magnitude,tens,191.94474190473557,7
+9,13449,2371,"tens (a, b)",magnitude,tens,109.95250934362411,7
+9,13862,9996,tens separate,unclear,mostly active,3315.2532348632812,1
+9,14381,7444,"tens (a, b)",magnitude,tens,167.8889101743698,7
+9,16714,39,diff range,unclear,unclear,0.5910577774047852,2
+9,17186,2813,tens separate,unclear,unclear,97.0029177069664,1
+9,17250,9494,tens separate,magnitude,mostly active,1985.8693521022797,7
+9,20013,172,b range,unclear,unclear,8.930547714233398,3
+9,20266,258,a = b,order,order,40.09964108467102,2
+9,21299,9855,"tens (a, b)",magnitude,mostly active,1218.5750572681427,1
+9,23755,129,diff range,unclear,unclear,6.556949615478516,2
+9,23953,703,a = b,unclear,unclear,67.36309963464737,2
+9,25540,7072,"tens (a, b)",unclear,unclear,511.53404915332794,7
+9,25713,71,diff range,unclear,unclear,2.6817013025283813,2
+9,26240,39,a = b,unclear,unclear,1.8175239562988281,2
+9,27130,9963,tens separate,unclear,mostly active,1238.7218537330627,1
+9,27464,216,max,unclear,unclear,3.1196383237838745,5
+9,27696,100,max,unclear,unclear,2.5588459968566895,3
+9,27773,416,a = b,unclear,unclear,20.300135850906372,2
+9,28615,9897,a = b,order,mostly active,2168.7508544921875,7
+9,29319,7782,diff range,unclear,unclear,570.7653389573097,1
+9,29595,1191,diff range,unclear,unclear,142.1636129617691,2
+9,30038,233,max,unclear,unclear,1.5244117379188538,0
+9,33480,3181,"tens (a, b)",unclear,unclear,72.96841353178024,1
+9,34107,178,max,unclear,unclear,3.2674214839935303,3
+9,34652,174,max,unclear,unclear,4.595889210700989,3
+9,34789,697,"tens (a, b)",unclear,unclear,62.719509959220886,6
+9,35054,492,max,unclear,unclear,16.43487560749054,5
+9,35563,439,min // 10,unclear,unclear,18.667978048324585,6
+9,36216,7727,"tens (a, b)",magnitude,tens,348.5752529501915,7
+9,37473,117,diff range,unclear,unclear,2.513696610927582,2
+9,37821,66,max,unclear,unclear,0.5195742249488831,3
+9,39235,63,b range,unclear,unclear,0.9933187961578369,3
+9,40806,99,a = b,order,order,41.25701904296875,2
+9,41161,123,a = b,order,order,17.540413856506348,2
+9,41562,100,max,unclear,unclear,1.6555715799331665,6
+9,41705,24,diff range,unclear,unclear,0.46300840377807617,0
+9,42841,61,a = b,order,order,1.0999817848205566,2
+9,43942,8667,a // 10,unclear,unclear,601.6608403921127,7
+9,44022,9994,"tens (a, b)",magnitude,mostly active,1711.7975425720215,7
+9,44566,2826,tens separate,unclear,unclear,80.92705065011978,1
+9,44634,9995,min // 10,unclear,mostly active,2449.153335571289,7
+9,45907,9996,tens separate,magnitude,mostly active,3026.7486572265625,7
+9,47498,41,min range,unclear,unclear,0.6006360054016113,0
+9,47548,721,"tens (a, b)",unclear,unclear,12.20526373386383,5
+9,48042,973,"tens (a, b)",unclear,unclear,28.567728459835052,6
+9,48570,235,diff range,unclear,unclear,3.0204285383224487,2
+9,49662,26,diff range,unclear,unclear,1.3277206420898438,2
+9,49668,391,a = b,unclear,unclear,22.368438005447388,2
+9,52167,9606,tens separate,unclear,mostly active,1307.2494666576385,7
+9,53040,497,b range,unclear,unclear,9.108782589435577,3
+9,53338,4824,b // 10,magnitude,tens,518.4034081101418,7
+9,53457,115,min range,unclear,unclear,3.5198296308517456,3
+9,53713,4114,"tens (a, b)",unclear,unclear,272.8042533993721,7
+9,56490,554,"tens (a, b)",unclear,unclear,12.705108523368835,6
+9,57532,992,a // 10,unclear,unclear,20.050344824790955,1
+9,57664,3631,"tens (a, b)",magnitude,tens,125.58029741048813,7
+9,58250,9965,a // 10,unclear,mostly active,1946.77649974823,7
+9,60532,154,diff range,unclear,unclear,2.308931589126587,0
+9,60573,25,b range,unclear,unclear,0.5989770889282227,3
+9,61874,237,min range,unclear,unclear,4.4161659479141235,3
+9,62930,42,a = b,unclear,unclear,1.2240869998931885,2
+9,63204,2903,tens separate,unclear,unclear,92.80387008190155,7
+9,63563,75,a = b,order,order,6.990221977233887,2
+9,64200,137,b range,unclear,unclear,1.941785454750061,3
+9,64965,1380,diff range,unclear,unclear,63.475275576114655,6
+9,65709,86,a = b,order,order,8.62150764465332,2
+9,66436,6002,a > b,order,order,800.0125423073769,7
+9,66644,568,tens separate,unclear,unclear,18.12817680835724,6
+9,66779,56,min // 10,unclear,unclear,1.6511011123657227,0
+9,67078,31,b range,unclear,unclear,0.6351680755615234,3
+9,68241,9994,max,mixed,mostly active,4403.3267822265625,7
+9,69863,629,"tens (a, b)",unclear,unclear,15.755180776119232,6
+9,69879,449,a = b,unclear,unclear,14.062541723251343,2
+9,70628,863,"tens (a, b)",unclear,unclear,32.225886166095734,6
+9,71347,2991,"tens (a, b)",magnitude,tens,205.37611705064774,7
+9,71821,151,max range,unclear,unclear,2.326698899269104,0
+9,72975,60,b range,unclear,unclear,2.180387496948242,3
+9,74124,3064,"tens (a, b)",mixed,mixed,69.90501409769058,6
+9,74861,22,a = b,unclear,unclear,0.5933103561401367,2
+9,75339,6992,a // 10,unclear,unclear,504.9859120249748,7
+9,75342,87,a range,unclear,unclear,1.1292786598205566,0
+9,76354,9971,"tens (a, b)",magnitude,mostly active,1604.1346244812012,7
+9,79439,3050,"tens (a, b)",unclear,unclear,190.25913900136948,6
+9,79637,34,max range,unclear,unclear,0.5881644487380981,0
+9,80027,1424,"tens (a, b)",unclear,unclear,23.090710639953613,6
+9,81384,926,a = b,order,order,82.7323169708252,2
+9,81609,2124,max,unclear,unclear,61.58267521858215,3
+9,82226,9996,"tens (a, b)",magnitude,mostly active,2431.8709716796875,7
+9,83441,105,diff range,unclear,unclear,2.7051353454589844,2
+9,83805,9341,"tens (a, b)",magnitude,mostly active,902.8488196134567,1
+9,83832,9757,"tens (a, b)",magnitude,mostly active,1415.0208103060722,7
+9,84085,2593,"tens (a, b)",magnitude,tens,678.7696690559387,7
+9,84527,9305,tens separate,magnitude,mostly active,725.414558172226,7
+9,84861,7532,"tens (a, b)",unclear,unclear,219.85343778133392,7
+9,85868,6259,diff range,unclear,unclear,429.5041531920433,7
+9,85916,1036,"tens (a, b)",unclear,unclear,23.361532509326935,6
+9,87241,5545,"tens (a, b)",magnitude,tens,371.1854763031006,7
+9,87827,32,a = b,unclear,unclear,1.0903310775756836,2
+9,89563,20,a = b,unclear,unclear,0.524470329284668,2
+9,90403,401,"tens (a, b)",unclear,unclear,9.367566049098969,6
+9,91040,77,b range,unclear,unclear,4.124009609222412,3
+9,91147,730,diff range,unclear,unclear,32.19614815711975,6
+9,92074,4555,a > b,order,order,1836.4456632137299,7
+9,92359,339,min // 10,unclear,unclear,13.840218901634216,6
+9,92696,149,max,unclear,unclear,0.8903708457946777,0
+9,93633,6620,min // 10,magnitude,tens,603.4018071889877,7
+9,93682,9996,"tens (a, b)",magnitude,mostly active,8612.94482421875,1
+9,93922,1173,"tens (a, b)",magnitude,tens,252.06782919168472,6
+9,94293,5473,"tens (a, b)",unclear,unclear,291.20792841911316,5
+9,94674,179,a = b,order,order,4.29035609960556,2
+9,95610,20,diff range,unclear,unclear,0.3277875781059265,0
+9,96575,3773,"tens (a, b)",unclear,unclear,147.11260157823563,6
+9,97290,639,min range,unclear,unclear,15.07729423046112,6
+9,98187,79,diff range,unclear,unclear,0.9546256065368652,0
+9,99475,56,a = b,unclear,unclear,4.02924919128418,2
+9,99503,6174,tens separate,unclear,unclear,477.64052736759186,7
+9,99778,524,diff range,unclear,unclear,52.778000354766846,6
+9,101154,5931,"tens (a, b)",magnitude,tens,692.0339399576187,7
+9,101166,1337,tens separate,unclear,unclear,139.26781457662582,1
+9,102440,9243,"tens (a, b)",magnitude,mostly active,2518.379495382309,7
+9,102764,5816,"tens (a, b)",unclear,unclear,278.66675329208374,7
+9,103307,171,diff range,unclear,unclear,13.685643911361694,2
+9,103937,120,a = b,order,order,12.822830200195312,2
+9,104075,9996,tens separate,unclear,mostly active,4556.084716796875,7
+9,106548,9996,tens separate,magnitude,mostly active,1759.3858337402344,7
+9,107084,153,max,unclear,unclear,5.566355049610138,0
+9,107277,4023,"tens (a, b)",magnitude,tens,644.8239951729774,7
+9,107395,4537,"tens (a, b)",magnitude,tens,159.40233021974564,7
+9,108999,2622,"tens (a, b)",unclear,unclear,154.1497147679329,6
+9,109796,3257,tens separate,unclear,unclear,171.83518087863922,7
+9,110426,96,max,unclear,unclear,3.7707343101501465,3
+9,110834,47,b range,unclear,unclear,0.7282593846321106,3
+9,111389,5864,tens separate,unclear,unclear,195.3801627755165,1
+9,111411,117,"tens (a, b)",unclear,unclear,1.7439641952514648,6
+9,111571,2650,a > b,unclear,unclear,89.61073988676071,7
+9,111675,65,a = b,unclear,unclear,0.8209347724914551,2
+9,111836,9996,tens separate,unclear,mostly active,4561.1728515625,7
+9,111871,6477,tens separate,unclear,unclear,249.19289529323578,7
+9,112968,350,max,unclear,unclear,5.3511767983436584,6
+9,112972,9945,tens separate,magnitude,mostly active,1545.4088695049286,1
+9,113470,1672,"tens (a, b)",unclear,unclear,114.13628029823303,6
+9,114077,7292,"tens (a, b)",magnitude,tens,266.1069618463516,7
+9,114581,419,a = b,order,order,48.19222354888916,2
+9,114659,2090,tens separate,unclear,unclear,61.055766344070435,1
+9,114833,187,diff range,unclear,unclear,5.7320451736450195,3
+9,115773,716,"tens (a, b)",unclear,unclear,32.0155171751976,6
+9,115878,1770,max,unclear,unclear,38.47201317548752,5
+9,116346,1230,"tens (a, b)",unclear,unclear,46.12640279531479,7
+9,116619,274,min // 10,unclear,unclear,2.16998428106308,6
+9,116941,8447,"tens (a, b)",magnitude,tens,528.7406690716743,7
+9,117149,259,a = b,unclear,unclear,13.395199060440063,2
+9,118657,352,diff range,unclear,unclear,17.33484947681427,3
+9,118878,59,diff range,unclear,unclear,0.39457011222839355,0
+9,119405,9993,max,mixed,mostly active,2801.5919647216797,7
+9,119756,664,"tens (a, b)",unclear,unclear,36.173303723335266,6
+9,119986,205,max // 10,unclear,unclear,3.852138936519623,3
+9,120947,414,diff range,unclear,unclear,11.184569001197815,6
+9,122353,1179,"tens (a, b)",unclear,unclear,35.1486212015152,6
+9,123032,2905,"tens (a, b)",magnitude,tens,148.2856040596962,7
+9,124115,2924,"tens (a, b)",unclear,unclear,142.3728722333908,7
+9,124387,74,a = b,order,order,2.910628318786621,2
+9,126679,54,max,unclear,unclear,0.8595068454742432,3
+9,127420,370,"tens (a, b)",unclear,unclear,26.354121208190918,6
+9,128216,694,"tens (a, b)",unclear,unclear,31.73113787174225,3
+9,128217,124,min // 10,unclear,unclear,4.829805970191956,2
+9,128282,235,max,unclear,unclear,2.0073269605636597,3
+9,128483,9996,tens separate,unclear,mostly active,913.3189487457275,1
+9,130830,6435,tens separate,unclear,unclear,224.96788555383682,7
+9,131032,9995,a > b,mixed,mostly active,1876.857421875,7
+9,131038,7314,tens separate,magnitude,tens,700.258484005928,7
+10,2509,2495,min // 10,unclear,unclear,229.34232461452484,1
+10,3322,4178,"tens (a, b)",magnitude,tens,359.76826989650726,7
+10,6096,4666,tens separate,unclear,unclear,105.09691286087036,1
+10,6218,71,diff range,unclear,unclear,0.9304688572883606,0
+10,6364,111,b // 10,unclear,unclear,1.7207937240600586,3
+10,6383,9871,"tens (a, b)",unclear,mostly active,1897.2904648780823,7
+10,6503,963,max // 10,unclear,unclear,45.6416312456131,6
+10,6958,2191,a // 10,unclear,unclear,89.84347933530807,7
+10,7113,404,"tens (a, b)",unclear,unclear,25.088125586509705,6
+10,7368,39,min range,unclear,unclear,0.9655065536499023,0
+10,8069,1301,diff range,unclear,unclear,84.11400389671326,2
+10,8099,53,max,unclear,unclear,1.4666714668273926,0
+10,8427,8562,"tens (a, b)",magnitude,tens,460.4983248114586,7
+10,9743,38,a = b,unclear,unclear,0.8085947036743164,2
+10,10318,77,"tens (a, b)",unclear,unclear,1.475883960723877,0
+10,10762,1591,diff range,unclear,unclear,190.77488434314728,6
+10,13368,8371,"tens (a, b)",magnitude,tens,431.95878744125366,7
+10,13408,394,max,unclear,unclear,6.8012582659721375,6
+10,13520,575,"tens (a, b)",unclear,unclear,24.712685227394104,6
+10,13535,465,min range,unclear,unclear,21.959322690963745,3
+10,13968,9125,tens separate,magnitude,mostly active,1950.7388923168182,7
+10,14846,8298,tens separate,magnitude,tens,221.30971431732178,7
+10,15367,38,diff range,unclear,unclear,9.691871643066406,2
+10,15678,713,a = b,order,order,20.861071705818176,2
+10,16198,9972,a // 10,unclear,mostly active,1676.3778281211853,7
+10,17820,9530,tens separate,unclear,mostly active,1074.4857114553452,7
+10,17943,61,b range,unclear,unclear,1.7618341445922852,3
+10,18203,69,a = b,order,order,4.605653762817383,2
+10,18251,29,diff range,unclear,unclear,1.0478992462158203,0
+10,18429,1234,a range,unclear,unclear,12.138038873672485,5
+10,18559,231,max,unclear,unclear,4.286959588527679,6
+10,18596,83,max,unclear,unclear,3.5880286693573,3
+10,19057,33,min range,unclear,unclear,0.6033945679664612,0
+10,19227,144,a = b,unclear,unclear,5.328640937805176,2
+10,20056,145,diff range,unclear,unclear,2.581567883491516,0
+10,21214,53,a = b,unclear,unclear,2.0802671909332275,2
+10,21669,122,min range,unclear,unclear,2.956594944000244,3
+10,21930,3647,tens separate,magnitude,tens,129.97552055120468,7
+10,23377,199,diff range,unclear,unclear,1.0059958696365356,0
+10,24240,1613,"tens (a, b)",magnitude,tens,200.51625645160675,7
+10,24558,89,a = b,order,order,4.410846710205078,2
+10,25019,1211,"tens (a, b)",unclear,unclear,47.614999890327454,6
+10,25094,138,diff range,unclear,unclear,4.2062190771102905,2
+10,26474,27,diff range,unclear,unclear,0.8407444953918457,2
+10,26910,3105,"tens (a, b)",magnitude,tens,107.67366188764572,7
+10,26983,21,min range,unclear,unclear,0.34845542907714844,0
+10,27026,201,max,unclear,unclear,2.5528849363327026,3
+10,27569,85,a = b,unclear,unclear,2.71015465259552,2
+10,27984,4155,max // 10,unclear,unclear,155.8818998336792,7
+10,28262,462,b range,unclear,unclear,6.618361830711365,3
+10,29279,6563,"tens (a, b)",magnitude,tens,276.20778173208237,7
+10,29619,735,diff range,unclear,unclear,90.88111174106598,2
+10,30883,9738,tens separate,magnitude,mostly active,865.6545866727829,7
+10,31592,1089,max,unclear,unclear,25.68828582763672,3
+10,31847,4432,max,unclear,unclear,277.0053608417511,7
+10,31877,73,a = b,order,order,1.635204792022705,2
+10,32422,641,a = b,unclear,unclear,150.8543119430542,2
+10,34128,3316,"tens (a, b)",unclear,unclear,149.28599667549133,1
+10,34466,4632,tens separate,unclear,unclear,373.7231248617172,7
+10,34537,4884,diff range,unclear,unclear,190.70436918735504,7
+10,34596,894,min // 10,unclear,unclear,46.7806978225708,6
+10,34802,2634,"tens (a, b)",magnitude,tens,136.1413094997406,7
+10,35833,222,b range,unclear,unclear,9.530971467494965,3
+10,36150,818,diff range,unclear,unclear,26.974490523338318,6
+10,36638,7016,tens separate,unclear,unclear,363.6159157752991,7
+10,38124,32,b range,unclear,unclear,1.2526483535766602,0
+10,38567,173,max,unclear,unclear,3.5158305168151855,3
+10,39082,5530,"tens (a, b)",magnitude,tens,953.8359844684601,7
+10,39417,22,min range,unclear,unclear,0.5321912169456482,0
+10,40213,4570,"tens (a, b)",mixed,mixed,967.0857412815094,7
+10,40232,9690,"tens (a, b)",magnitude,mostly active,3512.7798738479614,7
+10,40911,76,a = b,order,order,3.7773423194885254,2
+10,41490,125,max,unclear,unclear,3.6802502870559692,5
+10,41594,1801,a // 10,unclear,unclear,58.112705051898956,7
+10,42364,243,min // 10,unclear,unclear,9.478189766407013,0
+10,43018,201,min range,unclear,unclear,27.706136226654053,3
+10,43987,110,max range,unclear,unclear,3.53338623046875,2
+10,45408,102,max range,unclear,unclear,1.2243752479553223,6
+10,45657,2861,diff range,order,order,288.8474335074425,2
+10,46494,4531,"tens (a, b)",magnitude,tens,390.57662522792816,7
+10,48878,1231,"tens (a, b)",unclear,unclear,73.92933821678162,1
+10,49784,1242,max,unclear,unclear,84.57317173480988,5
+10,49900,427,diff range,unclear,unclear,41.69368225336075,2
+10,50606,4834,"tens (a, b)",magnitude,tens,287.4968041777611,7
+10,50692,850,tens separate,unclear,unclear,29.723497986793518,3
+10,50860,1910,max,unclear,unclear,62.073282122612,6
+10,51738,155,max,unclear,unclear,2.9329837560653687,0
+10,52257,95,b range,unclear,unclear,1.6429826021194458,3
+10,52259,9679,tens separate,magnitude,mostly active,1737.5610537528992,7
+10,52343,2065,a = b,unclear,unclear,52.390032052993774,2
+10,52587,4869,a > b,order,order,1000.2049674987793,7
+10,52845,154,diff range,unclear,unclear,6.637789845466614,2
+10,53261,27,a range,unclear,unclear,0.7202129364013672,0
+10,54442,123,a = b,order,order,7.156124114990234,2
+10,54561,118,diff range,unclear,unclear,3.3588367700576782,0
+10,55757,170,diff range,unclear,unclear,5.130695044994354,2
+10,55785,451,max,unclear,unclear,28.652188420295715,5
+10,56909,126,a = b,order,order,8.612524509429932,2
+10,57324,476,min // 10,unclear,unclear,20.53194808959961,6
+10,58179,8737,tens separate,unclear,unclear,1052.2223544120789,7
+10,58573,9992,a = b,unclear,mostly active,1794.1237015724182,1
+10,59097,47,a = b,unclear,unclear,2.172212600708008,2
+10,60177,324,diff range,unclear,unclear,24.798135936260223,2
+10,60279,2241,tens separate,unclear,unclear,94.14862722158432,1
+10,60589,5819,tens separate,magnitude,tens,340.85990357398987,1
+10,61047,197,a = b,unclear,unclear,11.715776681900024,2
+10,61326,48,diff range,unclear,unclear,0.42214280366897583,0
+10,63825,9650,"tens (a, b)",magnitude,mostly active,1830.739198565483,7
+10,64357,815,min // 10,unclear,unclear,46.989477813243866,6
+10,64487,91,a range,unclear,unclear,1.7952766418457031,0
+10,65918,547,max,unclear,unclear,7.512317180633545,3
+10,69307,5345,"tens (a, b)",unclear,unclear,155.8088731765747,7
+10,69464,5073,"tens (a, b)",magnitude,tens,888.92872351408,7
+10,69614,9629,tens separate,magnitude,mostly active,1254.8131732940674,7
+10,69652,664,a = b,order,order,36.10982930660248,2
+10,70326,9996,tens separate,unclear,mostly active,2162.093505859375,7
+10,70435,177,a = b,unclear,unclear,7.3118367195129395,2
+10,71512,9565,tens separate,unclear,mostly active,518.5838515162468,1
+10,73105,9984,tens separate,magnitude,mostly active,2677.403076171875,7
+10,75819,5943,tens separate,magnitude,tens,267.03193908929825,7
+10,76212,9996,"tens (a, b)",magnitude,mostly active,2972.927490234375,7
+10,77139,9978,tens separate,unclear,mostly active,3956.838044166565,7
+10,78382,22,a = b,unclear,unclear,0.41465795040130615,2
+10,78974,3873,a // 10,magnitude,tens,222.36244469881058,7
+10,80032,6818,"tens (a, b)",magnitude,tens,730.5980369448662,7
+10,80279,1044,tens separate,unclear,unclear,28.55940818786621,6
+10,81345,9996,a > b,mixed,mostly active,2973.95263671875,7
+10,81460,965,a = b,unclear,unclear,29.06492257118225,2
+10,81496,7417,"tens (a, b)",magnitude,tens,1033.7623831033707,7
+10,81825,144,"tens (a, b)",unclear,unclear,2.8168200254440308,6
+10,82527,3650,a // 10,unclear,unclear,285.76572024822235,7
+10,84185,9996,max // 10,unclear,mostly active,3752.8245849609375,7
+10,84446,1387,diff range,unclear,unclear,81.94344812631607,6
+10,84539,342,diff range,unclear,unclear,4.94419801235199,6
+10,85819,109,b range,unclear,unclear,4.701595306396484,3
+10,86440,3673,tens separate,magnitude,tens,404.01535600423813,7
+10,86749,1177,max,unclear,unclear,13.673890888690948,6
+10,87343,179,min range,unclear,unclear,16.38001036643982,3
+10,87688,1184,"tens (a, b)",magnitude,tens,34.83809405565262,7
+10,87716,7188,tens separate,unclear,unclear,344.67977315187454,1
+10,88507,24,a = b,unclear,unclear,0.6995868682861328,0
+10,88929,9378,a > b,mixed,mostly active,1579.3029876947403,7
+10,89588,489,min // 10,unclear,unclear,12.510752260684967,3
+10,89923,9996,tens separate,magnitude,mostly active,3102.8636474609375,7
+10,90049,402,"tens (a, b)",magnitude,tens,13.216115355491638,6
+10,90095,29,diff range,unclear,unclear,0.574931263923645,0
+10,90195,92,a = b,order,order,6.700279235839844,2
+10,91725,9996,"tens (a, b)",magnitude,mostly active,3888.7957153320312,7
+10,92014,39,min range,unclear,unclear,0.7100715637207031,3
+10,92117,172,diff range,unclear,unclear,16.640111923217773,2
+10,92193,875,"tens (a, b)",magnitude,tens,45.26512295007706,6
+10,92848,178,max,unclear,unclear,4.129784464836121,0
+10,93118,8801,tens separate,mixed,mixed,1123.0275656580925,1
+10,93369,9925,a = b,order,mostly active,2631.660768508911,7
+10,94236,817,diff range,unclear,unclear,44.372445464134216,2
+10,94252,1939,a // 10,magnitude,tens,157.83192718029022,7
+10,94259,330,diff range,unclear,unclear,20.14764404296875,2
+10,94999,1727,tens separate,unclear,unclear,184.5039200782776,7
+10,96218,9899,a = b,order,mostly active,1481.7846341133118,7
+10,96456,64,a = b,order,order,4.816535472869873,2
+10,96946,649,tens separate,unclear,unclear,13.531378209590912,6
+10,98235,70,max,unclear,unclear,1.6528849601745605,2
+10,98561,486,"tens (a, b)",unclear,unclear,22.320939660072327,6
+10,99163,6904,tens separate,unclear,unclear,328.30824732780457,7
+10,99165,9996,tens separate,magnitude,mostly active,11887.9423828125,7
+10,100227,321,"tens (a, b)",magnitude,tens,16.375019073486328,6
+10,100694,945,a = b,order,order,78.32923489809036,2
+10,100955,8931,"tens (a, b)",magnitude,tens,1602.246679842472,7
+10,101187,48,max,unclear,unclear,0.9344439506530762,0
+10,101717,1082,"tens (a, b)",magnitude,tens,44.3924355506897,7
+10,101763,9619,tens separate,unclear,mostly active,2411.840010523796,7
+10,103661,984,diff range,unclear,unclear,39.532772064208984,2
+10,105031,85,diff range,unclear,unclear,2.0223312377929688,0
+10,105533,929,"tens (a, b)",unclear,unclear,19.94403839111328,6
+10,106773,9518,tens separate,unclear,mostly active,1576.0238084197044,1
+10,107170,9482,tens separate,unclear,mostly active,1279.83893430233,7
+10,107438,35,min range,unclear,unclear,1.8606771230697632,0
+10,108425,20,diff range,unclear,unclear,0.5317292213439941,0
+10,110087,9996,max,unclear,mostly active,1720.3741149902344,7
+10,110293,53,b range,unclear,unclear,0.599838137626648,3
+10,112620,298,diff range,unclear,unclear,12.011576175689697,2
+10,112907,9991,tens separate,magnitude,mostly active,5175.765712738037,1
+10,113363,29,diff range,unclear,unclear,0.44117212295532227,0
+10,114774,4409,"tens (a, b)",magnitude,tens,323.55427289009094,7
+10,114959,2116,"tens (a, b)",unclear,unclear,70.77624160051346,7
+10,115092,42,a = b,unclear,unclear,1.2993409633636475,2
+10,115132,9671,"tens (a, b)",magnitude,mostly active,735.9503625035286,7
+10,116361,1062,tens separate,unclear,unclear,48.857403457164764,5
+10,116749,3612,tens separate,magnitude,tens,358.19490998983383,7
+10,117596,3879,"tens (a, b)",magnitude,tens,245.79593831300735,7
+10,118163,384,max,unclear,unclear,14.657567143440247,6
+10,118790,1309,tens separate,unclear,unclear,30.020187079906464,6
+10,120254,5175,"tens (a, b)",magnitude,tens,242.59714245796204,7
+10,120454,7021,b // 10,unclear,unclear,282.72670817375183,1
+10,120633,166,max,unclear,unclear,6.239296913146973,3
+10,121889,9995,"tens (a, b)",magnitude,mostly active,2715.0154418945312,7
+10,122301,9996,tens separate,unclear,mostly active,1768.1575927734375,7
+10,122635,86,max // 10,unclear,unclear,1.4008924961090088,0
+10,124682,118,diff range,unclear,unclear,6.341129779815674,2
+10,125071,7918,tens separate,mixed,mixed,555.5576295256615,7
+10,126233,28,diff range,unclear,unclear,0.6219940185546875,0
+10,126540,34,b range,unclear,unclear,0.5909439325332642,0
+10,126550,8762,"tens (a, b)",unclear,unclear,970.5871050357819,7
+10,127949,64,a = b,unclear,unclear,4.300870895385742,2
+10,129676,199,max,unclear,unclear,4.636803984642029,6
+11,178,9945,"tens (a, b)",unclear,mostly active,2569.1281822919846,7
+11,552,2710,max,unclear,unclear,411.0717585682869,4
+11,866,6446,min // 10,magnitude,tens,907.783675134182,7
+11,2237,1655,"units (a, b)",mixed,mixed,448.2189972400665,4
+11,4781,1332,"units (a, b)",last digit,units,162.42756843566895,4
+11,6192,4089,tens separate,magnitude,tens,894.9448572397232,7
+11,6292,1066,tens separate,unclear,unclear,59.42854905128479,6
+11,6457,4902,min mod 10,unclear,unclear,1352.4202128648758,7
+11,6612,23,min range,unclear,unclear,1.2041120529174805,0
+11,6817,2498,max,unclear,unclear,54.18932902812958,6
+11,7098,26,max,exact max,max,0.8059368133544922,0
+11,7942,952,b range,magnitude,tens,183.07025337219238,1
+11,8276,42,min range,unclear,unclear,1.9976253509521484,0
+11,8674,20,max,unclear,unclear,2.0108489990234375,0
+11,8912,9714,a = b,unclear,mostly active,1690.8360180854797,1
+11,8976,5045,max,unclear,unclear,463.11269837617874,1
+11,9389,3644,tens separate,unclear,unclear,145.0996121764183,7
+11,9833,25,max,unclear,unclear,2.667987823486328,0
+11,14764,7111,tens separate,unclear,unclear,571.5978825092316,1
+11,15048,2110,min // 10,magnitude,tens,312.7285999059677,7
+11,16613,9996,max,unclear,mostly active,2968.56591796875,7
+11,16678,380,"units (a, b)",unclear,unclear,33.68756675720215,4
+11,17718,9906,a = b,order,mostly active,3106.975601196289,7
+11,18504,184,max range,unclear,unclear,2.0231959223747253,6
+11,18612,107,max mod 10,unclear,unclear,2.4688180088996887,0
+11,19183,120,max,unclear,unclear,7.910404801368713,5
+11,19390,23,max,unclear,unclear,0.2964291572570801,0
+11,20037,159,diff range,unclear,unclear,9.071799039840698,2
+11,20170,2247,"tens (a, b)",unclear,unclear,104.7611792087555,6
+11,20768,53,diff range,unclear,unclear,1.473987102508545,0
+11,21417,458,b range,unclear,unclear,31.442153096199036,3
+11,22086,20,max,unclear,unclear,0.6568927764892578,0
+11,23121,198,diff range,unclear,unclear,25.03915786743164,2
+11,23431,485,"units (a, b)",unclear,unclear,53.70169997215271,4
+11,23842,5212,tens separate,unclear,unclear,255.80063271522522,1
+11,24066,98,min range,unclear,unclear,3.1666202545166016,6
+11,24235,3268,units separate,last digit,units,705.6908740997314,4
+11,24787,27,max,unclear,unclear,0.4272165298461914,0
+11,24899,30,max,unclear,unclear,2.1725082397460938,0
+11,25057,585,max,unclear,unclear,71.65209150314331,4
+11,25407,598,max,unclear,unclear,28.114379048347473,6
+11,25676,26,diff range,unclear,unclear,0.9062395095825195,0
+11,26378,219,b range,unclear,unclear,9.888193845748901,3
+11,27323,483,max,unclear,unclear,81.72706663608551,6
+11,27474,205,b range,unclear,unclear,8.702760994434357,3
+11,27770,9520,"tens (a, b)",unclear,mostly active,1271.4342058300972,7
+11,27906,6700,"tens (a, b)",magnitude,tens,627.2261502742767,7
+11,29129,4929,"tens (a, b)",magnitude,tens,1496.3705441355705,7
+11,30290,925,"tens (a, b)",magnitude,tens,117.30664896965027,6
+11,33088,97,a = b,unclear,unclear,8.112095832824707,3
+11,33094,28,max,unclear,unclear,0.5556588172912598,0
+11,33525,577,min mod 10,unclear,unclear,48.400616228580475,4
+11,34568,137,max,unclear,unclear,14.81497573852539,6
+11,34802,27,max,unclear,unclear,1.8391456604003906,0
+11,36357,646,"tens (a, b)",unclear,unclear,20.953982293605804,6
+11,36633,9996,tens separate,magnitude,mostly active,6373.915771484375,1
+11,37079,22,b range,unclear,unclear,1.4833183288574219,0
+11,37997,78,diff range,unclear,unclear,0.9471616744995117,6
+11,38624,103,max,unclear,unclear,4.534562110900879,6
+11,38730,1171,"units (a, b)",last digit,units,133.09759950637817,4
+11,40206,793,"units (a, b)",unclear,unclear,141.62919068336487,4
+11,40885,204,a range,unclear,unclear,3.9749436378479004,0
+11,40905,2137,max,mixed,mixed,840.1516380310059,1
+11,41376,430,max,unclear,unclear,17.617658615112305,3
+11,41586,589,max,unclear,unclear,33.58319014310837,3
+11,42459,258,"tens (a, b)",unclear,unclear,7.289350867271423,6
+11,42551,1783,units separate,last digit,units,408.6201329231262,4
+11,42590,1337,max,unclear,unclear,185.60401046276093,6
+11,43122,97,a = b,unclear,unclear,3.724300265312195,2
+11,43407,199,"units (a, b)",unclear,unclear,8.073970079421997,0
+11,43496,113,min range,unclear,unclear,4.322710037231445,6
+11,44376,220,max,unclear,unclear,8.407084465026855,6
+11,44441,32,max,unclear,unclear,2.0696096420288086,3
+11,45265,180,diff range,unclear,unclear,14.568021774291992,2
+11,45563,84,max,unclear,unclear,1.9846227765083313,0
+11,47895,291,min mod 10,unclear,unclear,35.365926027297974,5
+11,49093,254,max,unclear,unclear,10.047627329826355,2
+11,49123,1797,b range,magnitude,tens,194.98523652553558,3
+11,49672,9254,tens separate,unclear,mostly active,1187.210796058178,7
+11,50980,1180,"tens (a, b)",magnitude,tens,91.03600007295609,6
+11,51349,45,min range,unclear,unclear,2.856110095977783,6
+11,51418,147,"units (a, b)",unclear,unclear,3.9955544471740723,4
+11,51565,60,min range,unclear,unclear,5.142601013183594,6
+11,51909,619,"units (a, b)",last digit,units,51.01222324371338,4
+11,52293,55,b range,unclear,unclear,1.903167724609375,3
+11,52372,6259,b // 10,unclear,unclear,616.0967831611633,1
+11,52632,57,max,unclear,unclear,4.084333896636963,3
+11,52984,82,a = b,order,order,16.16343927383423,2
+11,53277,252,max,mixed,mixed,65.60124588012695,6
+11,53345,8521,"tens (a, b)",magnitude,tens,800.2645679712296,7
+11,55866,27,b range,unclear,unclear,0.5914621353149414,0
+11,56188,68,min range,unclear,unclear,3.6162562370300293,6
+11,56207,7445,"tens (a, b)",magnitude,tens,963.3950173854828,1
+11,56957,4555,min // 10,unclear,unclear,707.5417398810387,1
+11,57135,535,"tens (a, b)",unclear,unclear,40.6314594745636,6
+11,57832,150,b range,unclear,unclear,22.543832778930664,3
+11,57965,891,min mod 10,unclear,unclear,110.15277063846588,5
+11,58276,69,b range,unclear,unclear,1.6380869150161743,0
+11,58322,430,min // 10,unclear,unclear,27.537591457366943,6
+11,59247,260,max,unclear,unclear,13.364238440990448,6
+11,59681,9932,tens separate,unclear,mostly active,1585.5333440303802,7
+11,60771,9404,"tens (a, b)",unclear,mostly active,1021.0010471343994,1
+11,60858,33,min range,unclear,unclear,0.844557523727417,0
+11,62713,5682,tens separate,magnitude,tens,1423.6398506760597,7
+11,63023,867,"tens (a, b)",magnitude,tens,99.49682748317719,6
+11,65788,1090,max,unclear,unclear,170.0379058122635,7
+11,65878,2452,max,unclear,unclear,81.61672270298004,7
+11,67923,80,max // 10,unclear,unclear,5.200789451599121,0
+11,70987,247,max,mixed,mixed,46.30184841156006,6
+11,71938,376,"tens (a, b)",unclear,unclear,15.439727127552032,6
+11,72204,170,max,unclear,unclear,16.083429098129272,6
+11,72230,1274,tens separate,unclear,unclear,110.71955662965775,1
+11,72519,30,max,unclear,unclear,0.6420762538909912,3
+11,72738,645,max,unclear,unclear,23.226666390895844,6
+11,73066,26,max,unclear,unclear,2.259608268737793,0
+11,73571,74,diff range,unclear,unclear,2.1791038513183594,2
+11,74510,25,b range,unclear,unclear,1.2660458087921143,3
+11,75703,5688,tens separate,unclear,unclear,738.1895322203636,7
+11,75807,5166,max,unclear,unclear,1159.026255607605,5
+11,76127,218,max,unclear,unclear,21.031679272651672,5
+11,76476,73,a = b,order,order,8.026097297668457,2
+11,77515,2371,"tens (a, b)",magnitude,tens,329.94704645872116,7
+11,79502,2820,min // 10,unclear,unclear,180.47790718078613,7
+11,79541,93,diff range,unclear,unclear,3.666072368621826,3
+11,79676,501,min // 10,unclear,unclear,7.818380534648895,3
+11,79683,1839,max,mixed,mixed,377.2877017259598,7
+11,79975,1844,max,mixed,mixed,84.39686632156372,7
+11,80000,4825,"tens (a, b)",magnitude,tens,313.29501366615295,7
+11,80252,1358,max,unclear,unclear,74.09381484985352,6
+11,80293,6834,tens separate,unclear,unclear,1115.4020382165909,7
+11,81023,314,min mod 10,unclear,unclear,8.670507848262787,0
+11,81035,942,"tens (a, b)",magnitude,tens,140.43255615234375,7
+11,81487,3644,min mod 10,unclear,unclear,689.9273734092712,4
+11,83495,1892,units separate,unclear,unclear,198.92949795722961,4
+11,85395,8268,tens separate,magnitude,tens,896.7630099654198,7
+11,86329,92,min range,unclear,unclear,2.5170430541038513,0
+11,88685,252,diff range,unclear,unclear,11.471884489059448,6
+11,88863,45,a = b,unclear,unclear,4.097262144088745,2
+11,89767,686,max,unclear,unclear,39.2744026184082,6
+11,91247,121,max,unclear,unclear,5.570381760597229,0
+11,91422,760,tens separate,unclear,unclear,31.02302712202072,6
+11,92106,212,max,unclear,unclear,22.187561631202698,6
+11,92835,64,min // 10,unclear,unclear,1.4139098525047302,0
+11,94069,478,"units (a, b)",last digit,units,42.02358478307724,4
+11,94888,2656,max,unclear,unclear,257.0058082342148,1
+11,96934,882,"tens (a, b)",unclear,unclear,162.14422297477722,6
+11,97886,777,max,unclear,unclear,123.83339786529541,6
+11,98411,31,a = b,unclear,unclear,1.349381446838379,2
+11,98730,3925,"tens (a, b)",magnitude,tens,426.39356499910355,7
+11,98944,70,a range,unclear,unclear,4.848899841308594,5
+11,100157,576,b range,unclear,unclear,42.557214975357056,3
+11,100261,91,min // 10,unclear,unclear,2.7057186365127563,3
+11,100747,190,max,unclear,unclear,25.81149333715439,6
+11,101769,44,min range,unclear,unclear,0.925755500793457,0
+11,101871,225,a = b,unclear,unclear,20.150808811187744,2
+11,103311,52,min range,unclear,unclear,1.4311199188232422,6
+11,105143,1139,max,mixed,mixed,247.594264626503,7
+11,107334,25,a = b,unclear,unclear,1.1291799545288086,2
+11,107579,4901,max,mixed,mixed,2386.1343729496,7
+11,108547,9841,tens separate,unclear,mostly active,729.795607149601,1
+11,109094,1237,"tens (a, b)",unclear,unclear,171.4684201478958,6
+11,109432,20,b range,unclear,unclear,0.4596371650695801,0
+11,109532,190,min range,unclear,unclear,20.469322681427002,5
+11,109908,245,diff range,unclear,unclear,11.479828357696533,3
+11,109979,197,a = b,unclear,unclear,23.126283645629883,5
+11,111310,67,min range,unclear,unclear,1.8983252048492432,6
+11,111952,174,b range,unclear,unclear,5.558548808097839,3
+11,113037,9649,tens separate,magnitude,mostly active,1274.808761358261,7
+11,113488,5744,units separate,last digit,units,2117.485618174076,4
+11,114201,23,max,unclear,unclear,4.826572418212891,3
+11,114532,6359,"tens (a, b)",magnitude,tens,2023.7815588712692,7
+11,114547,20,max range,unclear,unclear,0.3514862060546875,0
+11,114881,9320,"tens (a, b)",magnitude,mostly active,3123.0725820064545,7
+11,115195,435,max // 10,unclear,unclear,27.256745994091034,6
+11,115319,9975,tens separate,mixed,mostly active,2668.6940455436707,7
+11,115640,9996,"tens (a, b)",unclear,mostly active,2718.3994140625,7
+11,115921,1591,b // 10,unclear,unclear,117.39226353168488,1
+11,115965,8838,"tens (a, b)",unclear,unclear,914.9087588191032,7
+11,116090,154,a = b,unclear,unclear,10.885408401489258,2
+11,116101,218,b range,unclear,unclear,21.800428986549377,3
+11,117102,101,max,mixed,mixed,23.51464080810547,6
+11,118042,1409,max,mixed,mixed,214.32410269975662,1
+11,118296,2130,"units (a, b)",last digit,units,516.5517383217812,4
+11,118886,177,"tens (a, b)",unclear,unclear,22.080698013305664,6
+11,118996,106,max,unclear,unclear,7.354900240898132,3
+11,119268,23,diff range,unclear,unclear,0.4775352478027344,0
+11,119510,613,min range,unclear,unclear,125.91788458824158,5
+11,121191,169,max,unclear,unclear,9.48326301574707,3
+11,121325,62,a = b,order,order,3.751153588294983,2
+11,122398,43,max,unclear,unclear,1.219560146331787,0
+11,123510,1627,"tens (a, b)",unclear,unclear,70.5102174282074,7
+11,124364,5725,min range,unclear,unclear,649.0218005776405,1
+11,124383,1180,a = b,unclear,unclear,84.29739385843277,2
+11,124687,2505,b // 10,magnitude,tens,293.1098072528839,1
+11,125310,1400,b range,mixed,mixed,346.1050488948822,1
+11,126006,476,"tens (a, b)",unclear,unclear,38.59113597869873,6
+11,126400,6086,tens separate,unclear,unclear,516.6432947516441,7
+11,126528,605,max,unclear,unclear,59.82689243555069,6
+11,128013,49,diff range,unclear,unclear,1.5657825469970703,0
+11,129245,1490,tens separate,magnitude,tens,149.3586966395378,7
+12,1509,252,max,unclear,unclear,19.86758267879486,6
+12,1625,45,diff range,unclear,unclear,6.190315246582031,0
+12,2129,51,a = b,unclear,unclear,3.9395008087158203,2
+12,2300,149,b range,unclear,unclear,5.774961233139038,3
+12,2317,28,min range,unclear,unclear,1.071950912475586,0
+12,3016,3403,tens separate,mixed,mixed,614.0169495344162,7
+12,3606,9094,max,unclear,mostly active,645.3885003328323,1
+12,3949,108,max,unclear,unclear,4.137632369995117,3
+12,4431,6475,b // 10,unclear,unclear,577.4637818932533,1
+12,4684,74,max,unclear,unclear,8.819104850292206,0
+12,5791,125,"units (a, b)",unclear,unclear,9.367862224578857,4
+12,6037,65,a = b,unclear,unclear,1.9336342811584473,0
+12,6069,135,a range,unclear,unclear,10.11757242679596,5
+12,6126,65,diff range,unclear,unclear,1.8033570051193237,3
+12,6592,23,max,unclear,unclear,0.6059780120849609,0
+12,7145,43,max,unclear,unclear,4.142879009246826,0
+12,7700,3428,max,mixed,mixed,1072.8842433691025,7
+12,7707,240,min mod 10,unclear,unclear,19.874824702739716,3
+12,8147,155,diff range,unclear,unclear,4.219507217407227,0
+12,8326,32,max,unclear,unclear,1.057621955871582,0
+12,8599,3705,min range,unclear,unclear,234.44180649518967,1
+12,8612,9875,tens separate,unclear,mostly active,7376.805616378784,7
+12,9251,29,max,unclear,unclear,2.8692665100097656,6
+12,9408,1457,max,unclear,unclear,96.68507605791092,5
+12,9431,1143,max,unclear,unclear,58.3714696764946,1
+12,10742,179,max,unclear,unclear,8.64028549194336,3
+12,11335,2545,"tens (a, b)",mixed,mixed,850.6032595038414,7
+12,11803,9741,max,mixed,mostly active,939.6545225977898,7
+12,11818,71,max range,unclear,unclear,6.478462219238281,6
+12,12865,106,a range,unclear,unclear,3.6867027282714844,0
+12,12899,141,max,unclear,unclear,6.7815260887146,0
+12,13144,294,max,unclear,unclear,64.01898002624512,6
+12,14094,50,max,unclear,unclear,4.991659164428711,0
+12,14460,65,min range,unclear,unclear,2.693454146385193,0
+12,14758,44,max,unclear,unclear,3.4405899047851562,6
+12,15797,5947,max,unclear,unclear,1955.2832216024399,1
+12,15995,127,"units (a, b)",unclear,unclear,7.250442266464233,4
+12,16224,748,"tens (a, b)",magnitude,tens,129.6933777332306,6
+12,16765,657,"units (a, b)",unclear,unclear,148.73306286334991,4
+12,17407,3978,tens separate,mixed,mixed,1182.164309501648,1
+12,17471,61,min range,unclear,unclear,1.2346107363700867,0
+12,17494,647,b range,unclear,unclear,44.01120674610138,3
+12,17945,65,max,unclear,unclear,2.5789774656295776,0
+12,18049,1006,max,unclear,unclear,61.14466416835785,6
+12,19039,1084,max,unclear,unclear,295.2159855365753,1
+12,19114,9996,tens separate,unclear,mostly active,3737.9229125976562,1
+12,19468,409,max,unclear,unclear,74.20884609222412,6
+12,19763,3152,max,unclear,unclear,241.45750147104263,1
+12,19857,87,max,unclear,unclear,6.230111122131348,3
+12,19891,5105,min mod 10,unclear,unclear,1533.6398848891258,4
+12,20076,9848,tens separate,unclear,mostly active,3505.103790283203,7
+12,20196,123,"units (a, b)",unclear,unclear,15.674154281616211,4
+12,20211,688,"tens (a, b)",magnitude,tens,185.2103762626648,6
+12,20473,268,max,unclear,unclear,12.598685264587402,0
+12,21162,1098,min // 10,unclear,unclear,148.20517659187317,6
+12,22015,1598,"units (a, b)",last digit,units,230.75716751813889,4
+12,22959,382,max,unclear,unclear,27.466437816619873,6
+12,22987,606,max,unclear,unclear,65.32063055038452,6
+12,23063,370,max,mixed,mixed,23.152596473693848,6
+12,23390,2200,"units (a, b)",last digit,units,563.1151962280273,4
+12,23574,292,max,unclear,unclear,15.156639099121094,6
+12,23601,776,max,unclear,unclear,31.553556978702545,3
+12,24251,9233,max,mixed,mostly active,2754.344628036022,7
+12,24301,3683,"units (a, b)",last digit,units,1423.9926639795303,4
+12,25074,47,max,unclear,unclear,2.5875139236450195,3
+12,25449,1528,tens separate,unclear,unclear,220.62947767972946,6
+12,26498,174,max,unclear,unclear,13.195913314819336,3
+12,26883,1864,units separate,unclear,unclear,299.47878831624985,4
+12,27004,29,max,unclear,unclear,1.0621528625488281,0
+12,27621,50,max range,unclear,unclear,2.773782730102539,0
+12,27735,5365,max,mixed,mixed,1997.5170010328293,7
+12,28040,30,max,unclear,unclear,2.341524124145508,0
+12,29825,4107,max,unclear,unclear,301.734375,7
+12,29952,702,"units (a, b)",last digit,units,70.36612868309021,4
+12,30057,22,max,unclear,unclear,1.3006610870361328,0
+12,30897,2263,max,unclear,unclear,118.90257120132446,1
+12,31058,991,min range,unclear,unclear,152.37558442354202,7
+12,31555,9996,tens separate,magnitude,mostly active,21163.33203125,7
+12,31630,5509,max,unclear,unclear,428.01007080078125,1
+12,32371,20,max,unclear,unclear,1.2626056671142578,0
+12,32558,45,max,unclear,unclear,3.0500861406326294,0
+12,33378,8977,tens separate,unclear,unclear,1035.9963884353638,7
+12,33701,3530,"units (a, b)",last digit,units,1536.8161474466324,4
+12,34341,1168,"units (a, b)",unclear,unclear,338.5276629924774,4
+12,35506,1248,max,unclear,unclear,256.5544453859329,6
+12,35685,35,b range,unclear,unclear,1.4441776275634766,0
+12,36058,431,max,unclear,unclear,61.51081371307373,6
+12,36129,734,max,unclear,unclear,47.03444969654083,3
+12,36999,3302,tens separate,mixed,mixed,830.0350328683853,7
+12,37614,1394,max,unclear,unclear,204.28196477890015,7
+12,37798,909,"units (a, b)",unclear,unclear,152.0651569366455,4
+12,37889,1482,"tens (a, b)",unclear,unclear,137.89531886577606,6
+12,38028,5264,tens separate,magnitude,tens,454.3657112121582,1
+12,38063,563,"units (a, b)",unclear,unclear,59.19586896896362,4
+12,38549,377,min range,unclear,unclear,36.767616510391235,6
+12,38945,487,"units (a, b)",unclear,unclear,42.31887173652649,4
+12,39131,42,b range,unclear,unclear,2.4756003618240356,0
+12,39383,3530,"units (a, b)",unclear,unclear,1095.2144966125488,4
+12,39551,4137,max // 10,magnitude,tens,1061.4654724001884,7
+12,40076,472,max range,unclear,unclear,92.45571994781494,3
+12,40594,122,max,unclear,unclear,14.26712417602539,0
+12,40914,719,max,mixed,mixed,245.8467140197754,6
+12,42192,9821,max,unclear,mostly active,6971.816937446594,1
+12,43001,102,max,unclear,unclear,7.648470878601074,0
+12,44452,892,max,unclear,unclear,173.57051694393158,6
+12,44966,1699,min // 10,unclear,unclear,400.5505918264389,7
+12,45339,8703,max,unclear,unclear,1537.6149454712868,1
+12,46400,5180,max,unclear,unclear,601.0354692935944,7
+12,46479,1010,min // 10,unclear,unclear,128.2308955192566,6
+12,46891,384,max,unclear,unclear,24.778747141361237,6
+12,47806,52,max,unclear,unclear,4.208778381347656,0
+12,50111,25,max,unclear,unclear,2.668022632598877,0
+12,50668,752,max,unclear,unclear,28.65860939025879,6
+12,51258,272,max,unclear,unclear,11.292035579681396,0
+12,51525,51,diff range,unclear,unclear,2.801568031311035,0
+12,51725,98,diff range,unclear,unclear,11.751800060272217,2
+12,52061,72,max,unclear,unclear,9.194730281829834,0
+12,52331,2714,tens separate,unclear,unclear,131.80820816755295,1
+12,52476,1631,max,unclear,unclear,121.1824192404747,6
+12,52998,25,min range,unclear,unclear,0.44121551513671875,0
+12,53385,7215,max,mixed,mixed,744.2927292585373,7
+12,54684,84,b range,unclear,unclear,6.326462745666504,0
+12,54884,93,max,unclear,unclear,3.0585174560546875,3
+12,55232,298,max,unclear,unclear,38.10045886039734,6
+12,55263,37,a = b,unclear,unclear,0.810858964920044,0
+12,55831,289,b mod 10,unclear,unclear,25.21682381629944,3
+12,56797,4189,"tens (a, b)",magnitude,tens,1087.765659213066,7
+12,56957,9651,a = b,unclear,mostly active,4551.934604167938,1
+12,57604,251,"units (a, b)",unclear,unclear,16.189645051956177,4
+12,57639,173,a range,unclear,unclear,32.82275998592377,5
+12,58287,78,max range,unclear,unclear,1.634657382965088,0
+12,60250,378,max,unclear,unclear,9.469807147979736,0
+12,61458,9985,max,unclear,mostly active,1697.8551514148712,7
+12,61937,195,min range,unclear,unclear,22.346118450164795,5
+12,62761,21,max range,unclear,unclear,0.7575883865356445,0
+12,62778,464,min range,unclear,unclear,13.935422480106354,6
+12,63333,1378,max,unclear,unclear,241.76840269565582,6
+12,63356,494,max,unclear,unclear,15.947103798389435,0
+12,63616,260,"tens (a, b)",unclear,unclear,10.757960081100464,6
+12,64558,55,b mod 10,unclear,unclear,2.452609062194824,0
+12,64690,1334,tens separate,unclear,unclear,67.43417036533356,5
+12,65133,26,min range,unclear,unclear,1.6544255018234253,0
+12,65352,457,min // 10,unclear,unclear,28.271533966064453,0
+12,65398,92,max,unclear,unclear,8.180521011352539,0
+12,65494,24,max,unclear,unclear,0.7700588703155518,0
+12,65920,890,"units (a, b)",last digit,units,90.20436638593674,4
+12,66178,183,a = b,unclear,unclear,6.3513253927230835,0
+12,66604,29,a mod 10,unclear,unclear,0.5178127288818359,0
+12,68687,100,"units (a, b)",unclear,unclear,5.569004535675049,0
+12,69202,28,max,unclear,unclear,1.1548423767089844,0
+12,69763,29,min range,unclear,unclear,0.6266255378723145,0
+12,70345,125,b range,unclear,unclear,7.132303237915039,3
+12,70880,1768,"units (a, b)",unclear,unclear,471.2369085550308,4
+12,71376,5613,max,unclear,unclear,431.7648242712021,4
+12,72541,42,b range,unclear,unclear,1.4333276748657227,0
+12,72582,938,max,unclear,unclear,117.2511875629425,5
+12,72733,4738,tens separate,unclear,unclear,446.94045704603195,7
+12,72930,174,b range,unclear,unclear,7.386963605880737,3
+12,74356,1751,b // 10,magnitude,tens,476.93758487701416,1
+12,75240,9507,tens separate,unclear,mostly active,837.9499747157097,1
+12,75608,2103,units separate,unclear,unclear,339.856148481369,4
+12,76107,1529,tens separate,unclear,unclear,109.4901402592659,6
+12,76297,807,max,unclear,unclear,119.04301738739014,1
+12,76371,101,"units (a, b)",unclear,unclear,7.170595169067383,4
+12,76687,277,max,unclear,unclear,30.84539031982422,6
+12,77157,1598,max,mixed,mixed,295.7841997742653,7
+12,77432,4780,"tens (a, b)",magnitude,tens,1673.3752139806747,7
+12,77983,2796,max,unclear,unclear,191.74233901500702,7
+12,78291,800,max,unclear,unclear,47.393191277980804,4
+12,78325,76,max range,unclear,unclear,3.1424756050109863,0
+12,79476,3549,max,unclear,unclear,780.3182997703552,1
+12,80622,366,"tens (a, b)",unclear,unclear,37.547364592552185,6
+12,80905,2263,tens separate,unclear,unclear,437.79137939214706,7
+12,81350,902,max,unclear,unclear,65.66290438175201,4
+12,81687,29,a = b,unclear,unclear,1.0578079223632812,2
+12,81936,524,max,unclear,unclear,67.32051193714142,5
+12,81939,279,max,unclear,unclear,11.241387486457825,0
+12,82103,7029,"tens (a, b)",magnitude,tens,1490.5894467830658,7
+12,82289,216,max,unclear,unclear,19.669874787330627,6
+12,82301,23,"units (a, b)",unclear,unclear,1.889495849609375,0
+12,82678,5073,max,unclear,unclear,1916.9464911222458,5
+12,82878,3803,"units (a, b)",last digit,units,1739.8802561759949,4
+12,83076,31,max range,unclear,unclear,3.28934383392334,0
+12,83567,68,max,unclear,unclear,0.9501489996910095,0
+12,83673,1092,"tens (a, b)",unclear,unclear,135.73541170358658,6
+12,83687,2257,min // 10,unclear,unclear,166.87968629598618,7
+12,84478,265,"units (a, b)",unclear,unclear,15.117606818675995,0
+12,84662,8326,"tens (a, b)",magnitude,tens,2224.460575580597,7
+12,85144,85,max,unclear,unclear,2.6940996646881104,0
+12,85356,2032,max,mixed,mixed,569.2622581124306,7
+12,85674,61,max,unclear,unclear,4.893831253051758,5
+12,85900,3384,max,mixed,mixed,278.10181254148483,7
+12,86024,7009,max,unclear,unclear,629.2441253662109,1
+12,86190,288,a = b,unclear,unclear,11.06875467300415,0
+12,87309,181,max,unclear,unclear,15.159241199493408,0
+12,87476,364,min range,unclear,unclear,14.917356371879578,6
+12,88763,2177,max,unclear,unclear,324.8205553293228,4
+12,88811,194,a = b,unclear,unclear,13.356109261512756,2
+12,88963,806,b range,unclear,unclear,39.6660692691803,3
+12,89290,1446,min // 10,unclear,unclear,83.43172407150269,6
+12,90144,2288,"units (a, b)",last digit,units,637.627772808075,4
+12,90383,4253,"tens (a, b)",magnitude,tens,731.5302025079727,1
+12,90428,2427,"units (a, b)",last digit,units,1091.2065811157227,4
+12,91146,9935,max,mixed,mostly active,4500.9632749557495,1
+12,91526,9920,a = b,order,mostly active,2957.848494529724,1
+12,92662,37,diff range,unclear,unclear,1.4836273193359375,0
+12,94969,2780,max,unclear,unclear,474.0521651506424,1
+12,95382,289,"tens (a, b)",unclear,unclear,35.17623949050903,6
+12,96066,245,max,unclear,unclear,13.650936901569366,0
+12,96248,1279,tens separate,unclear,unclear,127.09154689311981,6
+12,96525,111,max range,unclear,unclear,14.683940887451172,6
+12,96614,1660,max,mixed,mixed,436.0902271270752,1
+12,96914,260,"units (a, b)",unclear,unclear,12.439235806465149,4
+12,97725,169,"units (a, b)",unclear,unclear,16.283556938171387,4
+12,98197,753,max,unclear,unclear,57.91301268339157,0
+12,98620,3018,max,unclear,unclear,755.9473866224289,5
+12,99623,1637,"tens (a, b)",unclear,unclear,198.7351075410843,6
+12,99930,1092,"tens (a, b)",magnitude,tens,259.1937403678894,6
+12,100372,1833,"tens (a, b)",magnitude,tens,294.25037652254105,6
+12,100598,3708,max,unclear,unclear,468.13068330287933,4
+12,100830,941,max,exact max,max,88.03586268424988,6
+12,101084,32,diff range,unclear,unclear,1.4903202056884766,0
+12,101362,35,a = b,unclear,unclear,0.801422119140625,2
+12,101512,1482,units separate,unclear,unclear,183.69906067848206,4
+12,101790,1166,"tens (a, b)",magnitude,tens,310.2253189086914,7
+12,102139,172,"units (a, b)",unclear,unclear,12.812036395072937,4
+12,102979,662,"tens (a, b)",magnitude,tens,109.79578304290771,6
+12,104665,29,diff range,unclear,unclear,0.6839194297790527,0
+12,104738,1669,"tens (a, b)",magnitude,tens,390.3375687599182,6
+12,105219,190,max,unclear,unclear,4.200757384300232,0
+12,105341,106,max,unclear,unclear,13.53542286157608,0
+12,105568,23,max,exact max,max,10.994232177734375,6
+12,106234,1587,units separate,last digit,units,256.18894302845,4
+12,106365,22,diff range,unclear,unclear,0.952224850654602,0
+12,106625,483,b range,unclear,unclear,27.30360609292984,3
+12,106703,1662,max,unclear,unclear,165.77104753255844,5
+12,106819,315,min mod 10,unclear,unclear,23.52961230278015,3
+12,109464,546,"tens (a, b)",magnitude,tens,80.81480693817139,6
+12,110771,261,b range,unclear,unclear,19.46224683523178,3
+12,111317,2008,tens separate,unclear,unclear,168.39348030090332,1
+12,111412,1269,max,unclear,unclear,79.61736959218979,6
+12,111751,5865,tens separate,magnitude,tens,2483.1612224578857,7
+12,111911,111,"units (a, b)",unclear,unclear,14.853858947753906,4
+12,112333,2819,"units (a, b)",last digit,units,1530.7417106628418,4
+12,113312,175,max,unclear,unclear,43.59575080871582,3
+12,113758,198,"units (a, b)",unclear,unclear,11.597344398498535,4
+12,114418,94,a = b,order,order,15.618133544921875,2
+12,114743,798,"tens (a, b)",magnitude,tens,187.4797830581665,7
+12,115197,37,max,unclear,unclear,1.487100601196289,0
+12,116054,1574,min // 10,magnitude,tens,227.40594124794006,7
+12,116241,38,diff range,unclear,unclear,1.4651503562927246,0
+12,116287,9324,units separate,unclear,mostly active,4244.169984579086,4
+12,116775,2446,max,unclear,unclear,558.7530786991119,5
+12,116979,3859,max,mixed,mixed,1058.2949053645134,7
+12,117610,9894,a = b,order,mostly active,3695.2935487031937,7
+12,117973,582,"units (a, b)",unclear,unclear,137.5766932964325,4
+12,118723,9732,tens separate,unclear,mostly active,4249.859770774841,1
+12,118985,4025,"tens (a, b)",unclear,unclear,212.0320582985878,1
+12,119203,129,min range,unclear,unclear,16.625417709350586,6
+12,119983,1318,tens separate,unclear,unclear,170.8357663154602,6
+12,120168,246,"units (a, b)",unclear,unclear,31.54342555999756,4
+12,120546,3202,"units (a, b)",unclear,unclear,361.8028634786606,4
+12,121346,187,"units (a, b)",unclear,unclear,15.66366958618164,4
+12,121678,214,max,unclear,unclear,8.489456832408905,0
+12,121929,273,min range,unclear,unclear,29.171441793441772,5
+12,122594,618,max,unclear,unclear,137.64101219177246,4
+12,123007,4859,max,unclear,unclear,1466.8359240293503,5
+12,123825,2572,tens separate,unclear,unclear,211.62881535291672,7
+12,123848,2287,"units (a, b)",last digit,units,349.3075450062752,4
+12,124236,173,max,unclear,unclear,6.4723368883132935,6
+12,124391,140,max,unclear,unclear,5.6568989753723145,3
+12,125116,2695,tens separate,unclear,unclear,141.59626853466034,7
+12,125528,265,max,unclear,unclear,41.605952739715576,6
+12,125764,199,max mod 10,unclear,unclear,27.42250657081604,3
+12,126163,9561,max,unclear,mostly active,1300.2756289243698,7
+12,126620,430,max,unclear,unclear,53.4861798286438,6
+12,127599,1237,"tens (a, b)",magnitude,tens,399.75384759902954,7
+12,128251,104,b range,unclear,unclear,6.646320819854736,3
+12,129045,9996,tens separate,unclear,mostly active,5607.908447265625,1
+12,129989,185,max,mixed,mixed,34.3755578994751,6
+12,130368,3516,tens separate,unclear,unclear,173.5523129105568,1
+12,130383,196,a = b,unclear,unclear,13.039133310317993,2
+12,130753,4850,tens separate,unclear,unclear,1450.5587957501411,7
+13,1297,213,max,unclear,unclear,9.013643860816956,0
+13,1883,53,a = b,unclear,unclear,1.0903713703155518,0
+13,3774,1114,units separate,unclear,unclear,138.05677849054337,4
+13,4159,404,max,unclear,unclear,35.09564828872681,6
+13,4453,2372,max,unclear,unclear,362.3245381116867,1
+13,4588,1692,max,unclear,unclear,248.14351511001587,6
+13,4861,78,max,unclear,unclear,3.808774471282959,3
+13,5497,40,min range,unclear,unclear,0.8767228722572327,0
+13,5918,1683,"tens (a, b)",unclear,unclear,246.13074320554733,6
+13,5956,860,"units (a, b)",unclear,unclear,114.02463102340698,4
+13,6062,8920,tens separate,magnitude,tens,2356.493717968464,7
+13,6350,41,max,unclear,unclear,3.7218103408813477,0
+13,6377,452,max,unclear,unclear,131.59003055095673,3
+13,6578,2137,"units (a, b)",last digit,units,455.31023025512695,4
+13,7008,1614,units separate,unclear,unclear,224.94771283864975,4
+13,7538,64,max,unclear,unclear,6.182822227478027,0
+13,7890,9522,tens separate,unclear,mostly active,1739.5539053678513,1
+13,8469,29,"units (a, b)",unclear,unclear,4.9736785888671875,0
+13,8981,500,max,unclear,unclear,46.527770698070526,4
+13,10658,79,max,unclear,unclear,5.82111930847168,0
+13,11189,1000,"tens (a, b)",magnitude,tens,125.07067936658859,7
+13,11367,148,min mod 10,unclear,unclear,5.38435822725296,0
+13,11883,642,max,mixed,mixed,142.476655960083,6
+13,12372,71,max,unclear,unclear,2.6270618438720703,3
+13,12679,1651,max,unclear,unclear,333.08373868465424,1
+13,13722,327,max,mixed,mixed,90.2622582912445,6
+13,13853,717,max,unclear,unclear,88.46477508544922,4
+13,13860,7190,tens separate,magnitude,tens,2138.5806683301926,7
+13,14886,395,"units (a, b)",unclear,unclear,43.68311333656311,4
+13,14959,3189,tens separate,unclear,unclear,170.28415232896805,5
+13,14994,29,max,unclear,unclear,0.7958664894104004,3
+13,15453,869,max,unclear,unclear,114.59031671285629,4
+13,15569,76,max,unclear,unclear,1.9354243278503418,0
+13,15581,6946,max,unclear,unclear,2164.522199690342,5
+13,15618,3509,"units (a, b)",last digit,units,1001.167436003685,4
+13,16432,5718,max,unclear,unclear,1142.7552683353424,1
+13,16958,414,min mod 10,unclear,unclear,40.86338746547699,3
+13,17018,2902,min // 10,unclear,unclear,153.51617032289505,7
+13,17130,242,diff range,unclear,unclear,14.62776517868042,0
+13,17798,4338,max,unclear,unclear,517.474311709404,1
+13,18847,282,max,unclear,unclear,38.50963544845581,6
+13,18988,764,max,unclear,unclear,45.544648826122284,0
+13,19070,1207,max,unclear,unclear,91.95103693008423,3
+13,19094,1227,tens separate,unclear,unclear,71.04265332221985,6
+13,19379,9995,max,unclear,mostly active,1754.9501342773438,7
+13,19404,6455,tens separate,magnitude,tens,1155.047048509121,7
+13,19448,112,min // 10,unclear,unclear,7.032835245132446,0
+13,19504,1706,a = b,unclear,unclear,149.68938446044922,2
+13,19875,29,a = b,unclear,unclear,2.9673538208007812,0
+13,20329,27,min range,unclear,unclear,1.0621862411499023,0
+13,20790,33,b range,unclear,unclear,1.814371109008789,0
+13,21132,2977,"units (a, b)",last digit,units,2104.7498319149017,4
+13,22375,139,min mod 10,unclear,unclear,18.025159120559692,0
+13,22410,192,min range,unclear,unclear,33.16604995727539,3
+13,23734,99,max,unclear,unclear,5.591801643371582,0
+13,23909,76,min // 10,unclear,unclear,2.1343246698379517,0
+13,24266,215,max,unclear,unclear,26.808311462402344,6
+13,24727,565,min range,unclear,unclear,76.08809322118759,5
+13,24748,9438,max,unclear,mostly active,995.4860017895699,1
+13,24965,44,a range,unclear,unclear,2.9457597732543945,0
+13,25642,99,max,unclear,unclear,17.576227068901062,3
+13,26000,789,max,unclear,unclear,199.54359024763107,6
+13,26907,60,a mod 10,unclear,unclear,6.096861839294434,0
+13,26991,315,max,unclear,unclear,16.64335173368454,3
+13,27135,88,max,unclear,unclear,6.296683847904205,0
+13,27238,403,max,unclear,unclear,77.14023733139038,6
+13,27752,878,a range,unclear,unclear,98.91075205802917,5
+13,27807,4403,max,exact max,max,1693.2199390530586,1
+13,28147,611,max,unclear,unclear,58.243154883384705,4
+13,29361,341,max,unclear,unclear,109.75555896759033,6
+13,30303,281,"units (a, b)",unclear,unclear,30.14468026161194,4
+13,30912,31,diff range,unclear,unclear,2.280088424682617,0
+13,31031,1048,"units (a, b)",unclear,unclear,295.97604298591614,4
+13,31677,405,"tens (a, b)",unclear,unclear,46.783143281936646,6
+13,32399,257,max,unclear,unclear,15.286282300949097,6
+13,32825,355,units separate,unclear,unclear,18.65587157011032,0
+13,34152,42,max,unclear,unclear,1.3985209465026855,0
+13,34229,886,"tens (a, b)",unclear,unclear,87.02266192436218,6
+13,34785,3306,tens separate,mixed,mixed,1865.8905067443848,7
+13,35106,101,max,unclear,unclear,5.410698413848877,0
+13,35828,6416,tens separate,unclear,unclear,1330.5035526752472,1
+13,35942,107,max,unclear,unclear,15.493742942810059,6
+13,36220,142,max,unclear,unclear,25.41117286682129,0
+13,36612,97,a = b,unclear,unclear,10.372142791748047,2
+13,36696,6422,min // 10,magnitude,tens,1462.3337582945824,7
+13,36841,9996,max,unclear,mostly active,2776.3715209960938,1
+13,37510,3225,max,unclear,unclear,438.72211396694183,1
+13,38215,23,diff range,unclear,unclear,1.3527803421020508,0
+13,38323,22,min range,unclear,unclear,0.7070770263671875,0
+13,38463,377,max,unclear,unclear,54.38743829727173,4
+13,38918,775,"units (a, b)",last digit,units,99.16891324520111,4
+13,39213,656,max,unclear,unclear,100.95748561620712,6
+13,39267,1263,max,unclear,unclear,91.00862610340118,5
+13,39359,44,max range,unclear,unclear,3.501901626586914,6
+13,41001,863,max,unclear,unclear,174.13850712776184,6
+13,42147,625,max,unclear,unclear,44.50833463668823,6
+13,42671,1189,max,unclear,unclear,249.43825101852417,1
+13,43020,1876,tens separate,mixed,mixed,791.0467863082886,1
+13,43257,60,max,unclear,unclear,10.006683349609375,3
+13,43266,467,max,unclear,unclear,42.92273795604706,4
+13,43759,267,max,unclear,unclear,40.72932147979736,3
+13,43986,40,max,unclear,unclear,4.410470962524414,0
+13,44043,41,b range,unclear,unclear,2.234347343444824,0
+13,44257,4966,"tens (a, b)",unclear,unclear,852.1307952404022,7
+13,45423,7684,max,unclear,unclear,1970.9442670941353,1
+13,46023,5050,tens separate,unclear,unclear,429.5450322628021,1
+13,47080,75,max // 10,unclear,unclear,4.202913284301758,3
+13,47100,33,a range,unclear,unclear,1.4414710998535156,0
+13,47736,128,max,unclear,unclear,13.23551321029663,0
+13,47784,6206,tens separate,magnitude,tens,2956.7306344509125,7
+13,49307,192,a = b,unclear,unclear,18.22679567337036,2
+13,49504,862,max,unclear,unclear,88.38820838928223,4
+13,49826,31,max,exact max,max,6.509120941162109,0
+13,50417,1176,"units (a, b)",unclear,unclear,149.76372247934341,4
+13,51011,5834,units separate,unclear,unclear,1561.9689683914185,4
+13,51582,34,max,unclear,unclear,3.0264358520507812,0
+13,52114,3862,min // 10,magnitude,tens,574.2094905972481,7
+13,52890,1138,max,unclear,unclear,150.47927463054657,4
+13,53750,324,"tens (a, b)",unclear,unclear,47.27088522911072,6
+13,54021,546,max,unclear,unclear,36.40021884441376,6
+13,54255,150,min range,unclear,unclear,8.529169797897339,3
+13,55055,122,max,mixed,mixed,23.87411880493164,6
+13,55169,79,max,unclear,unclear,11.06182861328125,0
+13,55247,219,"units (a, b)",unclear,unclear,15.511094331741333,4
+13,55253,668,max,unclear,unclear,83.3836881518364,6
+13,56497,35,max mod 10,unclear,unclear,0.9118351936340332,0
+13,57194,25,max,unclear,unclear,0.6467065811157227,0
+13,58317,97,min range,unclear,unclear,4.580136060714722,3
+13,60136,20,b range,unclear,unclear,1.1643638610839844,0
+13,60223,1783,min range,unclear,unclear,420.8306574821472,1
+13,60639,3899,max,unclear,unclear,507.72633814811707,6
+13,60862,9618,tens separate,unclear,mostly active,5328.559739112854,7
+13,61211,542,"units (a, b)",unclear,unclear,71.6180095076561,4
+13,61813,254,min // 10,unclear,unclear,12.15009880065918,6
+13,62243,5412,max,unclear,unclear,443.19358652830124,1
+13,62586,28,max,unclear,unclear,2.0122222900390625,0
+13,63159,8859,"tens (a, b)",unclear,unclear,2825.4936969280243,7
+13,63204,1009,"tens (a, b)",unclear,unclear,89.34793078899384,6
+13,63440,209,max,unclear,unclear,30.0709547996521,6
+13,63585,33,max range,unclear,unclear,1.3661296367645264,0
+13,63879,9993,max,exact max,mostly active,10667.74966430664,1
+13,64375,53,max,unclear,unclear,2.3617806434631348,0
+13,65781,36,"tens (a, b)",unclear,unclear,4.889031410217285,6
+13,66185,463,"units (a, b)",unclear,unclear,42.41195821762085,4
+13,66538,64,max,unclear,unclear,10.980728149414062,0
+13,67651,1245,max,unclear,unclear,54.58392107486725,6
+13,68232,22,max,exact max,max,1.3433218002319336,0
+13,68343,768,min range,unclear,unclear,126.51419258117676,6
+13,68888,854,min range,unclear,unclear,108.24221658706665,6
+13,69325,568,max,unclear,unclear,76.46152418851852,6
+13,69909,75,b range,unclear,unclear,4.595756709575653,3
+13,72560,4188,tens separate,magnitude,tens,1237.7705700397491,1
+13,73704,22,max,unclear,unclear,2.5969674587249756,0
+13,73770,331,min // 10,unclear,unclear,25.9000506401062,6
+13,74068,1436,"tens (a, b)",magnitude,tens,411.73707008361816,7
+13,74513,86,max,unclear,unclear,8.646495819091797,0
+13,74585,180,min range,unclear,unclear,19.975871086120605,6
+13,74929,1267,units separate,unclear,unclear,282.6061044931412,4
+13,74978,20,min range,unclear,unclear,1.5648193359375,0
+13,75583,713,"units (a, b)",unclear,unclear,123.67828941345215,4
+13,75699,174,max,unclear,unclear,12.804899215698242,0
+13,76376,160,max,unclear,unclear,5.761430740356445,6
+13,76522,1069,max,unclear,unclear,159.68846410512924,4
+13,76788,120,b range,unclear,unclear,30.253406524658203,3
+13,77046,8896,diff range,unclear,unclear,2112.52465236187,7
+13,77619,193,b range,unclear,unclear,18.19350242614746,6
+13,78097,79,max,unclear,unclear,4.1494245529174805,0
+13,78197,6166,max,unclear,unclear,1049.5125692486763,1
+13,79163,162,max,unclear,unclear,12.116934776306152,3
+13,80842,9996,tens separate,unclear,mostly active,3661.4935302734375,1
+13,81086,5866,max,unclear,unclear,683.8252244591713,1
+13,81492,206,max,unclear,unclear,20.58206582069397,0
+13,81538,9990,min // 10,unclear,mostly active,3908.164370059967,7
+13,82352,67,b range,unclear,unclear,1.6634292602539062,0
+13,82724,26,max,unclear,unclear,2.1859207153320312,0
+13,82842,79,max,unclear,unclear,12.027589559555054,0
+13,83181,550,max,unclear,unclear,27.22190535068512,0
+13,83221,47,min range,unclear,unclear,2.004156708717346,0
+13,83287,8023,tens separate,unclear,unclear,1193.250666797161,1
+13,83357,163,max,unclear,unclear,25.3557186126709,4
+13,83364,59,min // 10,unclear,unclear,3.8511327505111694,0
+13,83675,61,max range,unclear,unclear,3.510913610458374,0
+13,83994,21,max,unclear,unclear,3.9196319580078125,0
+13,84743,147,max,unclear,unclear,4.842408299446106,6
+13,85047,20,a range,unclear,unclear,2.340728759765625,0
+13,85642,2204,"tens (a, b)",magnitude,tens,500.9482741355896,7
+13,85685,406,"units (a, b)",unclear,unclear,59.4778528213501,4
+13,85894,7193,max,unclear,unclear,3585.117877840996,4
+13,86139,126,max,unclear,unclear,16.83877468109131,3
+13,86378,151,max,unclear,unclear,21.96656370162964,0
+13,86714,80,b range,unclear,unclear,7.798301696777344,0
+13,86962,2719,max,unclear,unclear,874.7831621170044,7
+13,87076,159,max,unclear,unclear,15.217265129089355,6
+13,89323,2131,"tens (a, b)",unclear,unclear,399.2754954099655,7
+13,90341,397,diff range,unclear,unclear,40.7850079536438,6
+13,90612,1330,max,unclear,unclear,95.72020173072815,3
+13,92211,57,max,unclear,unclear,4.022485733032227,0
+13,92560,1775,max,unclear,unclear,57.89379781484604,3
+13,92794,693,"units (a, b)",unclear,unclear,58.16349172592163,4
+13,93067,57,a = b,unclear,unclear,5.590167999267578,2
+13,93269,275,"tens (a, b)",unclear,unclear,38.63068389892578,6
+13,93387,316,max,unclear,unclear,45.55351459980011,6
+13,93444,2376,"tens (a, b)",magnitude,tens,554.2919390201569,7
+13,93920,1016,max,unclear,unclear,192.5626564025879,4
+13,93928,39,max,unclear,unclear,3.2109756469726562,6
+13,93976,3020,"units (a, b)",last digit,units,871.2775754332542,4
+13,94549,3480,tens separate,unclear,unclear,541.1478489637375,7
+13,94943,6648,max,unclear,unclear,633.9539765715599,1
+13,95127,20,max,unclear,unclear,0.5516011714935303,2
+13,95950,68,b mod 10,unclear,unclear,8.903810977935791,0
+13,96539,100,max,unclear,unclear,8.871954917907715,3
+13,97922,145,max,unclear,unclear,10.476981282234192,0
+13,97933,100,b range,unclear,unclear,2.372015118598938,0
+13,98074,51,max range,unclear,unclear,2.9014058113098145,6
+13,98367,84,min // 10,unclear,unclear,3.7548725605010986,6
+13,98437,409,max,unclear,unclear,46.474170327186584,6
+13,99054,194,max,unclear,unclear,32.96422338485718,6
+13,99148,97,max,unclear,unclear,4.819624423980713,3
+13,99759,84,max,unclear,unclear,4.988519191741943,0
+13,99947,168,max,unclear,unclear,17.974905014038086,0
+13,100179,87,max range,unclear,unclear,2.0803078413009644,0
+13,101031,163,max,unclear,unclear,38.79064655303955,6
+13,101389,109,max,unclear,unclear,4.433418273925781,0
+13,101392,34,b range,unclear,unclear,1.5889663696289062,0
+13,101562,6264,units separate,last digit,units,2728.75920599699,4
+13,101664,1550,min // 10,unclear,unclear,163.16828966140747,5
+13,102032,174,max,unclear,unclear,25.43499755859375,0
+13,102522,9107,max,unclear,mostly active,1613.7160196900368,1
+13,102778,583,min // 10,unclear,unclear,71.84684443473816,6
+13,103143,32,max,unclear,unclear,6.007383346557617,6
+13,103958,4110,max,unclear,unclear,763.7724416255951,1
+13,104075,396,max,unclear,unclear,40.338088035583496,3
+13,104652,971,min // 10,unclear,unclear,208.02047872543335,6
+13,104755,3651,max,unclear,unclear,661.5311838388443,4
+13,104896,9625,max,unclear,mostly active,2212.8681524395943,7
+13,104973,78,"units (a, b)",unclear,unclear,6.874594688415527,4
+13,105011,6938,tens separate,unclear,unclear,958.3226587176323,1
+13,105207,677,max,unclear,unclear,160.94996643066406,6
+13,105629,1601,"units (a, b)",last digit,units,637.3188579082489,4
+13,105885,716,max,mixed,mixed,193.27338027954102,6
+13,106752,7569,tens separate,magnitude,tens,3772.465245962143,7
+13,106948,972,"units (a, b)",last digit,units,155.455717086792,4
+13,107011,759,"units (a, b)",unclear,unclear,90.88384628295898,4
+13,107453,1265,max,unclear,unclear,135.06733351945877,6
+13,107891,6470,max,unclear,unclear,584.1833922863007,1
+13,108756,182,max,unclear,unclear,22.46119976043701,0
+13,108876,754,min // 10,magnitude,tens,105.78968954086304,6
+13,109147,122,min // 10,unclear,unclear,5.6320271492004395,0
+13,109256,1477,max,unclear,unclear,120.07963407039642,6
+13,109609,29,max,unclear,unclear,2.8721084594726562,2
+13,110240,35,max,unclear,unclear,1.1718883514404297,0
+13,110417,91,max,unclear,unclear,10.130233764648438,0
+13,111510,1708,"tens (a, b)",unclear,unclear,115.19228214025497,6
+13,111994,1795,max,unclear,unclear,515.8197791576385,5
+13,112034,4772,tens separate,magnitude,tens,831.1328449845314,1
+13,113240,325,max,unclear,unclear,65.35035705566406,5
+13,113566,67,max,unclear,unclear,8.368108749389648,0
+13,113874,91,min range,unclear,unclear,8.436437129974365,6
+13,114012,309,max,exact max,max,27.765202283859253,6
+13,114814,67,max,unclear,unclear,1.969223976135254,0
+13,115070,95,max,unclear,unclear,3.877183437347412,0
+13,115351,23,min mod 10,unclear,unclear,0.8052854537963867,0
+13,115403,32,min range,unclear,unclear,2.1020240783691406,6
+13,116431,109,min range,unclear,unclear,4.444847583770752,0
+13,117127,55,max,unclear,unclear,2.490856409072876,0
+13,118228,116,max,unclear,unclear,16.537678003311157,0
+13,118317,9996,max,unclear,mostly active,3618.630828857422,1
+13,118393,122,b range,unclear,unclear,15.210447311401367,3
+13,119661,9215,tens separate,magnitude,mostly active,3874.467674136162,7
+13,120493,911,max,unclear,unclear,36.484584271907806,6
+13,120655,44,a range,unclear,unclear,4.075927734375,5
+13,120759,50,max,mixed,mixed,12.041267395019531,6
+13,121746,549,max,unclear,unclear,75.22111296653748,0
+13,121800,32,b range,unclear,unclear,1.9839286804199219,0
+13,122097,599,"tens (a, b)",magnitude,tens,165.42966258525848,6
+13,122211,1303,"units (a, b)",unclear,unclear,208.00987792015076,4
+13,122422,9286,tens separate,magnitude,mostly active,5746.528340339661,7
+13,123400,4090,tens separate,unclear,unclear,673.1304080486298,1
+13,124492,3643,tens separate,unclear,unclear,281.49752873182297,1
+13,126434,412,"tens (a, b)",magnitude,tens,100.60184597969055,6
+13,127058,24,min range,unclear,unclear,1.0237350463867188,0
+13,127332,329,max,unclear,unclear,45.148688316345215,6
+13,127853,80,"units (a, b)",unclear,unclear,11.07304573059082,0
+13,130296,204,max,unclear,unclear,48.81911563873291,6
+14,186,40,max,unclear,unclear,7.45062255859375,0
+14,201,29,max,unclear,unclear,2.890888214111328,0
+14,467,154,min // 10,unclear,unclear,23.21964931488037,6
+14,780,28,max,unclear,unclear,2.5089478492736816,0
+14,783,235,max,unclear,unclear,81.2055766582489,5
+14,1007,224,max,unclear,unclear,35.30397021770477,6
+14,1440,1049,max,unclear,unclear,121.22258806228638,5
+14,1587,2427,max,mixed,mixed,1961.0258893966675,7
+14,2056,46,a range,unclear,unclear,3.5779285430908203,0
+14,2142,22,a mod 10,unclear,unclear,1.6498970985412598,0
+14,3024,256,max,unclear,unclear,33.35645771026611,0
+14,3661,52,max,unclear,unclear,9.116643905639648,0
+14,3694,1487,max,mixed,mixed,227.4346479177475,7
+14,3767,2043,"units (a, b)",last digit,units,1331.3362212181091,4
+14,4067,170,max,unclear,unclear,36.657859802246094,6
+14,4139,27,max,unclear,unclear,3.3051490783691406,0
+14,4575,683,max,unclear,unclear,270.887601852417,6
+14,4632,198,max,unclear,unclear,68.52169060707092,5
+14,4711,161,max,unclear,unclear,42.991775035858154,0
+14,4861,1549,max,unclear,unclear,246.23409497737885,4
+14,4929,191,max,unclear,unclear,37.997358322143555,5
+14,5228,136,max,unclear,unclear,48.62102699279785,5
+14,5273,576,max,exact max,max,303.81467747688293,5
+14,5507,3040,max,unclear,unclear,2069.429678916931,1
+14,5715,447,max,unclear,unclear,256.3681788444519,5
+14,6019,101,max,unclear,unclear,35.04500961303711,0
+14,6254,27,max,unclear,unclear,1.1078910827636719,0
+14,6517,151,max,unclear,unclear,31.761497497558594,5
+14,7845,196,min range,unclear,unclear,54.2886962890625,6
+14,7967,211,"units (a, b)",unclear,unclear,56.64451503753662,4
+14,8258,1123,"units (a, b)",unclear,unclear,471.7599356174469,4
+14,8284,23,min range,unclear,unclear,3.136341094970703,0
+14,8365,124,max,unclear,unclear,27.26598358154297,5
+14,8471,282,max,unclear,unclear,22.49847960472107,0
+14,8546,487,max,unclear,unclear,115.10254162549973,4
+14,8676,84,max,unclear,unclear,12.8365478515625,0
+14,8765,624,"units (a, b)",unclear,unclear,241.59959292411804,4
+14,9268,237,min // 10,unclear,unclear,64.23278188705444,6
+14,9414,275,max,unclear,unclear,111.49206733703613,0
+14,9788,165,max,unclear,unclear,62.64031362533569,5
+14,9998,1550,max,unclear,unclear,548.4718661308289,6
+14,10017,9996,tens separate,unclear,mostly active,9636.938842773438,7
+14,10205,290,max,unclear,unclear,60.9975506067276,6
+14,10323,638,"tens (a, b)",magnitude,tens,127.62984275817871,6
+14,10474,26,diff range,unclear,unclear,2.5763626098632812,0
+14,10623,347,max,unclear,unclear,60.903077840805054,5
+14,10710,694,"units (a, b)",unclear,unclear,124.03146266937256,4
+14,11433,75,"tens (a, b)",unclear,unclear,12.2528395652771,6
+14,11608,39,max,unclear,unclear,1.6562914848327637,0
+14,11745,96,max,unclear,unclear,4.876474142074585,0
+14,11891,281,max,unclear,unclear,194.4287509918213,5
+14,11993,782,max,exact max,max,201.35463643074036,1
+14,12130,84,max,unclear,unclear,34.24070739746094,3
+14,12142,124,max,unclear,unclear,14.777801990509033,0
+14,12171,1377,"units (a, b)",unclear,unclear,641.8843939304352,4
+14,12182,234,min range,unclear,unclear,45.218167781829834,5
+14,12426,32,max,unclear,unclear,4.887186050415039,0
+14,12555,124,max,unclear,unclear,25.422661781311035,6
+14,12996,208,min mod 10,unclear,unclear,52.560733795166016,0
+14,13018,724,min // 10,unclear,unclear,556.4941248893738,5
+14,13059,189,min range,unclear,unclear,115.5632095336914,5
+14,13357,24,max,unclear,unclear,2.7940263748168945,0
+14,13593,290,max,unclear,unclear,154.16416358947754,5
+14,13732,62,min range,unclear,unclear,6.154553413391113,0
+14,14059,329,max,unclear,unclear,68.29944181442261,6
+14,14332,911,max,unclear,unclear,136.31615030765533,6
+14,14355,192,"tens (a, b)",magnitude,tens,121.23473620414734,6
+14,14449,63,b range,unclear,unclear,2.3806161880493164,3
+14,14901,83,max,unclear,unclear,16.521320343017578,0
+14,15198,32,max,unclear,unclear,4.909034729003906,0
+14,15301,69,max,unclear,unclear,12.161112785339355,5
+14,15386,148,max,unclear,unclear,28.775673866271973,5
+14,15453,928,"units (a, b)",unclear,unclear,196.31797862052917,4
+14,15539,448,max,unclear,unclear,145.32213592529297,0
+14,15708,1036,tens separate,unclear,unclear,447.0159002542496,6
+14,15998,56,max,unclear,unclear,4.861316680908203,0
+14,16125,57,min range,unclear,unclear,4.125997543334961,0
+14,16159,115,max,unclear,unclear,26.435203552246094,5
+14,16589,946,max,exact max,max,492.4370803833008,1
+14,16700,77,min range,unclear,unclear,15.761924743652344,0
+14,16774,164,max,unclear,unclear,11.569939136505127,0
+14,17209,91,min mod 10,unclear,unclear,5.655566215515137,0
+14,17367,794,max,unclear,unclear,708.1194267272949,5
+14,17601,93,max,unclear,unclear,13.019424438476562,0
+14,17667,22,max,unclear,unclear,5.1313323974609375,0
+14,17965,930,max,unclear,unclear,1389.1139869689941,5
+14,17973,9810,max,mixed,mostly active,8074.189429759979,7
+14,18083,27,min range,unclear,unclear,8.005035400390625,0
+14,18570,2245,max,unclear,unclear,1012.5075445175171,1
+14,18613,718,units separate,unclear,unclear,306.02233242988586,5
+14,18710,83,max,unclear,unclear,25.129283905029297,0
+14,18837,621,max,unclear,unclear,181.22166538238525,4
+14,18932,24,max,unclear,unclear,2.1130857467651367,0
+14,19279,1824,"units (a, b)",unclear,unclear,772.5656454563141,4
+14,20334,32,min // 10,unclear,unclear,1.6465740203857422,0
+14,20426,1325,"tens (a, b)",magnitude,tens,842.4263076782227,7
+14,20791,3460,"units (a, b)",last digit,units,2200.627202093601,4
+14,20878,1222,max,unclear,unclear,756.7028331756592,5
+14,21188,22,min range,unclear,unclear,1.7206840515136719,0
+14,21227,319,max,unclear,unclear,123.05659866333008,4
+14,21713,411,max,unclear,unclear,289.64525604248047,5
+14,21719,1234,min range,unclear,unclear,530.3696928024292,7
+14,22284,309,max,unclear,unclear,117.11991548538208,5
+14,22325,146,max,unclear,unclear,19.943350315093994,0
+14,23333,550,max,unclear,unclear,81.33552360534668,0
+14,23377,2484,"units (a, b)",unclear,unclear,917.6093990206718,4
+14,23901,86,max,unclear,unclear,15.22860336303711,0
+14,23966,8828,"tens (a, b)",mixed,mixed,5363.217736244202,7
+14,24785,21,max,unclear,unclear,0.5902042388916016,0
+14,24822,217,max,exact max,max,95.4930699467659,5
+14,25009,478,max,unclear,unclear,116.8810977935791,4
+14,25450,2799,"units (a, b)",unclear,unclear,846.8523759841919,4
+14,25712,105,max,unclear,unclear,6.515376567840576,0
+14,25768,301,max,unclear,unclear,132.53704833984375,6
+14,25786,558,"tens (a, b)",magnitude,tens,182.41963505744934,6
+14,25837,182,max,unclear,unclear,35.1122682094574,0
+14,25857,21,max,unclear,unclear,2.0555953979492188,0
+14,25993,51,max,unclear,unclear,6.078210830688477,0
+14,26064,105,max,unclear,unclear,23.476341247558594,0
+14,26480,33,max,unclear,unclear,6.3126983642578125,0
+14,27213,39,min range,unclear,unclear,3.6637611389160156,0
+14,27341,1880,a = b,unclear,unclear,289.48593533039093,4
+14,27378,224,max,exact max,max,90.96717834472656,5
+14,27647,56,max,unclear,unclear,15.543785095214844,6
+14,27769,119,max,unclear,unclear,17.492755889892578,0
+14,28209,217,max,unclear,unclear,77.64439487457275,0
+14,28303,1157,tens separate,unclear,unclear,416.8070435523987,7
+14,28338,159,max,exact max,max,32.01802062988281,5
+14,28630,497,max,mixed,mixed,214.56886768341064,1
+14,28635,25,min range,unclear,unclear,5.074419975280762,0
+14,28776,3216,"units (a, b)",mixed,mixed,1667.0528188943863,4
+14,28808,351,max,unclear,unclear,152.14242935180664,5
+14,28873,1130,units separate,unclear,unclear,536.8782606124878,5
+14,28986,644,a range,unclear,unclear,260.73350524902344,5
+14,29012,523,max,unclear,unclear,529.7011249661446,5
+14,29242,2963,min // 10,unclear,unclear,542.6025326251984,1
+14,29608,25,b range,unclear,unclear,1.9452953338623047,0
+14,30114,38,max,unclear,unclear,7.96636962890625,0
+14,30144,35,max range,unclear,unclear,4.803752899169922,0
+14,30182,200,max,unclear,unclear,178.0509033203125,5
+14,30394,677,max,unclear,unclear,422.1331615447998,4
+14,30406,115,"units (a, b)",unclear,unclear,25.340108633041382,4
+14,30743,21,max,unclear,unclear,2.6926374435424805,0
+14,30955,285,max,unclear,unclear,14.917648315429688,0
+14,31064,226,"tens (a, b)",unclear,unclear,50.86360263824463,6
+14,31235,126,max,unclear,unclear,28.382448196411133,5
+14,31484,1447,tens separate,magnitude,tens,1035.8919425010681,1
+14,31722,1381,"units (a, b)",unclear,unclear,328.6340448856354,4
+14,31972,453,max,exact max,max,355.4318733215332,5
+14,32173,1025,"tens (a, b)",magnitude,tens,281.3721933364868,6
+14,33319,46,max,unclear,unclear,7.241113662719727,0
+14,33733,2536,max,unclear,unclear,463.7237939834595,7
+14,33945,1230,max,mixed,mixed,1085.5498962402344,1
+14,33986,20,min range,unclear,unclear,2.0321602821350098,0
+14,34174,8586,tens separate,magnitude,tens,1805.090193927288,7
+14,34396,227,max,unclear,unclear,21.283581376075745,4
+14,34419,322,max,unclear,unclear,68.81892776489258,5
+14,34626,31,min range,unclear,unclear,2.9936447143554688,0
+14,34649,2970,max,unclear,unclear,2878.971417427063,5
+14,34877,39,max,unclear,unclear,2.397864818572998,0
+14,35287,2056,tens separate,unclear,unclear,224.21172672510147,7
+14,35365,1287,max,unclear,unclear,1076.4389848709106,1
+14,35603,50,max,unclear,unclear,15.355712890625,0
+14,35938,1001,max,mixed,mixed,428.924800992012,4
+14,36226,1345,"tens (a, b)",mixed,mixed,891.8879406452179,7
+14,36544,32,b range,unclear,unclear,3.781899929046631,0
+14,36911,44,max,unclear,unclear,6.116617202758789,0
+14,36971,181,max,unclear,unclear,60.1041316986084,5
+14,37185,134,a range,unclear,unclear,34.53788185119629,5
+14,37456,167,max,unclear,unclear,27.79578685760498,0
+14,37516,350,diff range,unclear,unclear,100.3448076248169,2
+14,37740,2444,max,exact max,max,864.9443765878677,4
+14,38181,94,max,unclear,unclear,12.979366302490234,0
+14,38366,59,max,unclear,unclear,8.078933715820312,0
+14,38782,62,max,unclear,unclear,2.7209110260009766,0
+14,38924,724,max,unclear,unclear,109.6162239909172,6
+14,39769,5057,tens separate,magnitude,tens,2716.467182636261,7
+14,39931,4087,min // 10,magnitude,tens,1089.1595286130905,7
+14,39993,21,min range,unclear,unclear,3.0370864868164062,0
+14,40141,168,min mod 10,unclear,unclear,106.40801239013672,5
+14,40256,335,min range,unclear,unclear,101.05026197433472,5
+14,40612,421,max,unclear,unclear,109.24495434761047,4
+14,40707,32,max,unclear,unclear,2.851696014404297,0
+14,40794,4021,tens separate,unclear,unclear,1395.3286434412003,7
+14,41694,172,max,unclear,unclear,134.99917602539062,5
+14,41765,201,min range,unclear,unclear,319.8490753173828,5
+14,41901,49,max,unclear,unclear,6.267791748046875,0
+14,42225,170,max,unclear,unclear,24.156639099121094,5
+14,42334,74,max,unclear,unclear,5.41462516784668,2
+14,42356,79,max,unclear,unclear,11.225305557250977,3
+14,42489,8399,max,unclear,unclear,3756.945304632187,5
+14,42687,74,max,unclear,unclear,25.806671142578125,0
+14,43208,34,min range,unclear,unclear,2.492443561553955,0
+14,43276,43,a mod 10,unclear,unclear,4.968486785888672,0
+14,43293,32,max range,unclear,unclear,2.7522106170654297,0
+14,43439,694,max,unclear,unclear,59.587445855140686,4
+14,43907,433,max,unclear,unclear,122.14382886886597,4
+14,44189,685,"units (a, b)",unclear,unclear,134.06292080879211,4
+14,44524,134,max,unclear,unclear,8.921290397644043,0
+14,44632,82,a mod 10,unclear,unclear,16.624785363674164,0
+14,44698,226,max,unclear,unclear,62.259681701660156,6
+14,45040,808,max,unclear,unclear,338.18667209148407,5
+14,45506,140,"tens (a, b)",unclear,unclear,23.966050148010254,6
+14,45660,1448,"units (a, b)",unclear,unclear,522.5797340869904,4
+14,45897,188,b mod 10,unclear,unclear,29.013071060180664,0
+14,46109,57,max,unclear,unclear,4.832593381404877,0
+14,46168,172,max,unclear,unclear,26.229336977005005,0
+14,46337,606,max,exact max,max,187.1591272354126,5
+14,47081,197,min range,unclear,unclear,190.31463623046875,5
+14,48006,657,"tens (a, b)",unclear,unclear,281.3747738599777,6
+14,48045,29,max mod 10,unclear,unclear,3.705367088317871,0
+14,48187,27,min mod 10,unclear,unclear,4.202910423278809,0
+14,48381,525,max,unclear,unclear,67.11664485931396,6
+14,48568,718,max,unclear,unclear,123.38156670331955,6
+14,49249,42,min range,unclear,unclear,3.915679931640625,0
+14,49336,67,max,exact max,max,18.80931854248047,3
+14,49749,559,max,unclear,unclear,247.81762313842773,5
+14,49972,145,a mod 10,unclear,unclear,44.27548599243164,0
+14,50299,41,"units (a, b)",unclear,unclear,6.221294403076172,0
+14,50367,1187,min range,unclear,unclear,176.0290464758873,1
+14,50606,143,b range,unclear,unclear,14.753562569618225,0
+14,50618,38,max,unclear,unclear,8.89651870727539,0
+14,50866,1771,tens separate,unclear,unclear,788.5073912143707,7
+14,51008,194,max,unclear,unclear,223.9512481689453,5
+14,51315,23,min range,unclear,unclear,6.094151496887207,3
+14,51352,2161,max,unclear,unclear,1322.0692602992058,5
+14,51388,45,max,unclear,unclear,3.6200973987579346,0
+14,51577,1238,"units (a, b)",unclear,unclear,535.7939229011536,4
+14,52012,36,max,unclear,unclear,10.778572082519531,0
+14,52295,191,max,unclear,unclear,192.5809326171875,5
+14,52632,1385,"units (a, b)",unclear,unclear,492.3719215989113,4
+14,53030,228,max,unclear,unclear,76.92217826843262,5
+14,53143,43,diff range,unclear,unclear,2.7050533294677734,0
+14,53153,343,min range,unclear,unclear,314.09456157684326,5
+14,53879,114,max,unclear,unclear,34.810081481933594,0
+14,54121,674,max,unclear,unclear,332.5463924407959,5
+14,54478,857,max,unclear,unclear,504.2303295135498,1
+14,55034,61,max,unclear,unclear,6.264958381652832,0
+14,55156,134,min range,unclear,unclear,33.37580871582031,5
+14,55330,584,"tens (a, b)",unclear,unclear,229.70166969299316,6
+14,55501,25,a range,unclear,unclear,4.795902252197266,0
+14,56160,2112,units separate,unclear,unclear,1107.1304128170013,4
+14,56318,198,max,unclear,unclear,36.90985643863678,0
+14,56331,32,max range,unclear,unclear,2.736527442932129,0
+14,56685,35,max range,unclear,unclear,8.117210388183594,6
+14,56718,139,min // 10,unclear,unclear,14.557998657226562,6
+14,56861,204,max,unclear,unclear,31.345279693603516,0
+14,57343,727,min range,unclear,unclear,365.3794322013855,1
+14,57385,564,max,unclear,unclear,171.19741714000702,6
+14,57466,242,max,unclear,unclear,55.749671459198,5
+14,57606,21,min range,unclear,unclear,2.8783936500549316,0
+14,57947,81,max,unclear,unclear,16.973392486572266,0
+14,58098,338,min mod 10,unclear,unclear,43.49087619781494,0
+14,58637,730,max,unclear,unclear,270.67316246032715,6
+14,58909,27,max,unclear,unclear,4.071655750274658,0
+14,59425,1249,max,unclear,unclear,405.7358522415161,7
+14,59617,110,min // 10,unclear,unclear,13.091264724731445,0
+14,59967,109,min range,unclear,unclear,36.89234733581543,5
+14,60222,321,max,exact max,max,72.01729106903076,5
+14,60574,390,max,unclear,unclear,50.965591073036194,0
+14,61054,2060,"units (a, b)",unclear,unclear,1148.2995076179504,4
+14,61254,64,"tens (a, b)",unclear,unclear,31.580241203308105,6
+14,62129,65,max,unclear,unclear,4.7840576171875,3
+14,62408,148,max,unclear,unclear,13.302441596984863,0
+14,63428,256,max,unclear,unclear,78.40617775917053,4
+14,64593,1073,max,unclear,unclear,1147.3715534210205,5
+14,64836,2545,min // 10,magnitude,tens,733.709076166153,7
+14,65203,70,max,unclear,unclear,18.209117889404297,0
+14,65316,199,min range,unclear,unclear,456.4580078125,5
+14,65341,333,max,unclear,unclear,133.15396404266357,5
+14,65475,58,max,unclear,unclear,9.884994506835938,0
+14,65682,72,max,unclear,unclear,23.68855381011963,6
+14,65759,915,max,unclear,unclear,273.69772124290466,4
+14,65940,216,"units (a, b)",unclear,unclear,33.98680925369263,4
+14,66123,1153,max,unclear,unclear,999.0700454711914,5
+14,66167,9573,min // 10,unclear,mostly active,3824.2073751091957,7
+14,66636,698,max,exact max,max,183.28575551509857,1
+14,66675,62,max,unclear,unclear,3.8868408203125,0
+14,66902,1344,max,unclear,unclear,549.559530377388,4
+14,66925,593,max,unclear,unclear,303.0152487754822,5
+14,67124,204,a = b,unclear,unclear,34.886810302734375,2
+14,67126,1536,"tens (a, b)",magnitude,tens,691.9681632518768,6
+14,67591,78,max,unclear,unclear,15.445815086364746,0
+14,67609,30,b range,unclear,unclear,0.7285274267196655,0
+14,68906,298,max,unclear,unclear,46.71358799934387,0
+14,68918,675,max,unclear,unclear,188.987042427063,5
+14,68977,702,tens separate,unclear,unclear,308.5533332824707,6
+14,69541,502,max,unclear,unclear,320.3207149505615,5
+14,70098,21,b range,unclear,unclear,0.8880386352539062,0
+14,70120,2034,max,unclear,unclear,2202.3927087783813,1
+14,70457,27,max,unclear,unclear,5.3062591552734375,0
+14,70878,119,max,unclear,unclear,10.449951171875,0
+14,70953,133,max,unclear,unclear,24.83489227294922,0
+14,71013,4769,tens separate,unclear,unclear,795.0251207947731,7
+14,71782,82,max,unclear,unclear,9.755546569824219,6
+14,71940,1408,"units (a, b)",unclear,unclear,644.4928809404373,4
+14,72340,67,min range,unclear,unclear,8.555536270141602,6
+14,72387,34,max range,unclear,unclear,12.128467559814453,6
+14,72393,2013,max,mixed,mixed,3406.0804493427277,1
+14,72658,648,max,exact max,max,242.7005157470703,5
+14,72669,584,"units (a, b)",unclear,unclear,136.6109209060669,4
+14,72741,169,max,unclear,unclear,18.713984489440918,0
+14,72836,158,max,unclear,unclear,13.531144380569458,0
+14,73240,20,min range,unclear,unclear,1.2090835571289062,0
+14,73568,35,a range,unclear,unclear,2.1542418003082275,0
+14,75103,35,max,unclear,unclear,5.422554016113281,0
+14,75152,318,max,mixed,mixed,42.901123225688934,6
+14,75248,763,max,unclear,unclear,38.38842570781708,4
+14,75526,209,max,unclear,unclear,52.48891639709473,5
+14,75997,93,min range,unclear,unclear,17.708171844482422,0
+14,76111,5898,max,unclear,unclear,3529.799379825592,4
+14,76187,847,max,unclear,unclear,454.4425051212311,5
+14,76517,256,"tens (a, b)",unclear,unclear,96.49534511566162,6
+14,76852,59,max mod 10,unclear,unclear,8.839513301849365,0
+14,77232,972,tens separate,unclear,unclear,171.08023476600647,6
+14,77351,131,max,unclear,unclear,56.72794723510742,5
+14,77902,33,max range,unclear,unclear,3.963998794555664,0
+14,78019,694,max,unclear,unclear,104.73870372772217,4
+14,78334,40,min range,unclear,unclear,4.05885124206543,0
+14,78981,1870,a = b,unclear,unclear,326.4412857890129,2
+14,79081,1297,units separate,mixed,mixed,939.1113519668579,4
+14,79250,1601,max,unclear,unclear,428.95631408691406,5
+14,79298,822,max,unclear,unclear,596.1570224761963,5
+14,79802,20,max,unclear,unclear,2.7274656295776367,0
+14,80459,34,min range,unclear,unclear,7.2466888427734375,0
+14,80512,50,max,unclear,unclear,11.040205001831055,0
+14,80655,52,max,unclear,unclear,5.632504463195801,0
+14,80851,560,"tens (a, b)",unclear,unclear,122.20771551132202,6
+14,80950,325,"tens (a, b)",unclear,unclear,53.61257314682007,6
+14,81100,26,min range,unclear,unclear,2.688547134399414,0
+14,81163,3441,"units (a, b)",last digit,units,2528.390335083008,4
+14,81167,191,max,unclear,unclear,203.71497249603271,5
+14,81241,277,max,unclear,unclear,82.41649723052979,4
+14,81289,2389,max,unclear,unclear,611.6883682608604,4
+14,81554,4901,units separate,unclear,unclear,1958.9418338537216,4
+14,81632,199,min range,unclear,unclear,185.365478515625,5
+14,81935,34,max,unclear,unclear,3.199359893798828,0
+14,82094,41,a range,unclear,unclear,2.691323757171631,0
+14,82255,31,min range,unclear,unclear,1.0195808410644531,0
+14,82268,40,max,unclear,unclear,5.7125701904296875,0
+14,82374,1830,max,exact max,max,1112.8776125907898,1
+14,82502,196,min range,unclear,unclear,172.44578552246094,5
+14,82621,43,"tens (a, b)",unclear,unclear,17.017118453979492,6
+14,82715,2238,max,unclear,unclear,1251.0515803098679,5
+14,83264,100,max,unclear,unclear,32.470340728759766,5
+14,83274,857,max,unclear,unclear,772.6664533615112,5
+14,83387,70,min range,unclear,unclear,9.214848041534424,0
+14,84261,290,max,unclear,unclear,69.61410140991211,0
+14,84871,816,max,unclear,unclear,596.1029551029205,5
+14,85347,86,b range,unclear,unclear,18.221165657043457,3
+14,85620,199,max,unclear,unclear,108.83747863769531,5
+14,85909,30,max,unclear,unclear,5.528186798095703,0
+14,86150,277,max,unclear,unclear,49.495012283325195,5
+14,86809,257,max,unclear,unclear,104.79675006866455,5
+14,86977,152,max,unclear,unclear,18.696341037750244,0
+14,87145,491,"units (a, b)",unclear,unclear,209.10250854492188,4
+14,87277,153,max,exact max,max,67.62524032592773,5
+14,87340,131,max,unclear,unclear,19.06676483154297,0
+14,87866,97,min range,unclear,unclear,15.459754943847656,0
+14,88078,152,min range,unclear,unclear,69.8589038848877,5
+14,88109,27,min range,unclear,unclear,3.5439186096191406,0
+14,89209,770,max,unclear,unclear,250.78416550159454,4
+14,89233,176,max,unclear,unclear,49.61278676986694,6
+14,89385,3691,max,unclear,unclear,822.5642807483673,1
+14,89438,22,a range,unclear,unclear,2.401366710662842,0
+14,89657,745,"units (a, b)",unclear,unclear,182.47763466835022,4
+14,90249,1830,tens separate,mixed,mixed,1599.0599327087402,1
+14,90317,5948,tens separate,unclear,unclear,1746.1893756389618,7
+14,90468,2525,"units (a, b)",last digit,units,4192.717282772064,4
+14,90696,4551,tens separate,unclear,unclear,2226.218686103821,7
+14,91141,93,min range,unclear,unclear,7.843094825744629,0
+14,91249,190,min // 10,unclear,unclear,63.57371139526367,6
+14,91330,25,max,unclear,unclear,3.2137374877929688,0
+14,91605,57,max range,unclear,unclear,5.404998779296875,0
+14,91942,24,max mod 10,unclear,unclear,2.496152877807617,0
+14,92113,192,max,unclear,unclear,33.7403507232666,6
+14,92792,28,sum mod 10,unclear,unclear,1.9940228462219238,0
+14,92877,2258,max,mixed,mixed,3249.2717933654785,1
+14,92952,102,max,unclear,unclear,35.76271057128906,5
+14,93046,389,min // 10,unclear,unclear,21.04713088274002,0
+14,93368,9874,max,exact max,mostly active,9690.189334869385,7
+14,93384,23,max,unclear,unclear,2.1489715576171875,0
+14,93490,39,a mod 10,unclear,unclear,10.326190948486328,0
+14,93530,264,max,exact max,max,102.58124774694443,5
+14,93617,250,max,unclear,unclear,71.24673438072205,5
+14,93827,415,max,unclear,unclear,119.42716121673584,5
+14,93948,56,max,unclear,unclear,13.361139297485352,0
+14,94281,557,max,unclear,unclear,185.6285914182663,6
+14,94749,293,max,unclear,unclear,515.7700252532959,5
+14,95260,192,max,unclear,unclear,152.8271484375,5
+14,95400,119,max,unclear,unclear,4.841985702514648,0
+14,95521,22,max,unclear,unclear,2.4275474548339844,0
+14,95911,2128,tens separate,mixed,mixed,802.6962735056877,1
+14,96478,160,min range,unclear,unclear,50.667688608169556,5
+14,96756,745,max,unclear,unclear,396.36438405513763,4
+14,97117,3340,max,unclear,unclear,233.6322500705719,5
+14,97202,169,max,unclear,unclear,75.79432678222656,5
+14,97577,91,max,unclear,unclear,18.251258850097656,0
+14,98091,1052,max,unclear,unclear,332.8253514766693,5
+14,98719,49,max,exact max,max,12.100303649902344,6
+14,98865,1522,units separate,last digit,units,383.0491189956665,4
+14,98907,193,min range,unclear,unclear,34.6163330078125,5
+14,99259,231,max,unclear,unclear,36.38339185714722,0
+14,99412,73,a mod 10,unclear,unclear,12.731678009033203,0
+14,99578,81,max,unclear,unclear,11.91380500793457,0
+14,100186,36,a range,unclear,unclear,5.7510435581207275,0
+14,100209,298,max,unclear,unclear,57.12232780456543,5
+14,100347,27,a range,unclear,unclear,2.8449370861053467,0
+14,100578,2033,max,unclear,unclear,1435.5413434505463,5
+14,100731,97,"tens (a, b)",unclear,unclear,41.68766784667969,6
+14,101055,151,max,unclear,unclear,56.65546774864197,5
+14,101460,1144,max,unclear,unclear,950.6764290332794,5
+14,101820,498,max,unclear,unclear,58.369608640670776,0
+14,101873,167,max,unclear,unclear,27.671570360660553,3
+14,102017,1935,"units (a, b)",unclear,unclear,1053.1690278053284,4
+14,102022,2306,min // 10,magnitude,tens,785.577397108078,7
+14,102729,107,max,exact max,max,20.37455177307129,0
+14,103010,24,min range,unclear,unclear,4.1029510498046875,0
+14,103098,48,max,exact max,max,8.149105072021484,0
+14,103213,182,"tens (a, b)",unclear,unclear,38.9652042388916,6
+14,103490,81,max,unclear,unclear,12.198759078979492,0
+14,103722,231,max,unclear,unclear,58.09387254714966,0
+14,103866,2443,tens separate,magnitude,tens,1814.6005320549011,1
+14,104089,163,min range,unclear,unclear,80.12758255004883,5
+14,104109,198,min range,unclear,unclear,217.90576171875,5
+14,104141,56,max,unclear,unclear,13.230308532714844,0
+14,104363,34,min range,unclear,unclear,3.1901683807373047,0
+14,104453,211,max,unclear,unclear,24.149892807006836,3
+14,104454,39,max,unclear,unclear,6.334568023681641,0
+14,104963,108,max,unclear,unclear,48.52618408203125,5
+14,105045,1110,max,unclear,unclear,471.0964708328247,7
+14,105130,76,min range,unclear,unclear,12.442939758300781,3
+14,105139,407,"units (a, b)",unclear,unclear,152.81620693206787,4
+14,105213,519,max,unclear,unclear,148.62507152557373,4
+14,105496,233,"units (a, b)",unclear,unclear,30.97183108329773,4
+14,106312,166,max,unclear,unclear,105.48980808258057,5
+14,106916,150,max,unclear,unclear,29.282055139541626,0
+14,106930,1595,"tens (a, b)",unclear,unclear,490.4402716755867,7
+14,107225,128,"units (a, b)",unclear,unclear,36.056846618652344,0
+14,107228,3320,min // 10,unclear,unclear,422.41032004356384,7
+14,107374,3641,max,mixed,mixed,3454.0469406843185,1
+14,107407,278,max,unclear,unclear,113.85200947523117,5
+14,107432,75,max range,unclear,unclear,8.15854263305664,6
+14,107831,359,max,unclear,unclear,121.5849437713623,5
+14,108005,1690,min // 10,magnitude,tens,857.0035238265991,7
+14,108177,725,max,unclear,unclear,265.02358961105347,1
+14,108218,32,max,unclear,unclear,4.984585762023926,0
+14,108318,247,min range,unclear,unclear,55.120290756225586,3
+14,108395,1537,max,mixed,mixed,1132.7061833143234,7
+14,108414,97,max,unclear,unclear,10.693803310394287,0
+14,108432,45,a range,unclear,unclear,6.8818769454956055,5
+14,108756,21,max,unclear,unclear,2.2831802368164062,0
+14,109342,2218,max,unclear,unclear,276.78133660554886,5
+14,109592,730,max,unclear,unclear,161.51695919036865,6
+14,109630,21,min mod 10,unclear,unclear,2.8093137741088867,0
+14,109837,215,min range,unclear,unclear,88.93887174129486,5
+14,110450,223,max,unclear,unclear,67.20678329467773,5
+14,111000,73,min range,unclear,unclear,10.971675872802734,0
+14,111229,2728,max,unclear,unclear,218.4288033246994,5
+14,111554,252,max range,unclear,unclear,61.14955949783325,6
+14,111578,4582,"units (a, b)",last digit,units,3285.0916637182236,4
+14,111634,2416,max,unclear,unclear,898.0502080321312,4
+14,111683,29,max,unclear,unclear,3.3728599548339844,0
+14,111791,2226,"units (a, b)",last digit,units,2305.8304648399353,4
+14,111862,3098,tens separate,unclear,unclear,1184.7547834515572,7
+14,112374,358,max,unclear,unclear,107.57342374324799,5
+14,112963,186,max,unclear,unclear,67.6185531616211,5
+14,112968,24,max,unclear,unclear,3.3927001953125,0
+14,113317,204,max,unclear,unclear,47.01175183057785,5
+14,113932,322,max,unclear,unclear,25.620315551757812,0
+14,114265,222,max,unclear,unclear,32.030598640441895,0
+14,114339,2411,tens separate,unclear,unclear,1004.588690161705,7
+14,115003,621,max,unclear,unclear,125.42929410934448,4
+14,115117,91,max,unclear,unclear,21.751934051513672,3
+14,115581,920,max,exact max,max,710.6928062438965,1
+14,115737,143,max,unclear,unclear,15.384723663330078,0
+14,115870,93,"tens (a, b)",unclear,unclear,16.113330841064453,6
+14,115984,47,max,unclear,unclear,8.14239501953125,0
+14,116099,95,max range,unclear,unclear,45.4873161315918,6
+14,116209,998,max,unclear,unclear,430.91563844680786,5
+14,116225,621,max,unclear,unclear,312.7976887226105,5
+14,116267,701,max,exact max,max,510.9146122932434,5
+14,116442,921,max,unclear,unclear,454.3448896408081,4
+14,116608,75,max,unclear,unclear,11.266980171203613,0
+14,116909,206,"units (a, b)",unclear,unclear,51.07981491088867,4
+14,116993,191,max,unclear,unclear,57.79173278808594,5
+14,117062,179,max,exact max,max,73.73936462402344,5
+14,117524,105,min range,unclear,unclear,21.466795921325684,0
+14,117964,131,max,unclear,unclear,31.927429914474487,0
+14,118130,43,min range,unclear,unclear,6.18950080871582,0
+14,118159,179,max,unclear,unclear,66.45367980003357,5
+14,118776,85,a range,unclear,unclear,16.975252151489258,0
+14,118782,62,min range,unclear,unclear,8.172444939613342,0
+14,118803,109,max,unclear,unclear,41.97460985183716,5
+14,118818,1173,max,unclear,unclear,640.7121617794037,5
+14,119225,117,max,unclear,unclear,21.519744873046875,6
+14,119228,1556,max,unclear,unclear,1841.2268207073212,5
+14,119300,154,"units (a, b)",unclear,unclear,30.166391849517822,4
+14,119455,300,max,unclear,unclear,62.52413845062256,6
+14,119651,43,min range,unclear,unclear,9.224030494689941,0
+14,121124,90,max,unclear,unclear,26.627028465270996,5
+14,121295,67,max,unclear,unclear,10.385053157806396,0
+14,121595,694,max,unclear,unclear,116.2819395661354,4
+14,122001,173,max,unclear,unclear,50.2457914352417,3
+14,122318,750,max,unclear,unclear,658.3468265533447,5
+14,122599,9988,max,unclear,mostly active,12533.30322265625,1
+14,122616,474,max,unclear,unclear,256.8971538543701,6
+14,122816,221,max,exact max,max,151.57350158691406,5
+14,123473,300,max,unclear,unclear,106.48426914215088,6
+14,123579,236,"units (a, b)",unclear,unclear,47.64281749725342,4
+14,123600,504,max,unclear,unclear,153.21602034568787,6
+14,123799,184,max,unclear,unclear,23.421948432922363,0
+14,123860,2241,max,mixed,mixed,1934.302461385727,7
+14,123961,21,max,unclear,unclear,1.8557071685791016,0
+14,124188,1115,max,unclear,unclear,993.7883360385895,4
+14,124205,282,max,unclear,unclear,152.0579071044922,5
+14,124293,497,max,unclear,unclear,60.08562237024307,0
+14,124317,34,max,unclear,unclear,7.06744909286499,0
+14,124344,107,max,unclear,unclear,19.212642669677734,0
+14,124398,102,max,unclear,unclear,29.67520523071289,0
+14,124422,9510,max,unclear,mostly active,2359.3000186681747,1
+14,124723,1724,"units (a, b)",unclear,unclear,770.5514990091324,4
+14,124847,3409,max,mixed,mixed,3121.3276796340942,7
+14,124941,1005,"tens (a, b)",magnitude,tens,513.3328865766525,7
+14,125085,54,max,unclear,unclear,7.3662567138671875,0
+14,125107,67,max,unclear,unclear,10.959793090820312,0
+14,125109,376,"tens (a, b)",unclear,unclear,114.81273221969604,6
+14,125214,164,max,unclear,unclear,13.49483585357666,6
+14,125399,155,max,unclear,unclear,10.437055587768555,0
+14,125519,279,max,unclear,unclear,384.68109130859375,5
+14,126021,2655,tens separate,unclear,unclear,903.5088245868683,7
+14,126173,54,max,unclear,unclear,7.492805480957031,0
+14,126881,53,max,unclear,unclear,7.066658020019531,0
+14,126920,105,max,unclear,unclear,31.609699249267578,0
+14,127707,146,max,unclear,unclear,24.71757435798645,0
+14,127729,4240,max,unclear,unclear,2544.992559194565,1
+14,127999,764,min range,unclear,unclear,243.4470695257187,1
+14,128148,159,max,unclear,unclear,14.42394495010376,0
+14,128315,279,max,exact max,max,139.6732940673828,5
+14,128731,274,max,unclear,unclear,56.695486307144165,6
+14,129431,114,max,unclear,unclear,17.772286653518677,0
+14,129655,100,max,unclear,unclear,23.75102424621582,0
+14,129660,34,min range,unclear,unclear,3.582002341747284,0
+14,129781,198,min range,unclear,unclear,209.18931198120117,5
+14,130325,174,min range,unclear,unclear,121.54791831970215,5
+14,130516,1293,units separate,unclear,unclear,1564.4619665145874,5
+14,130572,151,max,unclear,unclear,40.39319610595703,6
+15,65,25,min range,unclear,unclear,8.951953887939453,0
+15,308,107,max,unclear,unclear,51.88671875,0
+15,1215,536,max,unclear,unclear,708.2618360519409,5
+15,1463,1383,max,mixed,mixed,1698.323886871338,4
+15,2212,511,max,unclear,unclear,3.30805778503418e-05,5
+15,2311,634,max,unclear,unclear,127.50654149055481,6
+15,2461,170,min range,unclear,unclear,75.9695053100586,6
+15,2624,215,max,unclear,unclear,25.269336700439453,0
+15,2630,53,max,unclear,unclear,8.023183822631836,0
+15,2800,1791,max,unclear,unclear,0.00012350082397460938,4
+15,2863,3750,tens separate,mixed,mixed,3371.685608625412,1
+15,2903,948,max,unclear,unclear,5.650520324707031e-05,5
+15,3126,199,max,unclear,unclear,425.7666015625,5
+15,3204,37,max,unclear,unclear,11.597793579101562,3
+15,3332,42,max,unclear,unclear,2.5033950805664062e-06,0
+15,3487,71,max,unclear,unclear,46.04010009765625,0
+15,3525,77,max,unclear,unclear,44.926483154296875,0
+15,3526,68,max,unclear,unclear,62.18897247314453,6
+15,3640,377,max,unclear,unclear,122.28316903114319,3
+15,3738,33,a range,unclear,unclear,8.736269474029541,0
+15,3781,305,max,exact max,max,216.36330604553223,5
+15,3840,63,max range,unclear,unclear,12.367233276367188,0
+15,3843,230,max,unclear,unclear,481.16212117671967,5
+15,3914,199,max,unclear,unclear,420.36376953125,5
+15,3915,190,max,exact max,max,309.0826416015625,5
+15,4427,1786,max,unclear,unclear,0.00014519691467285156,5
+15,5013,37,max,unclear,unclear,12.225578308105469,0
+15,5027,34,max,unclear,unclear,12.451278686523438,0
+15,5740,47,max,unclear,unclear,10.455062866210938,3
+15,6079,2302,max,unclear,unclear,0.00019931793212890625,5
+15,6732,113,max,unclear,unclear,48.998464584350586,0
+15,6744,187,max,unclear,unclear,72.73872375488281,5
+15,6825,3023,tens separate,unclear,unclear,1430.9556040167809,7
+15,7874,5440,max,unclear,unclear,2893.9996180534363,1
+15,7955,86,max,unclear,unclear,41.23439025878906,6
+15,8147,295,max,unclear,unclear,2.276897430419922e-05,0
+15,8377,569,max,unclear,unclear,655.8218364715576,1
+15,8469,99,"tens (a, b)",unclear,unclear,106.0773754119873,6
+15,8776,315,max,exact max,max,321.73657035827637,5
+15,8790,1081,max,unclear,unclear,1434.5858706235886,4
+15,9007,202,max,unclear,unclear,201.30752563476562,5
+15,9308,23,max range,unclear,unclear,7.02301025390625,0
+15,9726,225,max,unclear,unclear,1.341104507446289e-05,0
+15,9772,23,max,unclear,unclear,8.0819091796875,0
+15,9962,3955,units separate,unclear,unclear,1674.0383877158165,4
+15,10133,169,max,unclear,unclear,1.1920928955078125e-05,0
+15,11110,426,"units (a, b)",unclear,unclear,191.678448677063,4
+15,11385,205,max,unclear,unclear,55.585430800914764,0
+15,11422,87,min range,unclear,unclear,19.246105194091797,0
+15,11680,27,min range,unclear,unclear,11.170562744140625,0
+15,11756,497,max,unclear,unclear,3.069639205932617e-05,5
+15,11870,54,max,unclear,unclear,22.5206298828125,0
+15,12329,55,max,unclear,unclear,4.231929779052734e-06,0
+15,12551,723,max,unclear,unclear,1348.2526870369911,1
+15,13001,29,max range,unclear,unclear,12.79776382446289,0
+15,13379,242,"units (a, b)",unclear,unclear,201.56982803344727,4
+15,13605,53,min range,unclear,unclear,50.650760650634766,6
+15,13661,27,max,unclear,unclear,6.483051300048828,2
+15,14075,225,max,exact max,max,273.5544376373291,5
+15,14119,1297,max,unclear,unclear,7.730722427368164e-05,6
+15,14280,1185,units separate,unclear,unclear,1532.839273929596,5
+15,14495,32,a range,unclear,unclear,1.9073486328125e-06,0
+15,15204,62,max,exact max,max,24.670223236083984,0
+15,15447,53,max,unclear,unclear,21.471229553222656,0
+15,15577,63,b mod 10,unclear,unclear,31.355449676513672,0
+15,15684,9864,max // 10,mixed,mostly active,39619.727217674255,7
+15,15741,457,max,unclear,unclear,535.9201107025146,5
+15,15850,73,max,unclear,unclear,21.70023536682129,0
+15,16212,850,max,unclear,unclear,1068.5610845088959,4
+15,16383,106,max,unclear,unclear,1.1861324310302734e-05,5
+15,16410,175,max,unclear,unclear,107.70895671844482,5
+15,16422,107,"tens (a, b)",unclear,unclear,59.27212905883789,6
+15,16844,58,max,unclear,unclear,4.112720489501953e-06,0
+15,17684,377,max,exact max,max,258.02259635925293,5
+15,17766,45,max range,unclear,unclear,2.8014183044433594e-06,0
+15,17771,54,a range,unclear,unclear,26.0843505859375,0
+15,18507,23,max range,unclear,unclear,1.3903656005859375,0
+15,18652,23,max,unclear,unclear,7.1416015625,0
+15,18787,20,max,unclear,unclear,6.1579132080078125,0
+15,19091,301,max,unclear,unclear,319.95428466796875,5
+15,19253,130,max,exact max,max,91.22081089019775,3
+15,19377,21,max,unclear,unclear,6.207855224609375,0
+15,19863,24,min range,unclear,unclear,23.944580078125,6
+15,19900,466,"units (a, b)",unclear,unclear,202.54184532165527,4
+15,20036,71,max,unclear,unclear,21.024015426635742,0
+15,20039,613,"units (a, b)",unclear,unclear,622.3254814147949,4
+15,20569,25,max,unclear,unclear,16.551002502441406,0
+15,20728,1011,max,mixed,mixed,1361.5345039367676,1
+15,20970,926,max,unclear,unclear,1201.3761100769043,5
+15,21313,223,max,exact max,max,163.60140991210938,5
+15,21562,169,max,unclear,unclear,60.407630443573,6
+15,21620,8240,max,exact max,max,11128.70260643959,4
+15,21692,309,max,exact max,max,160.9104766845703,5
+15,21741,402,max,unclear,unclear,895.3702392578125,5
+15,21835,39,b range,unclear,unclear,10.882034301757812,0
+15,22204,1395,max,unclear,unclear,1385.698280453682,5
+15,22737,45,max,unclear,unclear,12.285209655761719,0
+15,23086,47,max,unclear,unclear,16.54350471496582,0
+15,23104,43,b mod 10,unclear,unclear,3.159046173095703e-06,0
+15,23207,187,max,unclear,unclear,152.88287734985352,3
+15,24063,340,max,unclear,unclear,202.24858474731445,5
+15,24376,40,max,unclear,unclear,13.229705810546875,0
+15,24671,267,max,unclear,unclear,545.0173282623291,5
+15,25191,263,max,unclear,unclear,1.5676021575927734e-05,0
+15,25789,47,max,unclear,unclear,3.814697265625e-06,0
+15,25842,379,max,unclear,unclear,368.1316776275635,4
+15,25868,201,max,unclear,unclear,213.49083709716797,5
+15,26585,1467,max,unclear,unclear,266.70171308517456,5
+15,26607,38,max,unclear,unclear,15.626790285110474,0
+15,27740,340,max,unclear,unclear,544.5798645019531,5
+15,27866,156,max,unclear,unclear,40.35759353637695,0
+15,27909,123,max,unclear,unclear,49.97861671447754,0
+15,28049,154,max,unclear,unclear,9.59634780883789e-06,0
+15,28266,260,max,unclear,unclear,27.377846837043762,0
+15,28491,73,max,unclear,unclear,35.29951477050781,0
+15,28574,310,max,unclear,unclear,352.25077056884766,5
+15,28932,1247,max,unclear,unclear,7.432699203491211e-05,5
+15,29330,22,max,unclear,unclear,5.035068511962891,0
+15,29379,70,min // 10,unclear,unclear,10.959293365478516,6
+15,29452,75,max,unclear,unclear,6.794929504394531e-06,0
+15,29488,196,max,unclear,unclear,189.26191329956055,5
+15,29644,2506,max,mixed,mixed,2786.9261223077774,1
+15,29902,304,max,unclear,unclear,283.84580993652344,5
+15,30217,51,max,unclear,unclear,14.92156982421875,0
+15,30578,506,max,unclear,unclear,6.246566772460938e-05,5
+15,31683,6513,max,unclear,unclear,4446.697801828384,7
+15,32028,2675,max,unclear,unclear,883.3732942342758,1
+15,32271,1093,max,unclear,unclear,0.00011241436004638672,5
+15,32457,37,min range,unclear,unclear,5.632537841796875,0
+15,32542,268,"tens (a, b)",unclear,unclear,156.2421588897705,6
+15,32978,111,max,unclear,unclear,58.80253219604492,6
+15,33358,41,min // 10,unclear,unclear,2.4437904357910156e-06,0
+15,33719,233,max,unclear,unclear,185.64072585105896,3
+15,34061,765,max,unclear,unclear,777.5137767791748,4
+15,34580,78,max,unclear,unclear,19.927165985107422,0
+15,35088,158,max,unclear,unclear,1.1086463928222656e-05,0
+15,35136,688,max,exact max,max,644.5793323516846,5
+15,35445,533,max,unclear,unclear,213.60170125961304,0
+15,35516,360,max,unclear,unclear,279.96132612228394,5
+15,35560,23,b mod 10,unclear,unclear,5.138999938964844,0
+15,35943,91,min mod 10,unclear,unclear,5.424022674560547e-06,0
+15,36028,79,min range,unclear,unclear,18.73779582977295,0
+15,36108,284,min // 10,unclear,unclear,95.3343677520752,6
+15,36229,24,max range,unclear,unclear,2.5563812255859375,0
+15,36381,396,max,unclear,unclear,3.457069396972656e-05,0
+15,36940,186,max,unclear,unclear,213.7578125,5
+15,36963,163,max,unclear,unclear,16.27493953704834,0
+15,37545,550,max,unclear,unclear,130.01296186447144,6
+15,37633,144,max,unclear,unclear,94.50730895996094,5
+15,37934,789,"tens (a, b)",unclear,unclear,596.6131010055542,6
+15,38135,381,min range,unclear,unclear,192.9366610646248,6
+15,38291,221,max,unclear,unclear,70.84410667419434,0
+15,38591,73,min range,unclear,unclear,53.69915771484375,0
+15,39322,179,max,unclear,unclear,1.3113021850585938e-05,0
+15,39770,2709,max,unclear,unclear,0.00017011165618896484,5
+15,40011,815,"tens (a, b)",unclear,unclear,427.6087017059326,6
+15,40365,143,max,unclear,unclear,39.158124923706055,5
+15,40422,5452,tens separate,unclear,unclear,2015.654651939869,1
+15,40911,891,max,unclear,unclear,7.796287536621094e-05,5
+15,41482,263,"units (a, b)",unclear,unclear,120.96579647064209,4
+15,42001,96,max,unclear,unclear,6.198883056640625e-06,0
+15,42056,93,max,unclear,unclear,21.804580688476562,0
+15,42327,708,max,unclear,unclear,652.615382194519,5
+15,42508,1020,max,unclear,unclear,1091.3167300224304,4
+15,42590,22,min range,unclear,unclear,2.5776290893554688,0
+15,42745,64,max,unclear,unclear,14.529552459716797,0
+15,42762,31,max range,unclear,unclear,2.2944278717041016,0
+15,43328,62,max,unclear,unclear,27.32432734966278,0
+15,43772,468,max,unclear,unclear,730.8642272949219,5
+15,43785,26,max range,unclear,unclear,5.280423164367676,0
+15,43950,35,max,unclear,unclear,5.469215393066406,0
+15,44554,4441,max,unclear,unclear,0.000405728816986084,5
+15,45088,92,max,unclear,unclear,31.378936767578125,6
+15,45543,61,max range,unclear,unclear,9.008529663085938,0
+15,45762,1211,max,unclear,unclear,593.1739239692688,6
+15,45796,28,b mod 10,unclear,unclear,8.581993103027344,0
+15,46399,387,max,unclear,unclear,3.123283386230469e-05,5
+15,46480,5131,min // 10,unclear,unclear,2672.4809243679047,7
+15,46614,137,max,unclear,unclear,72.35022735595703,0
+15,46687,122,max,unclear,unclear,7.62939453125e-06,0
+15,46691,150,max,unclear,unclear,9.000301361083984e-06,0
+15,46701,4935,max,unclear,unclear,0.00040268898010253906,5
+15,46856,199,max,unclear,unclear,556.3935546875,5
+15,46877,76,b mod 10,unclear,unclear,25.26190185546875,0
+15,47150,35,min range,unclear,unclear,8.689282417297363,0
+15,47167,1558,max,unclear,unclear,377.2625253200531,6
+15,47187,692,max,exact max,max,890.2077540755272,1
+15,47292,61,max,unclear,unclear,7.9926228523254395,0
+15,47945,7510,max,unclear,unclear,0.0008156299591064453,5
+15,48271,1990,tens separate,unclear,unclear,363.04175931215286,1
+15,48919,304,max,unclear,unclear,186.06539011001587,5
+15,49532,31,max range,unclear,unclear,15.053497314453125,0
+15,50116,70,max,unclear,unclear,20.476223349571228,3
+15,50211,47,max,unclear,unclear,16.917160034179688,0
+15,50241,66,max,unclear,unclear,13.651736617088318,0
+15,50498,70,max,unclear,unclear,30.736839294433594,0
+15,50569,28,a = b,unclear,unclear,6.470268249511719,0
+15,50986,83,max,unclear,unclear,38.99420928955078,6
+15,51090,1008,max,unclear,unclear,118.324249625206,0
+15,51151,178,max,unclear,unclear,71.50422096252441,5
+15,51435,199,max,unclear,unclear,406.31103515625,5
+15,51591,77,max,exact max,max,32.376506328582764,0
+15,51768,24,max range,unclear,unclear,17.3023681640625,6
+15,51770,1518,max,unclear,unclear,0.00012373924255371094,5
+15,52324,306,max,unclear,unclear,297.3230438232422,5
+15,52587,209,"units (a, b)",unclear,unclear,123.40750503540039,4
+15,52759,173,max,unclear,unclear,34.39622116088867,0
+15,52953,68,max,unclear,unclear,7.092952728271484e-06,0
+15,53458,320,max,unclear,unclear,139.52924919128418,5
+15,53669,38,max,unclear,unclear,2.7418136596679688e-06,0
+15,53887,24,min range,unclear,unclear,3.6781997680664062,0
+15,54501,561,max,unclear,unclear,5.543231964111328e-05,4
+15,54579,21,min range,unclear,unclear,1.7881393432617188e-06,0
+15,54891,20,min range,unclear,unclear,1.1920928955078125e-06,0
+15,54967,52,max,unclear,unclear,22.662330627441406,0
+15,55779,756,max,unclear,unclear,1037.6659412384033,5
+15,55783,4637,min // 10,magnitude,tens,3877.214054584503,7
+15,55931,49,max,unclear,unclear,21.73040795326233,0
+15,56114,607,max,unclear,unclear,570.7008781433105,5
+15,56356,397,max,unclear,unclear,368.60784912109375,5
+15,56431,186,max,unclear,unclear,225.67254638671875,5
+15,56500,679,"units (a, b)",unclear,unclear,345.73169684410095,4
+15,56774,892,"tens (a, b)",magnitude,tens,490.74642872810364,6
+15,56909,107,max,unclear,unclear,54.15869140625,0
+15,56986,2146,max,unclear,unclear,0.000329434871673584,5
+15,57582,35,min // 10,unclear,unclear,16.208763003349304,0
+15,58125,908,max,exact max,max,868.3876893520355,5
+15,58311,226,min range,unclear,unclear,43.802799224853516,6
+15,59108,6114,max,mixed,mixed,3677.567675411701,1
+15,59179,58,"tens (a, b)",unclear,unclear,19.402134895324707,6
+15,60525,1185,"tens (a, b)",unclear,unclear,870.4827136993408,6
+15,60846,21,min range,unclear,unclear,7.2227783203125,0
+15,60882,597,min range,unclear,unclear,1198.4068603515625,1
+15,60903,27,max,unclear,unclear,6.652808904647827,0
+15,60910,290,max,exact max,max,231.21062469482422,5
+15,61111,49,max,unclear,unclear,4.410743713378906e-06,0
+15,61112,21,max range,unclear,unclear,1.3113021850585938e-06,0
+15,61937,59,max,unclear,unclear,3.516674041748047e-06,0
+15,62378,448,max,unclear,unclear,273.31277906894684,4
+15,62438,20,a mod 10,unclear,unclear,0.8245925903320312,0
+15,62447,123,"units (a, b)",unclear,unclear,118.06273221969604,4
+15,62550,205,max,unclear,unclear,181.39365005493164,5
+15,62652,28,max,unclear,unclear,9.61053466796875,0
+15,62914,51,min range,unclear,unclear,19.307769775390625,6
+15,62979,199,max,unclear,unclear,396.3291015625,5
+15,63402,660,max,unclear,unclear,7.581710815429688e-05,5
+15,63965,215,max,unclear,unclear,1.531839370727539e-05,0
+15,64336,25,a range,unclear,unclear,1.8477439880371094e-06,0
+15,64365,108,max,unclear,unclear,36.45201873779297,0
+15,64410,30,min range,unclear,unclear,2.682209014892578e-06,0
+15,64865,22,max,unclear,unclear,6.624237060546875,0
+15,64888,20,max,unclear,unclear,2.4884490966796875,0
+15,65202,55,max,unclear,unclear,28.145225524902344,0
+15,65290,296,max,unclear,unclear,171.08751106262207,0
+15,65304,72,max,unclear,unclear,26.338430404663086,0
+15,65331,35,a range,unclear,unclear,2.9206275939941406e-06,0
+15,65657,386,max,unclear,unclear,243.74925994873047,0
+15,65787,7623,max,unclear,unclear,5480.368900537491,1
+15,65796,260,max,unclear,unclear,591.8751449584961,5
+15,65890,645,max,unclear,unclear,665.2312107086182,5
+15,66017,476,max,exact max,max,570.8338394165039,5
+15,66083,7310,max,unclear,unclear,2952.6134363412857,5
+15,66148,439,max,unclear,unclear,328.00102400779724,5
+15,66701,397,max,unclear,unclear,4.565715789794922e-05,5
+15,66853,126,max,unclear,unclear,9.834766387939453e-06,0
+15,67217,189,max,unclear,unclear,178.91924953460693,6
+15,67498,29,max,unclear,unclear,5.421607971191406,0
+15,67512,147,max,unclear,unclear,55.76743507385254,0
+15,67563,857,max,unclear,unclear,886.2200050354004,5
+15,67580,110,max,unclear,unclear,29.527267456054688,5
+15,67772,22,min range,unclear,unclear,10.959678649902344,0
+15,68082,231,min range,unclear,unclear,346.56151390075684,5
+15,68207,271,max,unclear,unclear,638.3420486450195,5
+15,69094,2565,max,unclear,unclear,757.6167410612106,1
+15,69251,2838,max,unclear,unclear,0.0001913309097290039,5
+15,69300,1239,max,unclear,unclear,0.0001665353775024414,5
+15,69350,182,max,unclear,unclear,92.98607635498047,6
+15,69358,71,min range,unclear,unclear,36.62950897216797,0
+15,69805,794,max,unclear,unclear,221.1304967403412,4
+15,69868,60,min // 10,unclear,unclear,8.864930152893066,0
+15,70189,23,max,unclear,unclear,7.0074005126953125,0
+15,70569,1800,max,unclear,unclear,514.1352872848511,5
+15,70920,1260,max,unclear,unclear,1111.7289028167725,5
+15,70977,647,"units (a, b)",unclear,unclear,713.825306892395,4
+15,71089,466,max,unclear,unclear,583.2690124511719,6
+15,71671,64,max,unclear,unclear,24.466323852539062,0
+15,71686,471,max,unclear,unclear,271.92891359329224,4
+15,71732,463,max,unclear,unclear,88.40930461883545,0
+15,71955,729,"tens (a, b)",unclear,unclear,349.6229877471924,6
+15,72325,44,max mod 10,unclear,unclear,2.6226043701171875e-06,0
+15,72329,47,a range,unclear,unclear,43.723175048828125,0
+15,72376,53,max,unclear,unclear,13.564472198486328,3
+15,72453,27,max,unclear,unclear,19.50335693359375,0
+15,72685,48,max,unclear,unclear,13.752330780029297,0
+15,72803,403,max // 10,unclear,unclear,74.59075939655304,0
+15,72893,184,max,unclear,unclear,34.0271110534668,0
+15,73815,88,max range,unclear,unclear,60.42586898803711,6
+15,74426,375,max,unclear,unclear,536.0049152374268,5
+15,74637,186,"tens (a, b)",unclear,unclear,155.34303426742554,6
+15,75108,1205,max,unclear,unclear,1972.2376251220703,4
+15,75232,55,max,unclear,unclear,30.28605365753174,0
+15,75378,437,max,unclear,unclear,202.5481309890747,6
+15,75631,1725,max,mixed,mixed,3246.9382514953613,1
+15,75681,243,max,unclear,unclear,124.90810012817383,4
+15,75791,26,max,unclear,unclear,11.4180908203125,0
+15,75850,68,max,unclear,unclear,35.7315673828125,0
+15,76799,8774,max,unclear,unclear,6718.6667313575745,1
+15,76925,244,max,unclear,unclear,190.1006145477295,6
+15,76976,1245,max,unclear,unclear,285.48675483465195,5
+15,77078,2682,max,unclear,unclear,0.00016111135482788086,5
+15,77283,1301,max,unclear,unclear,260.2464396953583,5
+15,77322,52,max,unclear,unclear,15.59128189086914,0
+15,77326,112,max,unclear,unclear,34.44743323326111,0
+15,77351,72,max,unclear,unclear,21.091182708740234,0
+15,77474,111,"tens (a, b)",unclear,unclear,80.84101867675781,6
+15,77768,2197,"units (a, b)",last digit,units,3832.3756074905396,4
+15,77800,82,"tens (a, b)",unclear,unclear,28.412519454956055,0
+15,77921,212,max,unclear,unclear,1.6748905181884766e-05,0
+15,77924,253,max,exact max,max,98.143310546875,5
+15,78304,56,"tens (a, b)",unclear,unclear,12.413650512695312,6
+15,78363,95,max,unclear,unclear,29.454437255859375,0
+15,78496,33,max,unclear,unclear,11.469924926757812,0
+15,78845,73,max,unclear,unclear,30.379709243774414,0
+15,78887,495,max,unclear,unclear,5.0961971282958984e-05,5
+15,79079,605,"tens (a, b)",magnitude,tens,506.56389808654785,6
+15,79229,42,max range,unclear,unclear,18.045181274414062,0
+15,79371,23,max,unclear,unclear,3.732147216796875,0
+15,79733,348,max,unclear,unclear,371.42629623413086,5
+15,79834,937,max,exact max,max,1869.5623054504395,5
+15,80077,186,max,unclear,unclear,1.4901161193847656e-05,0
+15,80280,547,max,unclear,unclear,381.5648937225342,6
+15,80584,146,max,unclear,unclear,8.821487426757812e-06,0
+15,80919,42,max,unclear,unclear,2.9206275939941406e-06,0
+15,80991,4987,tens separate,unclear,unclear,3565.0440496206284,7
+15,81504,21,max,unclear,unclear,3.3021011352539062,0
+15,81649,723,max,unclear,unclear,707.9634552001953,4
+15,82082,508,max,unclear,unclear,277.56760692596436,5
+15,82365,724,max,unclear,unclear,363.2564477920532,5
+15,82861,123,max,unclear,unclear,32.50271797180176,3
+15,82941,102,"units (a, b)",unclear,unclear,61.270708084106445,0
+15,82985,170,max,unclear,unclear,1.049041748046875e-05,0
+15,83060,334,max,unclear,unclear,2.014636993408203e-05,0
+15,83077,117,max,unclear,unclear,8.165836334228516e-06,0
+15,83576,733,max,unclear,unclear,981.332560300827,5
+15,83580,1663,tens separate,unclear,unclear,485.87767148017883,7
+15,83656,199,max,unclear,unclear,175.82156944274902,6
+15,83873,883,max,unclear,unclear,607.2903366088867,5
+15,84064,768,max,unclear,unclear,592.882266998291,4
+15,84462,105,max,unclear,unclear,47.3653564453125,5
+15,84708,26,max,unclear,unclear,1.7285346984863281e-06,0
+15,84888,78,max,unclear,unclear,1.055002212524414e-05,0
+15,85183,4811,max,unclear,unclear,1726.3343312740326,1
+15,85994,196,max,unclear,unclear,1.1682510375976562e-05,0
+15,86068,49,min range,unclear,unclear,15.68148422241211,0
+15,86238,5284,max,unclear,unclear,2094.0689356327057,1
+15,86329,2290,max,unclear,unclear,1240.4262428283691,5
+15,86354,1577,"units (a, b)",unclear,unclear,990.1708121299744,4
+15,86672,21,max range,unclear,unclear,5.531513214111328,0
+15,86990,1824,max,unclear,unclear,0.00021028518676757812,5
+15,87820,428,max,unclear,unclear,341.65392303466797,5
+15,87872,131,max,unclear,unclear,7.808208465576172e-06,0
+15,88097,67,max,unclear,unclear,15.851303100585938,3
+15,88177,54,max,unclear,unclear,9.019487380981445,0
+15,88380,20,min range,unclear,unclear,3.5307769775390625,0
+15,88393,2596,max,unclear,unclear,0.0001621246337890625,5
+15,88419,92,min range,unclear,unclear,24.084627628326416,6
+15,88682,572,max,unclear,unclear,329.40857887268066,3
+15,88702,816,max,exact max,max,877.2777469158173,5
+15,88773,99,max,unclear,unclear,34.13320732116699,0
+15,88965,3295,max,unclear,unclear,1856.7573419809341,5
+15,89010,5730,max,unclear,unclear,2348.3792563080788,5
+15,89112,121,max,unclear,unclear,7.271766662597656e-06,0
+15,89605,21,min range,unclear,unclear,6.244115829467773,0
+15,89713,21,min range,unclear,unclear,1.2153301239013672,0
+15,89802,67,"units (a, b)",unclear,unclear,24.089866638183594,4
+15,90327,102,max,unclear,unclear,1.1205673217773438e-05,5
+15,91161,220,max,unclear,unclear,109.86471939086914,0
+15,91327,20,min range,unclear,unclear,1.7285346984863281e-06,0
+15,91758,1215,max,unclear,unclear,1683.6558003425598,1
+15,91873,47,a = b,unclear,unclear,16.797836303710938,0
+15,91881,585,max,unclear,unclear,667.5250282287598,5
+15,92248,314,max,unclear,unclear,133.59723961353302,5
+15,92686,470,max,exact max,max,657.159236907959,5
+15,92913,62,min range,unclear,unclear,30.55889892578125,0
+15,93704,21,b range,unclear,unclear,3.9243392944335938,0
+15,95297,1469,max,exact max,max,1923.7881088256836,1
+15,95589,171,max,exact max,max,113.24494171142578,5
+15,95602,69,max range,unclear,unclear,30.9227294921875,6
+15,96360,95,min mod 10,unclear,unclear,6.556510925292969e-06,0
+15,97167,41,max,unclear,unclear,10.11676025390625,0
+15,98591,26,max,unclear,unclear,8.346004486083984,0
+15,98704,24,a range,unclear,unclear,6.169708251953125,0
+15,98962,296,min range,unclear,unclear,407.38935309648514,5
+15,99054,66,max,unclear,unclear,6.556510925292969e-06,0
+15,99188,125,max,unclear,unclear,53.930091857910156,0
+15,99418,1113,max,mixed,mixed,1477.1841039657593,1
+15,100075,31,a range,unclear,unclear,2.384185791015625e-06,0
+15,100195,195,max,exact max,max,163.1732177734375,5
+15,100500,403,max,unclear,unclear,413.5363006591797,4
+15,100763,44,min range,unclear,unclear,26.849722862243652,6
+15,100937,238,min // 10,magnitude,tens,97.1346435546875,6
+15,100979,702,max,unclear,unclear,4.184246063232422e-05,5
+15,101061,1315,max,mixed,mixed,908.1695718765259,1
+15,101912,91,max,unclear,unclear,53.2736873626709,0
+15,101919,28,a range,unclear,unclear,7.4255218505859375,0
+15,101973,28,max,unclear,unclear,1.9073486328125e-06,0
+15,102009,84,max,unclear,unclear,6.318092346191406e-06,0
+15,102265,212,max,unclear,unclear,113.2625675201416,0
+15,102465,38,max range,unclear,unclear,19.108661651611328,6
+15,102607,477,max,unclear,unclear,273.8029191493988,5
+15,102623,28,max,unclear,unclear,9.685462951660156,0
+15,102752,315,"units (a, b)",unclear,unclear,202.70242309570312,4
+15,102870,58,max,unclear,unclear,23.80933380126953,3
+15,102883,81,max,unclear,unclear,5.304813385009766e-06,0
+15,103145,31,max,unclear,unclear,7.390594482421875,0
+15,103323,42,max,unclear,unclear,4.897978782653809,0
+15,103519,58,max,unclear,unclear,14.549806594848633,0
+15,104116,308,max,unclear,unclear,555.6981754302979,5
+15,104590,523,max,unclear,unclear,423.72815322875977,6
+15,104854,26,b range,unclear,unclear,1.5497207641601562e-06,0
+15,105675,53,max,unclear,unclear,16.635486602783203,0
+15,105869,164,max,unclear,unclear,2.0205974578857422e-05,0
+15,106045,20,min range,unclear,unclear,1.4901161193847656e-06,0
+15,106071,1122,max,unclear,unclear,250.53699046373367,6
+15,107845,776,max,unclear,unclear,246.19425582885742,6
+15,108118,29,max,unclear,unclear,9.52227783203125,0
+15,108154,20,max mod 10,unclear,unclear,5.2589111328125,0
+15,108224,154,max,unclear,unclear,1.055002212524414e-05,0
+15,108253,75,max,unclear,unclear,21.48404884338379,0
+15,108348,363,max,unclear,unclear,319.1632149219513,5
+15,109246,32,max,unclear,unclear,7.332648277282715,0
+15,109724,190,max,unclear,unclear,136.14189910888672,0
+15,110275,52,max,unclear,unclear,17.268299102783203,0
+15,110852,73,max,unclear,unclear,5.245208740234375e-06,0
+15,110911,302,max,unclear,unclear,59.81795758008957,0
+15,111195,253,max,unclear,unclear,162.39307594299316,4
+15,111507,24,a range,unclear,unclear,1.4901161193847656e-06,0
+15,111804,210,max,unclear,unclear,1.704692840576172e-05,0
+15,111873,200,max,unclear,unclear,401.00927734375,5
+15,111923,62,max,unclear,unclear,18.605668544769287,0
+15,112123,47,max,unclear,unclear,19.2388858795166,0
+15,112124,103,max,unclear,unclear,56.11512756347656,0
+15,112191,201,max,unclear,unclear,281.3397521972656,5
+15,112503,830,max,unclear,unclear,511.3130283355713,5
+15,112825,113,max,unclear,unclear,58.492523193359375,3
+15,113107,172,max,unclear,unclear,40.69137191772461,0
+15,113179,135,max,unclear,unclear,101.05161428451538,5
+15,113190,30,max,unclear,unclear,9.676928043365479,0
+15,113229,478,max,unclear,unclear,286.32172775268555,0
+15,113313,115,min range,unclear,unclear,13.880310535430908,0
+15,114150,479,max,unclear,unclear,71.02413082122803,0
+15,114246,337,max,unclear,unclear,3.170967102050781e-05,0
+15,114315,234,max,unclear,unclear,3.445148468017578e-05,5
+15,114505,428,max,unclear,unclear,458.24638080596924,5
+15,114578,769,max,unclear,unclear,742.8064756393433,5
+15,114897,198,max,unclear,unclear,508.06710052490234,5
+15,115041,44,max range,unclear,unclear,17.790725708007812,6
+15,115395,68,min range,unclear,unclear,18.713638305664062,0
+15,115588,436,max,unclear,unclear,532.2141418457031,5
+15,115695,63,min range,unclear,unclear,15.983272552490234,0
+15,115716,184,max,unclear,unclear,44.51716613769531,0
+15,115832,28,max,unclear,unclear,5.00616455078125,0
+15,116044,71,min mod 10,unclear,unclear,24.068525075912476,0
+15,116118,657,max,unclear,unclear,211.22783160209656,0
+15,116181,123,max,unclear,unclear,32.49004936218262,0
+15,116264,242,max,unclear,unclear,29.870354890823364,5
+15,116314,38,diff range,unclear,unclear,4.017122745513916,0
+15,116580,86,max,unclear,unclear,44.56246566772461,5
+15,116931,53,max range,unclear,unclear,51.27748107910156,6
+15,117139,68,max,mixed,mixed,18.227317810058594,6
+15,117334,328,max,unclear,unclear,538.0123977661133,5
+15,117576,805,max,unclear,unclear,859.6172351837158,5
+15,117753,203,max,unclear,unclear,30.724503993988037,0
+15,118187,176,min range,unclear,unclear,63.584272384643555,6
+15,118580,20,max,unclear,unclear,4.692710876464844,0
+15,118966,4036,max,unclear,unclear,0.0003727078437805176,5
+15,119396,179,max,unclear,unclear,142.43845427036285,5
+15,119415,125,max,unclear,unclear,7.68899917602539e-06,0
+15,120151,2374,max,unclear,unclear,0.00021409988403320312,5
+15,120216,1010,max,mixed,mixed,1413.4959602355957,4
+15,120343,498,max,unclear,unclear,603.6566247940063,5
+15,121561,3758,max,unclear,unclear,758.6107884645462,5
+15,121756,355,max,unclear,unclear,6.270408630371094e-05,5
+15,121926,1549,max,unclear,unclear,2265.1892046928406,1
+15,121948,121,min range,unclear,unclear,30.308515548706055,0
+15,121968,21,max,unclear,unclear,4.881925582885742,0
+15,122194,519,max,unclear,unclear,96.85497617721558,6
+15,122302,799,max,unclear,unclear,1302.065710067749,5
+15,122333,27,b range,unclear,unclear,7.480228424072266,0
+15,122358,61,min range,unclear,unclear,29.564828872680664,0
+15,122442,136,max,unclear,unclear,62.21014404296875,0
+15,122514,37,max,unclear,unclear,12.99957275390625,0
+15,122523,28,max,unclear,unclear,4.694915771484375,0
+15,122839,45,max range,unclear,unclear,5.066875457763672,0
+15,122978,95,min range,unclear,unclear,19.101879119873047,0
+15,123029,204,max,unclear,unclear,193.1505126953125,5
+15,123378,30,min mod 10,unclear,unclear,1.7881393432617188e-06,0
+15,124380,110,max,unclear,unclear,20.158411026000977,0
+15,125431,170,"units (a, b)",unclear,unclear,126.18575286865234,4
+15,125580,21,max range,unclear,unclear,3.9936652183532715,0
+15,126294,474,max,unclear,unclear,3.337860107421875e-05,0
+15,128262,133,max,unclear,unclear,72.09525299072266,0
+15,128376,805,max,unclear,unclear,6.717443466186523e-05,5
+15,128395,478,max,unclear,unclear,674.879381775856,5
+15,128538,23,max,unclear,unclear,2.0265579223632812e-06,0
+15,128812,898,max,unclear,unclear,474.93738317489624,6
+15,128991,892,max,unclear,unclear,5.59687614440918e-05,5
+15,129278,45,max range,unclear,unclear,28.748016357421875,6
+15,129564,199,max,unclear,unclear,549.322265625,5
+15,129826,2272,tens separate,unclear,unclear,904.4194068908691,7
+15,129885,208,"tens (a, b)",unclear,unclear,129.9055404663086,6
+15,130543,330,max,unclear,unclear,163.55550289154053,5
