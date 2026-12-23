@@ -1,0 +1,5 @@
+{
+  "runs": "results/cmp/q1_runs/runs",
+  "outcome": "N/U/M/B/X against max(a, b)",
+  "other operand": "answer equals min(a, b)"
+}

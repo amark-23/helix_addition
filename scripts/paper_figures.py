@@ -353,9 +353,44 @@ def task_features():
     save(fig, "task_features")
 
 
+# ---------------------------------------------------------------- max(a, b), Q1
+def cmp_q1():
+    """Left: share of max prompts answered with the other operand, per group (zero, mean), random 95th pct.
+    Right: the same for the tens group by |a - b|, split by which operand is larger."""
+    out = pd.read_csv("results/cmp/q1_analysis/outcomes/data.csv", index_col=0)
+    p95 = pd.read_csv("results/cmp/q1_analysis/random/data.csv", index_col=0)["other operand"]
+    gap = pd.read_csv("results/cmp/q1_analysis/by_gap/data.csv")
+    groups = [("units", "units", UNITS), ("tens", "tens", TENS), ("broad_rest", "broad rest", GREY),
+              ("order", "order", GREY), ("answer", "answer", BOTH)]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(WIDE, 2.3), gridspec_kw={"width_ratios": [1.3, 1]})
+    x = np.arange(len(groups))
+    for off, setting, hatch in [(-0.2, "zero", None), (0.2, "mean", "////")]:
+        vals = [out["other operand"].get(f"{g},_{setting}", np.nan) for g, _, _ in groups]
+        ax.bar(x + off, vals, 0.38, color=[c for _, _, c in groups], hatch=hatch, edgecolor="white")
+        ax.bar([0], [0], color="lightgrey", hatch=hatch, edgecolor="white", label=f"set to {setting}")
+    for i, (g, _, _) in enumerate(groups):
+        key = g.replace("_", " ")
+        if key in p95.index:
+            ax.hlines(p95[key], i - 0.4, i, color="black", lw=1.2)
+    ax.set_xticks(x, [n for _, n, _ in groups]); ax.set_ylabel("answer = other operand (%)")
+    ax.plot([], [], color="black", lw=1.2, label="random 95th pct. (zero)")
+    ax.legend(frameon=False, fontsize=6, loc="upper right")
+    bins = list(dict.fromkeys(gap["gap"]))
+    xb = np.arange(len(bins))
+    for setting, ls in [("zero", "-"), ("mean", "--")]:
+        for larger, c in [("a", TENS), ("b", GREY)]:
+            d = gap[(gap["run"] == f"tens,_{setting}") & (gap["larger"] == larger)].set_index("gap").loc[bins]
+            bx.plot(xb, d["other operand"], ls, marker="o", ms=3, color=c,
+                    label=f"{setting}, max is ${larger}$")
+    bx.set_xticks(xb, [b.replace("(", "").replace("]", "").replace(", ", "-") for b in bins])
+    bx.set_xlabel("$|a-b|$"); bx.set_title("tens group"); bx.set_ylabel("answer = other operand (%)"); bx.legend(frameon=False, fontsize=6)
+    fig.tight_layout()
+    save(fig, "cmp_q1")
+
+
 if __name__ == "__main__":
     for f in [overview, circles, patching, spectrum_method, clusters, q1_bars, q2_bars, answer, strength,
-              task_features]:
+              task_features, cmp_q1]:
         try:
             f()
         except Exception as e:                       # keep going; report which figure failed

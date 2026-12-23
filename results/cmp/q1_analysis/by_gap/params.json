@@ -1,0 +1,4 @@
+{
+  "gap": "|a - b| bins [0, 5, 10, 20, 40, 99]",
+  "larger": "which operand is the max"
+}
