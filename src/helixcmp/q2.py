@@ -40,7 +40,7 @@ def number_prompts(seed=0):
     return a_pairs, b_pairs
 
 
-def collect_numbers(model, folder=NUMBERS_FOLDER, batch=100, seed=0):
+def collect_numbers(model, folder=NUMBERS_FOLDER, batch=20, seed=0):
     """Residual stream on the number tokens at the 17 points. Returns {"a": (17, 100, d), "b": (17, 100, d)}."""
     import importlib.metadata as md
 

@@ -1,0 +1,5 @@
+{
+  "runs": "results/cmp/q2_removal/runs",
+  "other operand": "answer equals min(a, b)",
+  "other change": "answer changed but is not the other operand"
+}

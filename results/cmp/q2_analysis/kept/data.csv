@@ -1,0 +1,5 @@
+run,edited is max,still chosen,wrong digit,outcome U,outcome M,outcome B,outcome X
+a_remove_fast,493,109,42,34,0,8,0
+a_remove_slow,493,105,3,0,3,0,0
+b_remove_fast,499,101,26,23,0,3,0
+b_remove_slow,499,102,0,0,0,0,0
