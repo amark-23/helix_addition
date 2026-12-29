@@ -1,9 +1,10 @@
-"""Q2 results: the decision rules of preregistration section 9.7, applied as written.
+"""Circle swaps read on the labeled supernodes: the main test.
 
-Per operand (a, b) and swap kind (digit, slow): the swap's mean shift of its own
-supernode and mean off-target change of the other supernode, against the p95
-of the 100 random sets; the ceiling; outcomes as context.
+Per operand (a, b) and swap kind (digit, slow): the swap's mean shift of its own supernode and
+mean off-target change of the other supernode, against the 95th percentile of the 100 random
+swaps; the ceiling (whole vector swapped); outcomes as context.
 
+Input: results/q2_runs/ (notebook 08).
 Output: printed report and results/q2_analysis/decisions.csv.
 """
 from pathlib import Path
@@ -19,15 +20,18 @@ OTHER = {"digit": "magnitude", "slow": "last digit"}
 
 
 def load(name):
+    """One run of results/q2_runs."""
     return pd.read_csv(RUNS / f"{name.replace(' ', '_')}.csv")
 
 
 def mean(x):
+    """Mean of a column, ignoring NaN and infinite values."""
     x = np.asarray(x, float)
     return x[np.isfinite(x)].mean()
 
 
 def boot_ci(x, n=1000, seed=0):
+    """Bootstrap 95% interval of a mean over prompts."""
     x = np.asarray(x, float)
     x = x[np.isfinite(x)]
     rng = np.random.default_rng(seed)

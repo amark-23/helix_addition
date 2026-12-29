@@ -23,6 +23,9 @@ def positions(model, pairs=((36, 59), (0, 0), (99, 7), (5, 50))):
 
 
 def run_clean(model, folder="results/cmp/clean_accuracy", batch=64):
+    """The model's answer to every max prompt (needs the GPU). One row per pair, with its case:
+    a = b, same tens, or different tens.
+    """
     from helixadd.model import generate
     from helixadd.readout import parse_answer
     from helixadd.results import load_if_exists, save

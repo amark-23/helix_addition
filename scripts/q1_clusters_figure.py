@@ -22,10 +22,12 @@ NAMES = {"U": "units only", "M": "tens only", "B": "both digits"}
 
 
 def share(df, o):
+    """Percentage of prompts with outcome `o`."""
     return (df["outcome"] == o).mean() * 100
 
 
 def random_p95(folder, name, o):
+    """95th percentile of outcome `o` over a group's random groups, or NaN if there are none."""
     from pathlib import Path
     runs = [Path(folder) / "runs" / file_name(f"random | {name} | {k:03d}") for k in range(N_RANDOM)]
     runs = [r for r in runs if r.exists()]

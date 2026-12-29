@@ -1,14 +1,16 @@
-"""Q1 runs: switch off each planned group on the evaluation prompts and record the answers.
+"""Q1 runs for addition: switch off a group of features at "=" and record the answers.
 
-The plan (preregistration 4.1, 4.2, 6, 8.2, 8.3):
-- clean (nothing switched off)
-- primary: last digit, magnitude
-- variants: last digit without max/min mod 10, magnitude without the hand-confirmed lookups
-- relaxed: last digit, magnitude (relaxed labels)
-- secondary: mod 100, comparison, mixed family
-- 100 layer-matched random groups for each primary, variant and relaxed group
-Every run is saved as its own CSV in results/q1_runs/runs/ and skipped if it
-exists, so an interrupted session resumes where it stopped.
+run_all             the labeled supernodes and their variants, 100 random groups for six of them
+run_tens            comparison, mixed family, and the three tens supernodes together
+run_clusters        the pathways with their unclear neighbours from the clustering
+run_other_unclear   the unclear features of the other clusters
+run_whole_clusters  each of the eight clusters
+run_split           the dense cluster split into its dense features and the rest, at zero and at the mean
+final_groups        the units and tens groups used by the circle swaps and the answer helix
+
+Every run is saved as its own CSV and skipped if it exists, so an interrupted session resumes
+where it stopped. Columns: a, b, carry, correct, raw, pred, outcome (see readout.outcome),
+logit_correct, and the summed activation "S <group>" of each watched supernode.
 """
 import json
 from pathlib import Path
@@ -64,13 +66,14 @@ def plan(labels=None, relaxed=None, n_random=N_RANDOM):
 
 
 def file_name(name):
+    """CSV name of a run."""
     return name.replace(" | ", "__").replace(" ", "_") + ".csv"
 
 
 def run_one(model, group, pairs, watch, batch=64):
     """One run: the group switched off on every pair. One row per prompt. If the group has a
     "value" column, each feature is set to that value instead of 0."""
-    from helixadd import intervene      # needs torch: imported here so the plan can be built without it
+    from helixadd import intervene      # needs torch; the plan can be built without it
 
     g = intervene.by_layer(group["layer"], group["feature"])
     values = None
@@ -120,7 +123,7 @@ def run_all(model, runs=None, pairs=None, folder=FOLDER):
             print(k, "of", len(todo), name)
 
 
-# ---- follow-up (2026-11-27, after the main results): the other tens groups ----
+# ---- the other tens supernodes ----
 
 TENS_FOLDER = Path("results/q1_tens_runs")
 TENS_GROUPS = ["comparison", "mixed family", "tens combined"]
@@ -161,7 +164,7 @@ def run_tens(model, pairs=None, folder=TENS_FOLDER, n_random=N_RANDOM):
             print(k, "of", len(todo), name)
 
 
-# ---- groups from the spectrum clustering: the pathways with their unclear neighbours ----
+# ---- the pathways with their unclear neighbours from the clustering ----
 
 CLUSTER_FOLDER = Path("results/q1_cluster_runs")
 CLUSTER_SETTING = "kmeans 8"
@@ -288,12 +291,11 @@ def run_whole_clusters(model, pairs=None, folder=WHOLE_FOLDER, n_random=N_WHOLE_
             print(k, "of", len(todo), name)
 
 
-
-# ---- cluster 5 split: dense features vs the rest, switched off and set to their mean ----
+# ---- the dense cluster split into dense features and the rest ----
 
 SPLIT_FOLDER = Path("results/q1_cluster5_split")
 N_SPLIT_RANDOM = 20
-DENSE = 0.9                    # fires on more than this share of prompts: the "mostly active" rule
+DENSE = 0.9                    # a feature is dense if it fires on more than this share of prompts
 
 
 def feature_means(group, path="results/eq_activations/data.npz"):
@@ -308,6 +310,9 @@ def feature_means(group, path="results/eq_activations/data.npz"):
 
 
 def split_plan(labels=None, n_random=N_SPLIT_RANDOM, path="results/clusters_all/data.csv", setting=CLUSTER_SETTING):
+    """{run name: group} for run_split. A "value" column holds the target activations; without it
+    the group is switched off.
+    """
     labels = load_labels() if labels is None else labels
     df = pd.read_csv(path)
     c5 = df[df[setting] == df[df["category"] == "mostly active"][setting].mode()[0]]
@@ -349,7 +354,7 @@ def run_split(model, pairs=None, folder=SPLIT_FOLDER, n_random=N_SPLIT_RANDOM):
         print(name, "saved")
 
 
-# ---- final groups: the clusters, without their dense features ----
+# ---- final groups: the clusters without their dense features ----
 
 def final_groups(path="results/clusters_all/data.csv", setting=CLUSTER_SETTING):
     """units: the units cluster; tens: the tens cluster and the non-dense part of the dense cluster.

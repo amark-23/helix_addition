@@ -1,4 +1,4 @@
-"""Relaxed labels for the robustness variant (preregistration 4.2, 8.3).
+"""Relaxed labels, to check that the result does not depend on the strict threshold.
 
 The automatic labels with the R^2 bar at 0.5 instead of 0.6; every other rule
 unchanged; no manual review applied (so every tens (a, b) lookup and every add

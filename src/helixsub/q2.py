@@ -68,6 +68,7 @@ def collect_numbers(model, folder=NUMBERS_FOLDER, batch=100, seed=0):
     a_pairs, b_pairs, b_of = number_prompts(seed)
 
     def run(pairs, pos):
+        """Vectors on one operand's token, (17, len(pairs), d), as float32 on the CPU."""
         out = []
         for i in range(0, len(pairs), batch):
             chunk = pairs[i:i + batch]

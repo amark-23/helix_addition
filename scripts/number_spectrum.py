@@ -1,10 +1,11 @@
-"""Q2 step 1: spectrum of the number representations across layers.
+"""Spectrum of the number representations across layers (Fig. 7 of the paper).
 
-For each of the 17 points (embedding, after each layer) and each operand
-position: the share of the variance in the straight-line part, then the
-spectrum (helixadd.helix.spectrum) of what is left after removing that line.
+For each of the 17 points (embedding, after each layer) and each operand: the share of the
+variance in the straight-line part, then the spectrum (helixadd.helix.spectrum) of what is left
+after removing that line.
 
-Output: figures/number_spectrum.png, results/number_spectrum/data.csv.
+Input: results/number_acts/ (notebook 06).
+Output: figures/number_spectrum.png, figures/number_spectrum_L10.png, results/number_spectrum/data.csv.
 """
 from pathlib import Path
 

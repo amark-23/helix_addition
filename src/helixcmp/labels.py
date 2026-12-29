@@ -67,10 +67,11 @@ NESTED = {
     "tens (a, b)":  ["a // 10", "b // 10", "max // 10", "min // 10", "a > b", "same tens"],
 }
 
-FLEXIBLE = "tens (a, b)"
+FLEXIBLE = "tens (a, b)"   # must beat every other variable by delta_flex
 
 
 def variables(a, b):
+    """Group number of every prompt, for every variable in VARIABLES."""
     m, n = np.maximum(a, b), np.minimum(a, b)
     groups = {
         "a mod 10":     a % 10,
@@ -94,6 +95,7 @@ def variables(a, b):
 
 
 def raw_scores(X, a, b):
+    """R^2 of every variable for every column of X (plus the best range's lo and L)."""
     out = {}
     groups = variables(a, b)
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -109,6 +111,10 @@ def raw_scores(X, a, b):
 
 
 def effective(r, s=SETTINGS):
+    """Set a variable to 0 for the features where it wins only by being finer or more flexible.
+
+    Same rules as helixadd.labels.effective, with this task's NESTED and INTERACTION tables.
+    """
     eff = r[list(FAMILY)].copy()
     for fine, contained in NESTED.items():
         eff[fine] = eff[fine].where(r[fine] - r[contained].max(axis=1) >= s["delta"], 0.0)
@@ -122,6 +128,9 @@ def effective(r, s=SETTINGS):
 
 
 def score_features(data, s=SETTINGS):
+    """One row per feature firing on at least min_prompts prompts: R^2 of every variable (value and
+    on/off shape), the best variable, role and family.
+    """
     a, b = data["a"], data["b"]
     X, ids = feature_matrix(data, s["min_prompts"])
     value = raw_scores(X, a, b)

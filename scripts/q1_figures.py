@@ -1,8 +1,9 @@
-"""Q1 figure: outcomes when each supernode is switched off at "=".
+"""Outcomes when each labeled supernode is switched off at "=".
 
-figures/q1_suppression.png. Left: the preregistered test (intended digit vs the
-other digit, against the p95 of 100 layer-matched random groups). Right: outcome
-shares on all 998 prompts for every supernode.
+Left: the pathway test (intended digit and the other digit, against the 95th percentile of 100
+layer-matched random groups). Right: outcome shares on all 998 prompts for every supernode.
+
+Output: figures/q1_suppression.png
 """
 import matplotlib.pyplot as plt
 import numpy as np

@@ -20,6 +20,9 @@ def check_positions(model, pairs=((36, 9), (99, 0), (50, 50), (7, 3))):
 
 
 def run_clean(model, folder="results/sub/clean_accuracy", few_shot=True, batch=64):
+    """As helixadd.clean.run_clean, for a - b: one row per pair, with the borrow in place of the
+    carry (needs the GPU).
+    """
     params = {"model": MODEL_NAME, "transcoders": TRANSCODER_SET, "dtype": "float16",
               "prefix": PREFIX if few_shot else "", "max_new_tokens": 4, "pairs": "all_pairs(), a >= b",
               "batch": batch, "circuit_tracer": md.version("circuit-tracer"),

@@ -3,7 +3,8 @@
 The earlier results stay where they are. The random-direction runs, the reference runs and the
 other runs that do not use the fitted circles are copied from them, so only the runs that do
 are computed: 20 of q2_posthoc, 4 of q2_carry, 4 of q2_cluster_swaps, 4 of sub/q2_swaps,
-4 of cmp/q2_removal (plus one clean run), and the patching test. All runs are resumable.
+4 of cmp/q2_removal (plus one clean run), 4 of q2_slow_line and the patching test. All runs are
+resumable.
 """
 import json
 import shutil
@@ -42,6 +43,33 @@ def posthoc_names():
 CARRY_PARTS = ["fast+2", "fast+2+50"]
 
 
+def run_slow_line(model, data, pairs, folder=OUT / "q2_slow_line"):
+    """Swap and removal of the slow circles and the line together, on the pairs of the slow runs."""
+    from helixadd import helix, q2
+
+    folder = Path(folder)
+    (folder / "runs").mkdir(parents=True, exist_ok=True)
+    (folder / "params.json").write_text(json.dumps(
+        {"points": list(q2.POINTS), "fit_periods": list(helix.Q2_PERIODS), "edited": ["line", 100, 50],
+         "swap_pairs": "slow", "removal_pairs": "digit", "seed": 0}, indent=2))
+    watch = q2.cluster_watch()
+    for p in ["a", "b"]:
+        X = [data[p][i] for i in q2.POINTS]
+        dirs = [{"X": x} for x in X]
+        # rows 0 to 4 of the fit: the line, then the circles of periods 100 and 50
+        D = [q2.orthonormal(helix.fit(np.arange(100), x, helix.Q2_PERIODS)[1][:5]) for x in X]
+        means = [np.tile(x.mean(axis=0), (100, 1)) for x in X]
+        for kind, pair_set, source in [("swap", "slow", None), ("remove", "digit", means)]:
+            f = folder / "runs" / f"{p}_{kind}_slow+line.csv"
+            if f.exists():
+                continue
+            z = np.load(OLD / f"q2_cluster_swaps/reference/{p}_{pair_set}.npz")
+            ref = {w: {n: z[f"{w}|{n}"] for n in watch} for w in ["clean", "target"]}
+            quads = q2.swap_pairs(pair_set, p, pairs, 0)
+            q2.run_one(model, quads, p, dirs, D, ref, watch, source_X=source).to_csv(f, index=False)
+            print(f.name, "saved")
+
+
 def run(model, max_random=0):
     """Every run. max_random: random removals per operand and part in max(a, b) (10 as in the first run)."""
     from helixadd import helix, q1, q2
@@ -60,6 +88,7 @@ def run(model, max_random=0):
         "patching": lambda: helix.run_corrupted_periods(model, data, folder=OUT / "helix_patching_periods"),
         "swaps, addition": lambda: q2.run_cluster_swaps(model, data, pairs, folder=OUT / "q2_cluster_swaps"),
         "removals and grid": lambda: q2.run_posthoc(model, data, pairs, folder=OUT / "q2_posthoc", only=posthoc_names()),
+        "slow circles and line": lambda: run_slow_line(model, data, pairs),
         "carry flips": lambda: q2.run_carry_check(model, data, pairs, folder=OUT / "q2_carry", only=CARRY_PARTS),
         "swaps, subtraction": lambda: sub_q2.run_all(model, sub_data, folder=OUT / "sub/q2_swaps"),
         "removal, max": lambda: cmp_q2.run_all(

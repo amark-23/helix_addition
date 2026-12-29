@@ -31,6 +31,7 @@ W, H = 1.9, 0.86
 
 
 def shares(a, b, categories):
+    """Share of every box's positive direct input that comes from each other box."""
     e = diagram.box_edges(f"{FOLDER}/{a}_{b}", categories)
     e = e.replace({"source box": MERGE, "target box": MERGE})
     e = e[e["source box"] != e["target box"]]
@@ -41,6 +42,7 @@ def shares(a, b, categories):
 
 
 def draw(ax, a, b, kind, e, off):
+    """Draw the diagram of one prompt."""
     names = {"a": f'"{a}"\ntoken and its features', "b": f'"{b}"\ntoken and its features',
              "last digit": "last digit", "comparison": "comparison", "magnitude": "magnitude",
              "mod 100": "sum mod 100", "answer": f'answer "{a + b}"'}

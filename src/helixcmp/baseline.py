@@ -1,9 +1,8 @@
-"""Which comparison prompt could serve as a baseline task?
+"""Which comparison prompt can be used? Five templates, with and without the four examples.
 
-For each template: are the token positions fixed (every prompt the same length, the
-answer right after the last token), and how often does the model answer correctly,
-overall, on pairs with the same tens digit, and on a = b? With and without the
-4-example prefix. Output: results/cmp/baseline/ (one row per prompt and a summary).
+For each template: are the token positions fixed (every prompt the same length, the answer right
+after the last token), and how often is the answer correct, overall, on pairs with the same tens
+digit, and on a = b? max(a, b) was chosen. Output: results/cmp/baseline/, one row per prompt.
 """
 import random
 
@@ -14,18 +13,22 @@ EXAMPLES = [(31, 45), (78, 29), (52, 58), (64, 64)]
 
 
 def _max(a, b):
+    """Answer of the "max" and "larger" templates."""
     return str(max(a, b))
 
 
 def _min(a, b):
+    """Answer of the "min" template."""
     return str(min(a, b))
 
 
 def _gt(a, b):
+    """Answer of the "gt" template (a > b)."""
     return "True" if a > b else "False"
 
 
 def _cmp(a, b):
+    """Answer of the "cmp" template (the sign between a and b)."""
     return "<" if a < b else (">" if a > b else "=")
 
 
@@ -40,6 +43,7 @@ TEMPLATES = {
 
 
 def make_prompt(name, a, b, few_shot=True):
+    """The prompt of one template for a and b, with the four examples or without them."""
     question, answer, _ = TEMPLATES[name]
     sep = " " if question.endswith(":") else ""          # "A: 45", but "=45"
     prefix = "".join(question.format(a=x, b=y) + sep + answer(x, y) + "\n" for x, y in EXAMPLES)
@@ -72,6 +76,9 @@ def pairs(n=2000, seed=0):
 
 
 def run(model, names=None, few_shot=True, batch=64, folder="results/cmp/baseline"):
+    """Every template on every pair of pairs() (needs the GPU). names: templates to run (default all).
+    Returns one row per prompt; saved to `folder`, with "_zeroshot" added when few_shot is False.
+    """
     from helixadd.model import generate, tokenize
     from helixadd.results import load_if_exists, save
 

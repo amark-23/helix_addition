@@ -1,9 +1,10 @@
-"""Q2 step 1 figure: how much of the real vector's effect a fitted vector keeps.
+"""How much of the real vector's effect a fitted vector keeps, by point and method.
 
-figures/helix_patching.png. Kantamneni and Tegmark's setup: run a' + b, put a
-vector for the clean a on its token at one point, read the clean answer's logit
-difference; share of the real vector's (layer patch) value. Fit on 80 numbers,
-patched only for the other 20.
+Kantamneni and Tegmark's setup: run a' + b, put a vector for the clean a on its token at one
+point, and read the clean answer's logit difference, as a share of what the real vector of a
+gives. Fit on 80 numbers, patched only for the other 20.
+
+Input: results/helix_patching_corrupted/ (notebook 07). Output: figures/helix_patching.png
 """
 import matplotlib.pyplot as plt
 import pandas as pd

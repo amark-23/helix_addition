@@ -30,6 +30,7 @@ PATHWAY = {"units of a, b": FAST, "smaller ends in": FAST, "larger ends in": FAS
 
 
 def box_of(r):
+    """The finer box of one graph node."""
     if r.kind == "logit":
         return "answer"
     if r.kind == "token":
@@ -49,6 +50,7 @@ def box_of(r):
 
 
 def shares(a, b):
+    """Share of every box's positive direct input that comes from each other box."""
     nodes = pd.read_csv(f"{FOLDER}/{a}_{b}/nodes.csv").set_index("index")
     edges = pd.read_csv(f"{FOLDER}/{a}_{b}/edges.csv")
     nodes["box"] = [box_of(r) for r in nodes.itertuples()]
@@ -78,6 +80,7 @@ STAGES = [(ROWS[0], "tokens"), (ROWS[1], "operand\nfeatures"), (ROWS[2], "at \"=
 
 
 def draw(ax, a, b, kind):
+    """Draw the diagram of one prompt."""
     e, counts = shares(a, b)
     off = inter[(inter["a"] == a) & (inter["b"] == b)].set_index("box")
     unlabeled = e[(e["t"] == "answer") & (e["s"] == "other")]["share"].sum()

@@ -8,7 +8,9 @@ the MLP output. Checked against circuit-tracer with check_against_library (needs
 """
 import torch
 
-EQ = 43   # position of the question's "=" in every prompt (44 tokens; -1 stops being "=" once tokens are generated)
+# Position of the question's "=" (the prompts have 44 tokens). A fixed index, because the last
+# position is no longer "=" once tokens are generated. helixcmp.q1 sets it for the longer max prompt.
+EQ = 43
 
 
 def by_layer(layers, features):
@@ -33,12 +35,14 @@ def make_hooks(model, group, store, values=None):
         target = 0 if values is None else torch.as_tensor(values[layer], device=model.cfg.device)
 
         def read_input(x, hook, layer=layer, feats=feats):
+            """Read the group's activations from the MLP input."""
             # x: the MLP input, (batch, positions, d_model)
             acts = model.transcoders.encode_layer(x[:, EQ, :], layer)   # (batch, all features of the layer)
             store[layer] = acts[:, feats]                                # (batch, k)
             return x
 
         def fix_output(out, hook, layer=layer, W_dec=W_dec, target=target):
+            """Move the group's activations to their targets in the MLP output."""
             # out: the MLP output, (batch, positions, d_model)
             # at position EQ, add (target - activation) x decoder vector, summed over the group's features:
             # (batch, k) @ (k, d_model) -> (batch, d_model)
@@ -54,9 +58,9 @@ def make_hooks(model, group, store, values=None):
 def make_watch_hooks(model, watch, sums):
     """Read-only hooks: the summed activation at EQ of each watched group.
 
-    watch: {name: group as {layer: feature ids}}. sums: dict filled with
-    {name: (batch,)} at every forward pass. Used for the internal test
-    (preregistration 7.2): how much a group changes when another is switched off.
+    watch: {name: group as {layer: feature ids}}. sums: a dict the hooks fill with
+    {name: (batch,)} at every forward pass. Used to see how much a group changes when another
+    one is switched off.
     """
     layers = sorted({layer for g in watch.values() for layer in g})
     hooks = []
@@ -64,6 +68,7 @@ def make_watch_hooks(model, watch, sums):
         here = {name: g[layer].to(model.cfg.device) for name, g in watch.items() if layer in g}
 
         def read(x, hook, layer=layer, here=here):
+            """Add this layer's watched activations to the running sums."""
             acts = model.transcoders.encode_layer(x[:, EQ, :], layer)
             for name, feats in here.items():
                 sums[name] = sums.get(name, 0) + acts[:, feats].float().sum(dim=1)

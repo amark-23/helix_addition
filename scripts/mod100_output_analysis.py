@@ -40,6 +40,7 @@ def class_rank(push, v, n_classes):
 
 
 def measures(P, L):
+    """The per-feature measures described above, for one set of features."""
     v = np.array([np.argmax(np.bincount(np.arange(199) % 100, weights=p, minlength=100)) for p in P])
     push = L - L.mean(axis=1, keepdims=True)
     r100, r10 = class_rank(push, v, 100), class_rank(push, v % 10, 10)

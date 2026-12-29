@@ -1,11 +1,12 @@
-"""Preregistration 7.3: descriptive summary of the 200 attribution graphs.
+"""Descriptive summary of the 200 attribution graphs.
 
-Means with bootstrap 95% CIs over prompts, overall and split by carry.
+Means with bootstrap 95% intervals over prompts, overall and split by carry.
 Edges are reported twice: as written in the summary (share of a target
 feature's direct input from the whole source group) and per source feature
 (divided by the source group's size), because the last-digit group has about
 twice as many nodes per graph as the magnitude group.
 
+Input: results/q1_graphs/summary.csv (notebook 04).
 Output: printed report and results/q1_graphs/analysis.csv.
 """
 from pathlib import Path
@@ -19,6 +20,7 @@ assert len(df) == 200 and df["carry"].sum() == 100
 
 
 def mean_ci(x, n_boot=2000, seed=0):
+    """Mean and bootstrap 95% interval."""
     x = np.asarray(x, dtype=float)
     x = x[~np.isnan(x)]
     rng = np.random.default_rng(seed)

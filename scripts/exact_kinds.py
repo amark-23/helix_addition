@@ -1,10 +1,10 @@
-"""Exploratory: unclear features that fire mostly on one exact value.
+"""Unclear features that fire mostly on one exact value.
 
 For every scored feature labeled unclear: the share of its firings that fall on
 the single most common operand value (a or b), on the most common sum, and on
 the most common difference a - b. A feature is assigned the kind with the
-highest share if that share is at least 0.4. Found after the Q1 freeze by
-looking at unlabeled features; not part of any preregistered test.
+highest share if that share is at least 0.4. Exploratory: the paper's tests do
+not use these kinds.
 
 Output: results/exact_kinds/data.csv (layer, feature, n_prompts, kind, value, share).
 """

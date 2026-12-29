@@ -12,7 +12,7 @@ from helixadd.clusters import cluster, compare, embed, operand_grids, stability
 
 TRIANGLE = np.tril(np.ones((100, 100), dtype=bool))   # a >= b (row a, column b)
 
-# what each family does to the answer
+# Coarse target: what each family does to the answer.
 COARSE = {"last digit": "units", "magnitude": "tens", "exact diff": "diff"}
 SETTINGS = [("kmeans", k) for k in [4, 6, 8, 12, 16]]
 FOLDER = "results/sub/clusters_all"

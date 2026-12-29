@@ -1,10 +1,10 @@
-"""Q2 step 1: which set of periods fits the number vectors best.
+"""Which set of periods fits the number vectors best.
 
-For each period set, operand and point: fit the helix on 80 numbers
-(helixadd.helix.fit), predict the other 20, and record the share of their
-variance explained. 10 random splits per point.
+For each period set, operand and point: fit the helix on 80 numbers (helixadd.helix.fit),
+predict the other 20, and record the share of their variance accounted for. 10 random splits
+per point.
 
-Output: results/rerun/period_sets/data.csv, params.json.
+Input: results/number_acts/ (notebook 06). Output: results/rerun/period_sets/.
 """
 import json
 from pathlib import Path

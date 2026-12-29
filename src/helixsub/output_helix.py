@@ -1,12 +1,10 @@
-"""Is the answer a - b a helix at "="? Same tests as helixadd.output_helix, for subtraction.
+"""Is the answer a - b a helix at "="? The tests of helixadd.output_helix, for subtraction.
 
-1. Collection: the residual stream on "=" at the 17 points, as the mean for every difference
-   d = a - b (0..99, all 5,046 prompts) and as the vectors of 2,000 random prompts.
-2. Held-out R^2 of the operands' helices, plus circles in d, plus circles in a shuffled d,
-   plus lookups of d; and the periodogram of the per-difference means.
-3. Which pathway writes which circles: the units group and the tens group (tens cluster with
-   the dense cluster's non-dense part) switched off at "=", against 10 layer-matched random
-   groups each, and the helix model refitted after layers 11-15.
+collect             the vector at "=" at 17 points: the mean for every difference 0..99 over all 5,046
+                    prompts, and the vectors of 2,000 random prompts (needs the GPU)
+analyse             held-out R^2 of the nested models, and the periodogram of the difference
+collect_suppressed  the helix model refitted with the units or tens group switched off (needs the GPU)
+circle_strength     the strength of each circle of the difference, relative to the clean run
 """
 import numpy as np
 
@@ -174,6 +172,7 @@ def collect_suppressed(model, folder=SUPPRESS_FOLDER, data_folder=FOLDER, batch=
             store, kept = {}, {}
 
             def keep(x, hook):
+                """Store the vector at "=" after this layer."""
                 kept[names[hook.name]] = x[:, EQ, :].float().cpu()
                 return x
 

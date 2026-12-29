@@ -1,0 +1,46 @@
+{
+  "points": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "periods": [
+    100,
+    50,
+    10,
+    5,
+    3.3333333333333335,
+    2.5,
+    2
+  ],
+  "fast": [
+    10,
+    5,
+    3.3333333333333335,
+    2.5,
+    2
+  ],
+  "slow": [
+    100,
+    50
+  ],
+  "n_prompts": 992,
+  "n_random": 0,
+  "activations": "results/cmp/number_acts",
+  "positions": {
+    "a": 45,
+    "b": 47
+  },
+  "removal": "the part along the directions set to the average over the numbers 0..99",
+  "random": "directions in the number space outside every circle and the line, same size",
+  "pairs": "helixcmp.q1.eval_pairs()"
+}

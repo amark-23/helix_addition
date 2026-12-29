@@ -143,6 +143,7 @@ PAGES = {
 
 
 def wrap(text, width=95):
+    """Wrap text to a line width, keeping its line breaks."""
     return "\n".join(textwrap.fill(line, width) for line in text.split("\n"))
 
 

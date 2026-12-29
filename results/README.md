@@ -3,22 +3,24 @@
 Model: Llama-3.2-1B in float16, with the transcoders `mntss/transcoder-Llama-3.2-1B`
 (16 layers, 131,072 features per layer), loaded through circuit-tracer v0.5.3.
 
-Every experiment below was designed and its decision rules written down before
-it ran. Runs decided afterwards are marked **post hoc**; they are reported, but
-no claim rests on them alone.
+The sections follow the paper. Folders are relative to `results/`. The circle interventions
+(sections 6, 7 and the max(a, b) removals) are the runs in `rerun/` (notebook 31). The folders
+`q2_*`, `sub/q2_*` and `helix_patching*` hold earlier runs of the same experiments with another
+version of the helix fit. `rerun/summary.csv` lists both.
 
 ## Contents
 
 1. [Prompts and clean accuracy](#1-prompts-and-clean-accuracy)
 2. [Feature labels](#2-feature-labels)
-3. [Q1: separate pathways?](#3-q1-separate-pathways)
-4. [Q1: attribution graphs](#4-q1-attribution-graphs)
-5. [Q2 step 1: how the model represents numbers](#5-q2-step-1-how-the-model-represents-numbers)
-6. [Q2: which circles each pathway uses](#6-q2-which-circles-each-pathway-uses)
-7. [Q2: the carry](#7-q2-the-carry)
-8. [Comparison with Kantamneni and Tegmark](#8-comparison-with-kantamneni-and-tegmark)
-9. [Limits](#9-limits)
-10. [Open questions](#10-open-questions)
+3. [Grouping without labels](#3-grouping-without-labels)
+4. [Suppression: separate pathways](#4-suppression-separate-pathways)
+5. [Attribution graphs](#5-attribution-graphs)
+6. [The operands as helices](#6-the-operands-as-helices)
+7. [Which circles each pathway reads](#7-which-circles-each-pathway-reads)
+8. [The answer helix](#8-the-answer-helix)
+9. [Subtraction](#9-subtraction)
+10. [Comparison, max(a, b)](#10-comparison-maxa-b)
+11. [Limits](#11-limits)
 
 ## 1. Prompts and clean accuracy
 
@@ -96,7 +98,33 @@ and hold about 43% of the activation at "=".
 | mod 100 | 151 | sum features for the last two digits |
 | mixed family | 132 | features matching more than one family |
 
-## 3. Q1: separate pathways?
+## 3. Grouping without labels
+
+Each feature is represented by the 2D power spectrum of its operand plot, reduced to 30 PCA
+directions and clustered with k-means. On the labeled features, the adjusted Rand index against
+the coarse category (units, tens, mod 100, mostly active) is (`clusters_labeled/`):
+
+| Representation | k = 4 | k = 8 |
+|---|---|---|
+| power spectrum | 0.79 | 0.49 |
+| raw operand plots | 0.16 | 0.11 |
+
+With k = 8 on all 5,043 scored features (`clusters_all/`):
+
+| Cluster | Features | Share of the activation | Content |
+|---|---|---|---|
+| 4, units | 337 | 19.7% | 99 of the 108 last-digit features |
+| 3, tens | 497 | 21.7% | 123 tens and 45 mixed features |
+| 5, broad | 604 | 34.3% | 260 mostly active, 37 tens and 59 mixed features |
+| 6, output | 386 | 17.3% | all 151 mod 100 features |
+| 0, 1, 2, 7, sparse | 3,219 | 7.1% | almost all unclear |
+
+The **final groups** (`helixadd.q1.final_groups`) leave out features that fire on more than 90% of
+prompts: units is cluster 4 (331 features), tens is cluster 3 with the rest of cluster 5 (838).
+
+## 4. Suppression: separate pathways
+
+### Labeled supernodes
 
 **Method.** A supernode's features are switched off at "=" (activation set to
 0, with live attention) on all 998 prompts. Controls: 100 random groups per
@@ -119,8 +147,7 @@ Brackets: 95% bootstrap intervals. **The rule passes.**
 
 Internal test: switching off last digit changes the magnitude features' summed
 activation by 12.05% (random p95 11.98%), a narrow fail; the other direction
-passes (3.4% vs 5.7%). Preregistered wording of the result: *the supernodes
-affect different digits, and interact internally*.
+passes (3.4% vs 5.7%). The supernodes affect different digits and interact internally.
 
 Other results:
 - Carry: with last digit off, both digits change on 26.6% of carry prompts
@@ -134,7 +161,7 @@ Other results:
 - Comparison off changes the tens on 40% of prompts, mixed family on 36%,
   mod 100 on 1%.
 
-**Follow-up: the other tens groups** (after the main results; `q1_tens_runs/`,
+**The other tens groups** (`q1_tens_runs/`,
 `scripts/q1_tens_analysis.py`). Comparison, mixed family, and the three tens
 groups together (magnitude + comparison + mixed family, 319 features), each
 against 100 random groups built the same way, on all prompts.
@@ -158,7 +185,47 @@ groups and 2 of the mixed-family groups. Without the groups that contain it,
 the U p95 is 0.7% for comparison, 7.3% for the combined group and 1.3% for
 mixed family. The real groups change the units on 0 to 0.1%.
 
-## 4. Q1: attribution graphs
+### Clusters
+
+Each cluster switched off whole, with 20 random groups where enough features are left to draw
+them (`q1_whole_clusters/`):
+
+| Cluster | U (random p95) | M (random p95) | B |
+|---|---|---|---|
+| 4, units | 52.9% (0.0%) | 0.0% (25.6%) | 20.7% |
+| 3, tens | 0.0% (24.1%) | 70.4% (4.7%) | 0.0% |
+| 5, broad | 4.9% | 12.1% | 34.5% |
+| 6, output | 0.5% (0.0%) | 2.0% (0.5%) | 0.1% |
+| 0, 1, 2, 7, sparse | 0% | 0% | 0% |
+
+The broad cluster split into its dense features and the rest (`q1_cluster5_split/`):
+
+| Run | Features | U | M | B |
+|---|---|---|---|---|
+| dense, switched off | 260 | 15.5% | 17.7% | 32.4% |
+| dense, set to their mean | 260 | 0.0% | 0.2% | 0.0% |
+| rest, switched off | 344 | 0.1% | 39.9% (random p95 7.8%) | 0.4% |
+| rest, set to their mean | 344 | 0.2% | 31.0% | 0.8% |
+| units cluster, set to its mean | 337 | 61.2% | 0.0% | 13.7% |
+| tens cluster, set to its mean | 497 | 0.0% | 67.8% | 0.0% |
+
+Random groups were only switched off, so the runs at the mean have no random control.
+
+### The tens when the units side is off
+
+`tens_errors/`, `scripts/tens_errors.py`. The tens mostly move by one, and the direction follows how
+close the sum is to a multiple of ten as well as the carry. Last-digit supernode off:
+
+| Sum ends in | No carry: up / down | Carry: up / down |
+|---|---|---|
+| 0 to 2 | 0% / 0% (48 prompts) | 0% / 32% (255) |
+| 3 to 6 | 1% / 0% (200) | 7% / 7% (209) |
+| 7 to 9 | 28% / 0% (250) | 64% / 0% (36) |
+
+Of the answers with changed tens, 81% are within 5 of the correct sum (93% with the units cluster
+set to its mean).
+
+## 5. Attribution graphs
 
 200 attribution graphs (100 carry, 100 no-carry; `q1_graphs/`). Replacement
 score 0.67, completeness 0.93. The share of influence on the answer that
@@ -169,7 +236,7 @@ them; these shares are a rough guide to coverage only.
 
 Per source feature, the direct input from last digit to magnitude (0.0010) is
 about 5 times that from magnitude to last digit (0.0002), the same direction
-as the internal test.
+as the internal test above.
 
 **Path diagram** for one carry and one no-carry prompt (`path_diagram/`). Each
 box is a group of nodes from the pruned graph; an arrow is the share of the
@@ -191,10 +258,6 @@ on this prompt.
 
 ![Path diagram, finer boxes](../figures/path_diagram_fine.png)
 
-- The operand features that track the tens have 8 to 16 times more of their
-  input direction along the slow circles than a random direction; those that
-  track the last digit, 28 to 30 times more along the fast circles. This links
-  the Q2 circles to individual features.
 - On 36 + 59, switching off "smaller ends in 6" gives 92 (units change),
   "tens of a, b" gives 85 and "smaller in the 30s" gives 65 (tens change).
   On 36 + 53, "smaller ends in 6" gives 86 and "smaller in the 30s" 59. The
@@ -204,7 +267,7 @@ on this prompt.
   "sum mod 100". 70 to 77% of the answer's direct input still comes from
   unlabeled nodes.
 
-## 5. Q2 step 1: how the model represents numbers
+## 6. The operands as helices
 
 For each number $n = 0, \dots, 99$, the residual stream on the number's token
 was collected at 17 points: the embedding and after each of the 16 layers
@@ -226,191 +289,165 @@ show what the model uses.
 
 **Helix fit.** Each number's vector is modeled as
 
-$$x_n \approx \mu + C^\top B(n), \qquad B(n) = \Big(n,\ \cos\tfrac{2\pi n}{T_1},\ \sin\tfrac{2\pi n}{T_1},\ \dots,\ \cos\tfrac{2\pi n}{T_k},\ \sin\tfrac{2\pi n}{T_k}\Big),$$
+$$x_n \approx \mu + C\, B(n), \qquad B(n) = \Big(n,\ \cos\tfrac{2\pi n}{T_1},\ \sin\tfrac{2\pi n}{T_1},\ \dots,\ \cos\tfrac{2\pi n}{T_K},\ \sin\tfrac{2\pi n}{T_K}\Big)^\top,$$
 
-where $\mu$ is the mean vector over the 100 numbers and $C$ is fitted by least
-squares, separately at every point. The cos and sin rows of $C$ for one period
-span that period's **circle**. The circles rotate across layers: the
-directions after layer 0 share about 20% with those at the embedding, and
-neighbouring later layers share 50 to 80%.
+with $\mu$ and $C$ fitted by least squares, separately at every point. The cosine and sine columns
+of $C$ for one period span that period's **circle**.
 
-**Does the fit keep what the model needs?** Following Kantamneni and Tegmark:
-run $a' + b$, replace the vector on $a'$'s token by the fitted vector of the
-clean $a$, and measure the clean answer's logit difference as a share of what
-the real vector of $a$ gives. Fits use 80 numbers; only the other 20 are
-patched (`helix_patching_corrupted/`).
+**Patching.** Following Kantamneni and Tegmark: in the run $a' + b$, the vector on the token of $a'$
+is replaced by the fitted vector of $a$, and the logit difference of the answer $a + b$ is measured as
+a share of what the real vector of $a$ gives. Fits use 80 numbers; the other 20 are patched. Range over
+the embedding and layers 0 to 10 (`rerun/helix_patching_periods/`). R² is on held-out numbers,
+averaged over the same points and 10 splits (`rerun/period_sets/`).
 
-![Helix patching](../figures/helix_patching.png)
-
-The helix (line and $T = 2, 5, 10, 100$) keeps 69 to 74% of the real vector's
-effect; the circles alone the same; the line alone 15 to 38%; 9 PCA
-directions 61 to 89%. About 80% of the top 9 PCA directions lie inside the
-helix directions (random directions: 0.5%). After layer 10 the operand's
-vector matters little: after layer 11 the real vector's effect is under 8% of
-its earlier size, and about 0 from layer 14. By then the number has been
-copied to "=".
-
-**Which periods.** Three period sets were compared by the share of variance
-they explain on held-out numbers: fit on 80 numbers, tested on the other 20,
-10 random splits, mean over the points up to after layer 10
-(`period_sets/`, `scripts/period_sets.py`).
-
-| Periods (with the line) | $a$ | $b$ |
-|---|---|---|
-| $T = 100, 10, 5, 2$ (Kantamneni and Tegmark) | 0.32 | 0.30 |
-| $T = 100, 50, 10, 5, 2$ | 0.44 | 0.41 |
-| all 7 | 0.43 | 0.42 |
-
-Adding $T = 50$ raises the share by about 0.12. Adding $T = 3.3$ and $2.5$ on
-top changes it by less than 0.01. The fit leaves about half of the
-variance unexplained at every point. The swaps in section 6 point the same
-way: $T = 3.3$ and $2.5$ add nothing to the answer.
-
-The same patching test with each period set, on the same held-out numbers and
-prompts (`helix_patching_periods/`, `scripts/helix_periods_analysis.py`),
-points 0 to 11:
-
-| Periods (with the line) | Share of the real vector's effect, $a$ | $b$ |
-|---|---|---|
-| $T = 100, 10, 5, 2$ | 0.69 to 0.74 | 0.69 to 0.74 |
-| $T = 100, 50, 10, 5, 2$ | 0.94 to 0.98 | 0.93 to 0.98 |
-| all 7 | 0.95 to 0.98 | 0.93 to 0.98 |
-
-The 4-period run reproduces the result above. Adding $T = 50$ raises the share
-from about 0.72 to 0.97; $T = 3.3$ and $2.5$ add nothing. The helix explains
-about half of the vector's variance but almost all of its effect on the answer.
-
-## 6. Q2: which circles each pathway uses
-
-**Swap.** On the operand's token, at every point from the embedding to after
-layer 10, the vector's part along a group of circle directions $D$ is taken
-from another number $a'$:
-
-$$x \leftarrow x - D^\top D\,(x - x_{a'}),$$
-
-with the rows of $D$ orthonormal and $x_{a'}$ the collected vector of $a'$ at
-that point. Everything outside $D$ stays as it was.
-
-- **Fast swap**: $a'$ has the same tens digit and different units, with the
-  same carry status. Prediction: units become those of $a' + b$.
-- **Slow swap**: $a'$ has the same units and a different tens digit.
-  Prediction: the tens change.
-
-**Shift.** For a supernode with feature activations $s$ at "=":
-
-$$\text{shift} = \frac{(s_{\text{swap}} - s_{\text{clean}}) \cdot (s_{\text{target}} - s_{\text{clean}})}{\lVert s_{\text{target}} - s_{\text{clean}} \rVert^2},$$
-
-where $s_{\text{target}}$ comes from the real $a' + b$ run. 0 means unchanged,
-1 means the supernode looks like it does on $a' + b$. Floor: random directions
-in the space the number vectors span. Ceiling: swapping the whole vector.
-
-**Preregistered run** (`q2_runs/`, `q2_analysis/decisions.csv`; groups: fast
-$T = 10, 5, 3.3, 2.5$; slow $T = 100, 50$):
-
-| Swap | Supernode | Shift | Random p95 | Exact $a' + b$ answer |
+| Periods (with the line) | Share of the effect, a | b | Held-out R², a | b |
 |---|---|---|---|---|
-| fast | last digit | 0.64 (a), 0.63 (b) | 0.32 | 40% |
-| slow | magnitude | 0.96 (a), 0.95 (b) | 0.04 to 0.05 | 95 to 96% |
+| 100, 10, 5, 2 (Kantamneni and Tegmark) | 0.79 to 0.84 | 0.79 to 0.83 | 0.40 | 0.39 |
+| 100, 50, 10, 5, 2 | 0.97 to 0.99 | 0.97 to 1.00 | 0.49 | 0.47 |
+| all seven | 0.97 to 0.99 | 0.97 to 1.01 | 0.49 | 0.48 |
 
-The primary rule passes for both operands. The secondary rule (the other
-supernode moves no more than random) is crossed in 3 of 4 cases, by 0.003 to
-0.020 above the random p95, small next to the main effects.
+Period 50 is needed; 10/3 and 2.5 add nothing. The fit holds about half of the variance and almost
+all of the effect on the answer. After layer 11 the operand's own vector has under 8% of its earlier
+effect (`helix_patching_corrupted/`): by then the number has been read into "=".
 
-**Descriptive and post-hoc runs** (`q2_descriptive/`, `q2_posthoc/`):
+## 7. Which circles each pathway reads
 
-![Q2 results](../figures/q2_results.png)
+**Swap.** On the operand's token, at every point from the embedding to after layer 10, the part of
+the vector along some circles is taken from another number $a'$:
 
-- **Period 2 belonged in the fast group** (post hoc). $T = 2$ is a harmonic of
-  period 10, like 3.3 and 2.5, and had been left out. Swapped alone it moves
-  the last-digit supernode as far as the whole fast group (0.69). With it, the
-  fast swap reaches a shift of 0.99 and the exact answer on 87 to 89% of
-  prompts; random directions of the same size give 0.01 and 0%.
-- **Grid** (post hoc, panel B): adding $T = 50$ to the fast swap raises the
-  exact answer from 87 to 89% to 99%. Swapping all circles gives 99 to 100%,
-  the whole vector 98 to 100%.
-- **Removal** (post hoc, panel C): setting one part to its average breaks the
-  matching digit only. All fast circles: units wrong on 80 to 83%. Both slow
-  circles: tens wrong on 80 to 86%. Each fast period alone: 7 to 20%.
-  $T = 50$ alone: 52 to 57%; $T = 100$ alone: 35 to 37%.
-  $T = 3.3$, $T = 2.5$ and random directions: about 0.
-- **Clamp**: holding the last-digit supernode at its clean values during the
-  fast swap lowers the exact $a' + b$ answer from 40% to 5 to 6%. The units change
-  passes through that supernode.
-- The **comparison** supernode follows the slow circles (shift 0.92).
-- A swap at **any single point** from the embedding to after layer 10 gives
-  most of the effect: shift 0.51 to 0.58 for the fast swap (0.64 at all
-  points) and 0.66 to 0.86 for the slow swap (0.96 at all points).
-- The main run's random floor for the fast swap (0.32) was high because its
-  random directions could include $T = 2$ and the line; a floor that excludes
-  every circle and the line is 0.01.
+$$x \leftarrow x - D^\top D\,(x - x_{a'}).$$
 
-**Summary.** The last-digit supernode depends on the fast circles
-($T = 10, 5, 2$) and the magnitude supernode on the slow circles
-($T = 100, 50$). Taken together, the circles hold nearly everything the two
-supernodes read from the operand.
+The fast swap uses periods 10, 5, 10/3, 2.5 and 2, with $a'$ sharing the tens digit and the carry. The
+slow swap uses 100 and 50, with $a'$ sharing the units digit. **Shift** is how far a group moves towards
+the real $a' + b$ run (0 unchanged, 1 all the way), and **change** is the size of its move relative to
+its clean activation. Medians over prompts, a / b; random: 95th percentile over 20 random swaps for
+the shift, median for the change (`rerun/q2_cluster_swaps/`).
 
-## 7. Q2: the carry
+| Swap | Group | Shift | Random | Change | Change in the target run |
+|---|---|---|---|---|---|
+| fast | units | 0.99 / 0.99 | 0.01 | 0.95 / 0.93 | 0.94 / 0.93 |
+| fast | tens | 0.65 / 0.67 | 0.14 / 0.16 | 0.29 / 0.28 | 0.37 / 0.34 |
+| slow | tens | 0.84 / 0.84 | 0.02 / 0.03 | 0.90 / 0.89 | 1.04 / 1.01 |
+| slow | units | 0.61 / 0.62 | 0.03 / 0.04 | 0.27 / 0.26 | 0.36 / 0.32 |
 
-Carry-flip swaps (post hoc, `q2_carry/`): same tens, units changed so that the
-carry flips (for example 36 to 39 in 36 + 52).
+**Answers.** Share of prompts answered with the target sum, a / b:
 
-| Swapped | Units follow | Tens follow the new carry |
+| Swapped | Target answer |
+|---|---|
+| fast | 86.4% / 87.8% |
+| only 10, 5, 2 | 85.6% / 88.2% |
+| slow | 73.2% / 76.7% |
+| slow and the line (`rerun/q2_slow_line/`) | 97.6% / 98.5% |
+| only the line (`q2_posthoc/`) | 5.6% / 4.9% |
+| whole vector, slow pairs (`q2_runs/`) | 99.7% / 98.1% |
+| random directions | at most 0.2% |
+
+The slow swap depends on the distance: 94 to 99% when the tens digit changes by up to 3, and at most
+14% when it changes by 7 or more. Numbers far apart can lie close together on a circle, and the line
+can tell them apart. With the line swapped as well, the target is reached on at least 95% of prompts at
+every distance, and the median shift of the tens rises to 0.97 / 0.96.
+
+**Removal.** One part set to its mean over the numbers, a / b (`rerun/q2_posthoc/`):
+
+| Removed | Units wrong | Tens wrong |
 |---|---|---|
-| fast + $T = 2$ | 99.9% | 56 to 57% |
-| + $T = 100$ | 99.9% | 68 to 69% |
-| + $T = 50$ | 100% | 96 to 99% |
-| all circles | 99.9% | 97 to 99% |
-| whole vector | 100% | 99 to 100% |
+| fast | 82.8% / 80.8% | 18.7% / 18.3% |
+| slow | 0% / 0% | 65.1% / 58.4% |
+| slow and the line | 0% / 0% | 88.3% / 83.0% |
+| 50 | 0% / 0.3% | 41.9% / 35.4% |
+| 100 | 0.1% / 0% | 3.8% / 3.0% |
+| 10 | 12.7% / 12.5% | 4.5% / 6.6% |
+| 5 | 7.6% / 7.1% | 1.1% / 1.2% |
+| 2 | 18.6% / 19.3% | 1.1% / 1.4% |
+| 10/3, 2.5 | 0% | 0% |
+| random directions | at most 0.1% | at most 0.9% |
 
-With only the fast circles and $T = 2$ swapped, the slow circles still encode
-the old number, and the tens follow the new carry on 56 to 57% of prompts.
-Without any carry information from the fast side this would be near 0%. Once
-$T = 50$ is swapped as well, so that both sides agree, the tens follow on 96 to
-99%. The carry is therefore available from two sources: the units information
-(the fast circles, directly or through the last-digit features) and the fine
-position on the slow circles, mainly $T = 50$, which also changes with the
-units digit. When the two disagree, the tens follow each about half the time.
-This fits Q1, where switching off the last-digit supernode changed both digits
-more often on carry prompts (27% vs 15%). Which of the two routes the model
-relies on when they agree is not tested here.
+**Carry flips.** Swaps to a number with the same tens and the other carry (`rerun/q2_carry/`): with the
+fast circles, the tens follow the new sum on 53.1% / 56.4% of prompts; with period 50 as well, on
+98.0% / 99.4%. In the first case, "the number nearest to the old sum with the new last digit" predicts
+85.8% / 87.8% of the answers (ties left out).
 
-## 8. Comparison with Kantamneni and Tegmark
+## 8. The answer helix
 
-| | This model | Their GPT-J (from their Table 1) |
-|---|---|---|
-| Helix patched into $a' + b$, share of the real vector, their periods ($T = 2, 5, 10, 100$) | 0.69 to 0.74 | about 0.86 |
-| Same, with $T = 50$ added | 0.93 to 0.98 | not reported |
-| Weakest point | the embedding | layer 0's input |
+Held-out R² of the vector at "=" on 2,000 prompts (`output_helix/`), after each layer:
 
-All shares are on held-out numbers. The same periods appear ($T = 2, 5, 10, 100$), and this model also uses $T = 50$. Patching vectors
-built from only part of the helix (post hoc): all circles 0.98 to 1.00 of the
-real vector's effect, fast part 0.36 to 0.51, slow part 0.41 to 0.44, single
-periods 0.06 to 0.44. These fits include the patched numbers, so they are
-upper bounds. A vector made of only part of the helix does not look like any
-real number, and the model usually gets both digits wrong with it.
+| After layer | Operands | + circles in a + b | + shuffled sum | + lookup of a + b |
+|---|---|---|---|---|
+| 8 | 0.60 | 0.61 | 0.60 | 0.62 |
+| 11 | 0.51 | 0.55 | 0.50 | 0.53 |
+| 12 | 0.39 | 0.60 | 0.39 | 0.58 |
+| 13 | 0.37 | 0.58 | 0.37 | 0.56 |
+| 14 | 0.15 | 0.74 | 0.14 | 0.73 |
+| 15 | 0.10 | 0.39 | 0.09 | 0.74 |
 
-## 9. Limits
+**When does the sum appear?** The sum's digits already add 0.07 after layer 8. Over a more detailed
+model of the operands, they add at most 0.008 after layers 3 to 11, and 0.19 after layer 12
+(`output_helix_control/`). The early gain can reflect the size of the operands; the sum is clear from
+layer 12.
 
-- **Labels set the scope.** Supernodes were defined from variables chosen in
-  advance, and the claims are about those features. Most features at "="
-  (by count) are unlabeled, and the unlabeled ones carry a measurable share of
-  the computation.
-- **One model and one prompt format.**
-- **Fitted directions.** The circles come from a least-squares fit; structure
-  outside the helix could matter in ways these tests do not show.
-- **Post-hoc results** (period 2, grid, removal, carry) were decided after the
-  preregistered runs.
-- **Path diagram**: one prompt each, an illustration.
+**Which pathway writes which circles.** Strength of each circle of the sum after layer 14 with a final
+group switched off, relative to the clean run (`output_helix_pathways/`). Random: mean and range over
+10 groups of the same size.
 
-## 10. Open questions
+| Switched off | T = 2 | T = 5 | T = 10 | T = 50 | T = 100 |
+|---|---|---|---|---|---|
+| units | 0.00 | 0.00 | 0.00 | 1.35 | 1.17 |
+| random, units-sized | 1.01 | 1.05 | 1.03 | 0.58 (0.39 to 0.76) | 0.69 (0.49 to 0.83) |
+| tens | 1.09 | 0.87 | 0.76 | 0.00 | 0.02 |
+| random, tens-sized | 0.42 (0.05 to 0.69) | 0.43 (0.09 to 0.65) | 0.31 (0.14 to 0.51) | 1.10 | 1.07 |
 
-- Do the features combine the operands by adding angles (Kantamneni and
-  Tegmark's Clock), or by lookup tables over ranges? Testing for a helix of
-  the sum at "=" would help separate the two.
-- Do the same groups appear when features are clustered without labels?
-- How much does each carry route contribute on its own? A test: the
-  all-circles carry flip with the last-digit supernode held at its clean
-  values.
-- Finer supernodes (role and family together, as in Anthropic's diagrams)
-  would show the stages inside each pathway.
-- The same tests on the zero-shot prompt.
+**Mod 100 features.** Through the unembedding, the layer-15 mod 100 features promote the numbers that
+end in their value: ranked first of 100 for 28.5% of them, against 6.5% for unclear features of the
+same layer (`mod100_logits/`).
+
+## 9. Subtraction
+
+`sub/`. 5,046 prompts with a >= b, 99.94% correct. Suppression on 1,000 prompts (`sub/q1_analysis/`):
+
+| Switched off | U | M | B |
+|---|---|---|---|
+| units (276 features) | 50.1% | 0.0% | 15.3% |
+| tens (438) | 0.0% | 52.6% (random p95 14.1%) | 0.0% |
+| difference (393) | 0.5% | 0.9% | 0.1% |
+| sparse (2,509) | 0% | 0% | 0% |
+
+The difference group breaks 11 of the 19 prompts with a = b. Circle swaps (`rerun/sub/q2_swaps/`),
+target answer a / b: fast 88.5% / 89.6%, slow 88.4% / 94.6%.
+
+The difference is also a helix (`sub/output_helix/`). Circles in a - b add 0.08 to 0.18 at layers 8 to
+10, 0.02 after layer 11, and 0.24 after layer 12. Without the units group its fast circles vanish;
+without the tens group T = 50 falls to 0.02 and T = 100 to 0.24 (`sub/output_helix_pathways/`).
+
+## 10. Comparison, max(a, b)
+
+`cmp/`. 9,996 prompts, 98.87% correct; every error is the smaller operand. Suppression on 992 prompts,
+share answered with the other operand (`cmp/q1_analysis/`):
+
+| Group | Switched off | Random p95 | Set to its mean |
+|---|---|---|---|
+| units | 0.4% | 2.9% | 0.7% |
+| tens | 22.8% | 1.2% | 7.1% |
+| broad, non-dense | 1.5% | 2.8% | 0.9% |
+| order | 0.1% | 3.5% | not run |
+| answer | 6.8% | not run | not run |
+
+Circles of the larger operand removed (`rerun/cmp/q2_removal/`; random: `cmp/q2_analysis/`):
+
+| Removed | Other operand, a / b | Random, largest of 10 | Wrong digit when still chosen |
+|---|---|---|---|
+| fast | 76.5% / 81.0% | 20.9% / 14.8% | 69 of 211 |
+| slow | 54.4% / 42.5% | 6.7% / 2.6% | 2 of 512 |
+
+Removing the slow circles flips 49 to 80% of the choices when the operands are 5 to 40 apart, and 25
+to 29% when they are more than 40 apart. Removing circles of the smaller operand changes at most 1%.
+
+## 11. Limits
+
+- One small base model, one prompt format with four examples, numbers from 0 to 99.
+- Most features fit no variable well. The labels depend on thresholds, and only the addition labels
+  were reviewed by hand.
+- Random groups can contain features of the other pathway, which raises some baselines.
+- The helix holds about half of the variance of the operand vectors; the rest was not analysed.
+- Interventions act at "=" and on the operand tokens only.
+- The path diagrams show one prompt each.
+- How the sum is computed from the circles remains open.

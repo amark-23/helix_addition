@@ -1,7 +1,22 @@
-"""All figures of the paper, from the saved results, in one style.
+"""The figures of the paper that are drawn from the saved results, in one style.
 
-Output: figures/paper/*.pdf (vector) and *.png. Each function draws one figure;
-run the whole file to redraw them all.
+Each function draws one figure; run the whole file to redraw them all.
+
+overview         Fig. 1    summary diagram
+spectrum_method  Fig. 5    operand plots and their power spectra
+circles          Fig. 8    the numbers on the circle planes
+patching         Fig. 9    patching with the period sets P4, P5, P7
+clusters         Fig. 11   the eight clusters
+q1_bars          Fig. 12   suppression of the clusters, addition and subtraction
+q2_bars          Fig. 13   circle swaps and removals
+answer           Fig. 14   the answer helix
+strength         Fig. 15   circle strength with a pathway switched off
+task_features    Fig. 16   features of subtraction and max
+cmp_q1           Fig. 17   suppression in max(a, b)
+cmp_removal      Fig. 18   circle removal in max(a, b)
+
+Figs. 4 and 7 come from feature_examples.py and number_spectrum.py.
+Output: figures/paper/*.pdf (vector) and *.png.
 """
 import json
 from pathlib import Path
@@ -17,6 +32,7 @@ from helixadd.helix import Q2_PERIODS, circle_directions, fit
 from helixadd.plots import operand_grid
 
 OUT = Path("figures/paper")
+CIRCLE_RUNS = Path("results/rerun")       # the circle interventions (notebook 31)
 OUT.mkdir(parents=True, exist_ok=True)
 UNITS, TENS, BOTH, GREY = "#2E6FB0", "#D9822B", "#7B57A6", "#9A9A9A"
 COL, WIDE = 3.5, 7.2                      # IEEE column and page width, inches
@@ -26,6 +42,7 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "
 
 
 def save(fig, name):
+    """Write a figure as PDF and PNG and close it."""
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
     fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
@@ -34,21 +51,24 @@ def save(fig, name):
 
 # ---------------------------------------------------------------- overview
 def overview():
+    """Summary of the findings as a diagram."""
     fig, ax = plt.subplots(figsize=(WIDE, 2.1))
     ax.set_xlim(0, 100); ax.set_ylim(0, 30); ax.axis("off")
 
     def box(x, y, w, h, text, color, bold=False):
+        """One rounded box with centered text."""
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", fc=color, ec="none", alpha=0.18))
         ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7.5,
                 weight="bold" if bold else "normal")
 
     def arrow(x0, y0, x1, y1, color="#444444", style="-|>", ls="-"):
+        """One arrow between two points."""
         ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle=style, mutation_scale=9,
                                      color=color, lw=1.1, linestyle=ls))
 
     box(1, 11, 10, 8, "operands\n$a$, $b$\n(own tokens)", GREY, True)
     box(19, 19, 17, 8, "fast circles\n$T = 10, 5, 2$", UNITS)
-    box(19, 3, 17, 8, "slow circles\n$T = 100, 50$", TENS)
+    box(19, 3, 17, 8, "slow circles, line\n$T = 100, 50$", TENS)
     box(44, 19, 19, 8, "units pathway\nat \"=\"\nL11–15", UNITS, True)
     box(44, 3, 19, 8, "tens pathway\nat \"=\"\nmostly L8–14", TENS, True)
     box(71, 11, 13, 8, "answer helix\n$h(a+b)$ at \"=\"\nafter L14", GREY, True)
@@ -66,6 +86,7 @@ def overview():
 
 # ---------------------------------------------------------------- operand circles
 def circles():
+    """The numbers 0-99 projected on the plane of each period of the fit (operand a, after layer 10)."""
     X = np.load("results/number_acts/data.npz")["a"]
     point = 11                                         # after layer 10
     C = fit(np.arange(100), X[point], Q2_PERIODS)[1]
@@ -88,7 +109,8 @@ def circles():
 
 # ---------------------------------------------------------------- patching with period sets
 def patching():
-    df = pd.read_csv("results/helix_patching_periods/data.csv")
+    """Share of the real vector's effect kept by the fit, by point and period set."""
+    df = pd.read_csv(CIRCLE_RUNS / "helix_patching_periods/data.csv")
     fig, axes = plt.subplots(1, 2, figsize=(WIDE, 1.9), sharey=True)
     names = {"4 periods": "100, 10, 5, 2", "5 periods": "100, 50, 10, 5, 2", "7 periods": "all seven"}
     colors = {"4 periods": GREY, "5 periods": TENS, "7 periods": UNITS}
@@ -108,6 +130,7 @@ def patching():
 
 # ---------------------------------------------------------------- operand plot -> spectrum
 def spectrum_method():
+    """Operand plots of four features and their power spectra."""
     acts = np.load("results/eq_activations/data.npz")
     pick = [("units of a + b", 15, 70977), ("units of a and b (lookup)", 14, 61054),
             ("tens of a and b (lookup)", 14, 53961), ("a vs b (broad)", 10, 87749)]
@@ -129,6 +152,7 @@ def spectrum_method():
 
 # ---------------------------------------------------------------- clusters
 def clusters():
+    """Six random features of each cluster, with its size and share of the activation."""
     acts = np.load("results/eq_activations/data.npz")
     df = pd.read_csv("results/clusters_all/data.csv")
     s = "kmeans 8"
@@ -214,8 +238,9 @@ def q1_bars():
 
 
 # ---------------------------------------------------------------- Q2: change sizes and removal
-def add_sizes():
-    F = Path("results/q2_cluster_swaps")
+def sizes(F):
+    """Median relative change of the units and tens groups: in the target run, under the swap, and under
+    random directions. F: a folder of circle swaps."""
     rows = []
     for pos in "ab":
         for k in ["digit", "slow"]:
@@ -231,10 +256,11 @@ def add_sizes():
 
 
 def q2_bars():
-    add = add_sizes()
-    sub = pd.read_csv("results/sub/q2_sizes/data.csv")
-    sub = sub[sub["group"].isin(["units", "tens"])]
-    fig, axes = plt.subplots(1, 3, figsize=(WIDE, 2.2), gridspec_kw={"width_ratios": [1, 1, 1.3], "wspace": 0.35})
+    """Left and centre: relative change of each group under fast and slow swaps. Right: digits broken
+    when one part of the helix is set to its mean.
+    """
+    add, sub = sizes(CIRCLE_RUNS / "q2_cluster_swaps"), sizes(CIRCLE_RUNS / "sub/q2_swaps")
+    fig, axes = plt.subplots(1, 3, figsize=(WIDE, 2.2), gridspec_kw={"width_ratios": [1, 1, 1.75], "wspace": 0.35})
     for ax, d, title in [(axes[0], add, "addition"), (axes[1], sub, "subtraction")]:
         m = d.groupby(["circles", "group"])[["swap change", "random change", "target move"]].mean()
         labels, x = [], 0
@@ -246,7 +272,7 @@ def q2_bars():
                 ax.plot([x - 0.35, x + 0.35], [v["target move"]] * 2, color="black", lw=1, ls=":")
                 labels.append(f"{circ}\n{g}"); x += 1
             x += 0.5
-        ax.set_xticks([0, 1, 2.5, 3.5], labels); ax.set_title(title); ax.set_ylim(0, 1.15)
+        ax.set_xticks([0, 1, 2.5, 3.5], labels); ax.set_title(title); ax.set_ylim(0, 1.35)
     axes[0].set_ylabel("relative change of the group")
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
@@ -254,20 +280,21 @@ def q2_bars():
                             Line2D([], [], color="black", ls=":", label="real target run")],
                    frameon=False, loc="upper center", fontsize=6)
 
-    P = Path("results/q2_posthoc/runs")
+    P = CIRCLE_RUNS / "q2_posthoc/runs"
     parts = [("100", "period_100"), ("50", "period_50"), ("10", "period_10"), ("5", "period_5"),
-             ("10/3", "period_3.33333"), ("2.5", "period_2.5"), ("2", "period_2"), ("fast", "digit+2"), ("slow", "slow")]
+             ("10/3", "period_3.33333"), ("2.5", "period_2.5"), ("2", "period_2"), ("fast", "digit+2"), ("slow", "slow"), ("slow\n+ line", "slow+line")]
     Uw, Mw = [], []
     for _, k in parts:
-        d = pd.concat([pd.read_csv(P / f"{op}_remove_{k}.csv") for op in "ab"])
+        folder = CIRCLE_RUNS / "q2_slow_line/runs" if k == "slow+line" else P
+        d = pd.concat([pd.read_csv(folder / f"{op}_remove_{k}.csv") for op in "ab"])
         Uw.append(d["outcome"].isin(["U", "B"]).mean()); Mw.append(d["outcome"].isin(["M", "B"]).mean())
     rand = max((pd.read_csv(P / f"{op}_remove_random{k}_{r:02d}.csv")["outcome"] != "N").mean()
                for op in "ab" for k in (9, 4) for r in range(5))
-    x = np.arange(len(parts))
+    x = np.append(np.arange(7), [7.6, 9, 10.4])        # single periods, then the combined parts
     axes[2].bar(x - 0.2, np.array(Uw) * 100, 0.4, color=UNITS, label="units wrong")
     axes[2].bar(x + 0.2, np.array(Mw) * 100, 0.4, color=TENS, label="tens wrong")
-    axes[2].axhline(rand * 100, color="black", lw=0.8, ls=":")
-    axes[2].text(4, rand * 100 + 2, "random directions", fontsize=6, ha="center")
+    axes[2].axhline(rand * 100, color="black", lw=0.8, ls=":", label="random directions")
+    axes[2].set_ylim(0, 100)
     axes[2].set_xticks(x, [p for p, _ in parts], fontsize=6); axes[2].set_xlabel("part set to its mean (addition)")
     axes[2].set_ylabel("prompts (%)"); axes[2].legend(frameon=False, loc="upper left", fontsize=6)
     axes[2].set_title("removal")
@@ -276,6 +303,7 @@ def q2_bars():
 
 # ---------------------------------------------------------------- answer helix
 def answer():
+    """Held-out R^2 of the nested models by layer, and the share of variance of each period of the answer."""
     add = pd.read_csv("results/output_helix/data.csv")
     sub = pd.read_csv("results/sub/output_helix/data.csv")
     pa = pd.read_csv("results/output_helix_periods/data.csv").set_index("point")
@@ -302,6 +330,7 @@ def answer():
 
 
 def strength():
+    """Strength of each circle of the answer after layer 14 with a pathway switched off."""
     fig, axes = plt.subplots(1, 2, figsize=(WIDE, 2.0), sharey=True)
     Ts = ["T=2", "T=5", "T=10", "T=50", "T=100"]
     for ax, path, title in [(axes[0], "results/output_helix_pathways/data.csv", "addition"),
@@ -388,9 +417,41 @@ def cmp_q1():
     save(fig, "cmp_q1")
 
 
+# ---------------------------------------------------------------- max(a, b), circle removal
+def cmp_removal():
+    """Share of max prompts answered with the other operand when the fast or slow circles of one operand
+    are removed. Left: per run, where the edited operand is the larger one. Centre and right: by |a - b|."""
+    runs = CIRCLE_RUNS / "cmp/q2_removal/runs"
+    rand = pd.read_csv("results/cmp/q2_analysis/random/data.csv", index_col=0)["other operand, edited is max (max)"]
+    bins, labels = [0, 5, 10, 20, 40, 99], ["0–5", "5–10", "10–20", "20–40", "40–99"]
+    fig, axes = plt.subplots(1, 3, figsize=(WIDE, 2.2), gridspec_kw={"wspace": 0.32})
+    smaller = 0                                    # largest rate where the edited operand is the smaller one
+    for i, (part, color) in enumerate([("fast", UNITS), ("slow", TENS)]):
+        for j, op in enumerate("ab"):
+            d = pd.read_csv(runs / f"{op}_remove_{part}.csv")
+            larger = d[op] == d["correct"]
+            smaller = max(smaller, 100 * d.loc[~larger, "other operand"].mean())
+            m = d[larger]
+            x, rate = 2 * i + j, 100 * m["other operand"].mean()
+            axes[0].bar(x, rate, 0.6, color=color)
+            axes[0].text(x, rate + 2, f"{rate:.1f}", ha="center", fontsize=6.5)
+            axes[0].plot([x - 0.3, x + 0.3], [rand[f"{op}_remove_{part}"]] * 2, color="black", lw=1.5)
+            by_gap = 100 * m["other operand"].groupby(pd.cut((m["a"] - m["b"]).abs(), bins)).mean()
+            axes[1 + i].plot(range(5), by_gap.values, marker="os"[j], ms=3.5, color=color, alpha=[1, 0.5][j], label=f"${op}$")
+        axes[1 + i].set_xticks(range(5), labels); axes[1 + i].set_xlabel("$|a-b|$"); axes[1 + i].set_ylim(0, 105)
+        axes[1 + i].set_title(f"{part} circles removed")
+        axes[1 + i].legend(frameon=False, title="edited", title_fontsize=6.5, loc="lower center", ncol=2)
+    axes[0].set_xticks(range(4), ["$a$ fast", "$b$ fast", "$a$ slow", "$b$ slow"]); axes[0].set_ylim(0, 130); axes[0].set_yticks(range(0, 101, 20))
+    axes[0].set_ylabel("answer = other operand (%)"); axes[0].set_title("edited operand is the max")
+    axes[0].plot([], [], color="black", lw=1.5, label="random directions (max)")
+    axes[0].legend(frameon=False, loc="upper center", fontsize=6,
+                   title=f"edited operand is the min: {smaller:.1f}% or less", title_fontsize=6)
+    save(fig, "cmp_removal")
+
+
 if __name__ == "__main__":
     for f in [overview, circles, patching, spectrum_method, clusters, q1_bars, q2_bars, answer, strength,
-              task_features, cmp_q1]:
+              task_features, cmp_q1, cmp_removal]:
         try:
             f()
         except Exception as e:                       # keep going; report which figure failed

@@ -110,9 +110,10 @@ def r2_additive_ls(X, g1, g2):
     Works on any set of prompts. On a complete grid it equals helixadd.scoring.r2_additive.
     """
     def one_hot(g):
+        """Indicator columns of a grouping, without the first group (the intercept covers it)."""
         G = np.zeros((len(g), g.max() + 1), dtype=np.float64)
         G[np.arange(len(g)), g] = 1
-        return G[:, 1:]                      # drop the first group: the intercept covers it
+        return G[:, 1:]
     D = np.hstack([np.ones((len(g1), 1)), one_hot(g1), one_hot(g2)])
     beta, *_ = np.linalg.lstsq(D, X.astype(np.float64), rcond=None)
     resid = ((X - D @ beta) ** 2).sum(axis=0)
@@ -135,7 +136,10 @@ def raw_scores(X, a, b):
 
 
 def effective(r, s=SETTINGS):
-    """Nested, interaction and flexibility rules, as in helixadd.labels.effective."""
+    """Set a variable to 0 for the features where it wins only by being finer or more flexible.
+
+    Same rules as helixadd.labels.effective, with this task's NESTED and INTERACTION tables.
+    """
     eff = r[list(FAMILY)].copy()
     for fine, contained in NESTED.items():
         eff[fine] = eff[fine].where(r[fine] - r[contained].max(axis=1) >= s["delta"], 0.0)

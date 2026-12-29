@@ -1,7 +1,8 @@
-"""Follow-up to Q1: comparison, mixed family and the three tens groups together, each against
-100 layer-matched random groups of its own size. Same rule as for magnitude: on all prompts,
-M (tens only) above the random p95 and U (units only) at most the random p95.
+"""Comparison, mixed family and the three tens supernodes together, each against 100
+layer-matched random groups of its own size. Same rule as for magnitude: on all prompts, M (tens
+only) above the random p95 and U (units only) at most the random p95.
 
+Input: results/q1_tens_runs/ (notebook 13).
 Output: printed table and results/q1_tens_runs/decisions.csv.
 """
 from pathlib import Path

@@ -1,6 +1,8 @@
+"""Read the model's answer from its text and compare it with the correct one digit by digit."""
 
 
 def parse_answer(text):
+    """The number at the start of the text, or None if it does not start with a digit."""
     text = text.lstrip()
     digits = []
     for ch in text:
@@ -12,12 +14,12 @@ def parse_answer(text):
 
 
 def outcome(pred, correct):
-    """Outcome category of one answer (preregistration section 5).
+    """Outcome category of one answer.
 
     units = answer mod 10, upper = answer // 10 (95 -> 9, 126 -> 12).
     N: nothing changed, U: units only, M: upper only, B: both, X: no number.
     """
-    if pred is None or pred != pred:          # pred != pred is True only for NaN (e.g. read back from a CSV)
+    if pred is None or pred != pred:          # the second test catches NaN, as read from a CSV
         return "X"
     pred = int(pred)
     units_changed = pred % 10 != correct % 10
@@ -32,8 +34,9 @@ def outcome(pred, correct):
 
 
 def parse_answer_strict(text):
-    """Sensitivity rule (preregistration section 5): like parse_answer, but the
-    number must be followed by a newline or the end of the output, otherwise None."""
+    """Like parse_answer, but the number must be followed by a newline or the end of the text,
+    otherwise None. Used as a sensitivity check.
+    """
     pred = parse_answer(text)
     if pred is None:
         return None

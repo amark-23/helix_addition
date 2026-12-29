@@ -8,15 +8,17 @@ PREFIX = (
     "calc: 61-38=23\n"
 )
 EXCLUDED = {(76, 45), (46, 29), (86, 52), (61, 38)}
-A_POS, B_POS, EQ = 40, 42, 43          # as in addition, if the tokenization matches (checked in notebook 20)
+A_POS, B_POS, EQ = 40, 42, 43          # as in addition (checked in notebook 20)
 
 
 def make_prompt(a, b, few_shot=True):
+    """The prompt for a - b, with the four-example prefix or without it."""
     question = f"calc: {a}-{b}="
     return PREFIX + question if few_shot else question
 
 
 def answer(a, b):
+    """The correct answer."""
     return a - b
 
 
@@ -26,6 +28,7 @@ def is_borrow(a, b):
 
 
 def all_pairs():
+    """Every pair with a >= b from 0 to 99, without the prefix examples (5,046 pairs)."""
     return [(a, b) for a in range(100) for b in range(a + 1) if (a, b) not in EXCLUDED]
 
 

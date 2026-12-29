@@ -1,3 +1,4 @@
+"""Clean accuracy: the model's answers on every addition pair, with nothing switched off."""
 import importlib.metadata as md
 
 import pandas as pd
@@ -7,13 +8,13 @@ from helixadd.prompts import PREFIX, all_pairs, is_carry, make_prompt
 from helixadd.readout import parse_answer
 from helixadd.results import load_if_exists, save
 
-#write down setting of the run:
-#model,transcoders,float16,prefix, tokens to generate, batch size, lib versions
-#check for existing result
-#otherwise go through all pairs in batches(64), build 64 prompts, 4 tokens each
-#get each prompts logit for correct answer
-# for each pair record a,b,carry,rawtext, parsed answer, correct?, logit as a table
 def run_clean(model, folder, few_shot=True, batch=64):
+    """Generate the answer to every pair and compare it with a + b (needs the GPU).
+
+    few_shot: with the four-example prefix, or the question alone. Returns one row per pair:
+    a, b, carry, raw text, parsed answer, whether it is correct, and the correct answer's logit.
+    Saved to `folder` with its parameters; an existing result with the same parameters is loaded.
+    """
     params = {
         "model": MODEL_NAME, "transcoders": TRANSCODER_SET, "dtype": "float16",
         "prefix": PREFIX if few_shot else "", "max_new_tokens": 4,

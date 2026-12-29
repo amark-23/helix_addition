@@ -1,6 +1,7 @@
-"""Label-free grouping of features at "=": operand-plot power spectra, then clustering.
+"""Label-free grouping of features at "=": power spectra of the operand plots, then clustering.
 
-On the labeled features: does clustering without labels recover the structure the labels found?
+run_settings() compares representations and methods on the labeled features, where the answer
+is known. run_all() clusters every scored feature with the spectrum.
 """
 import numpy as np
 import pandas as pd
@@ -8,7 +9,7 @@ import pandas as pd
 N_COMPONENTS = 30
 SEED = 0
 
-# coarse target: what each family does in Q1 (magnitude and comparison both change the tens)
+# Coarse target: the digit each family changes (magnitude and comparison both change the tens).
 COARSE = {"last digit": "units", "magnitude": "tens", "comparison": "tens", "mod 100": "mod 100"}
 
 
@@ -41,11 +42,11 @@ def power_spectra(G):
     The phase is dropped, so a pattern and a shifted copy of it get the same spectrum.
     rfft2 keeps half of the frequencies: the other half mirrors them for a real image.
     """
-    g = G - G.mean(axis=(1, 2), keepdims=True)  # remove each plot's mean (else the (0, 0) term dominates)
+    g = G - G.mean(axis=(1, 2), keepdims=True)  # otherwise the (0, 0) term dominates
     P = np.abs(np.fft.rfft2(g)) ** 2  # power of each wave = |2D Fourier coefficient|^2
     P = P.reshape(len(G), -1)
-    P = P / P.sum(axis=1, keepdims=True)  # each row divided by its total, so only the shape counts
-    return np.sqrt(P)  # square root: tames the few strongest waves
+    P = P / P.sum(axis=1, keepdims=True)  # shares, so only the shape counts
+    return np.sqrt(P)  # the square root reduces the weight of the strongest waves
 
 
 def raw_vectors(G):
@@ -57,7 +58,7 @@ def embed(X, n_components=N_COMPONENTS, seed=SEED):
     """Rows scaled to length 1, then the top principal components."""
     from sklearn.decomposition import PCA
 
-    X = X / np.linalg.norm(X, axis=1, keepdims=True)  # every row scaled to length 1
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)
     return PCA(n_components, random_state=seed).fit_transform(X)
 
 
@@ -82,6 +83,7 @@ def compare(target, ids):
 
 
 def confusion(target, ids):
+    """Counts of each label (rows) in each cluster (columns)."""
     return pd.crosstab(pd.Series(target, name="label"), pd.Series(ids, name="cluster"))
 
 

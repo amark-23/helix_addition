@@ -1,15 +1,25 @@
-"""Q2 runs: swap circle groups on an operand token and measure the Q1 supernodes at "="
-(preregistration section 9).
+"""Circle swaps and removals on an operand's token, read on the feature groups at "=".
 
-For each operand (a, b) and each swap kind (digit, slow), on the Q1 evaluation prompts:
-- the circle swap: the operand's vector takes a''s part along the group's
-  directions, at every point from the embedding to after layer 10;
-- the ceiling: the whole vector of a' at the same points;
-- N_RANDOM floor runs: random number directions of the same size, swapped the same way.
-Plus the reference runs without any swap: the clean prompts a + b and the
-real target prompts a' + b. Every run is saved as its own CSV in
-results/q2_runs/runs/ (resumable); the supernode activations of the
-reference runs in results/q2_runs/reference/.
+On the operand's token, at every point from the embedding to after layer 10, the part of its
+vector along some circles is taken from another number (swap) or set to its mean over the
+numbers (removal). The effect is read on groups of features at "=" and on the answer.
+
+run_all             swaps of the fast circles without T = 2, and of the slow circles; 100 random swaps each
+run_descriptive     single periods, single points, clamped supernode, carry flips, partial helices
+run_posthoc         swaps with T = 2, grid of fast and slow parts, line only, removals, partial-helix patching
+run_carry_check     swaps to a number with the other carry, with growing parts of the helix
+run_cluster_swaps   swaps read on the final units and tens groups (Fig. 13 of the paper)
+
+Fast circles: T = 10, 5, 10/3, 2.5 ("digit") and also 2 ("digit+2"). Slow circles: T = 100, 50.
+Pairs: "digit" partners share the tens digit and the carry, "slow" partners share the units digit.
+Controls: swaps of the same number of random directions inside the space the number vectors span,
+outside the swapped circles (run_cluster_swaps: outside every circle and the line); and the
+ceiling, a swap of the whole vector.
+
+Every run is one CSV in <folder>/runs/, one row per prompt: a, b, a2, b2 (the target prompt), carry,
+raw, pred, outcome against a + b, predicted (the answer is a2 + b2), and "shift", "change" and
+"off-target" of each watched group (helix.shift, helix.change, helix.off_target). The groups'
+activations in the clean and target runs are in <folder>/reference/. Finished runs are skipped.
 """
 from pathlib import Path
 
@@ -21,10 +31,10 @@ from helixadd.prompts import EXCLUDED, is_carry, make_prompt
 from helixadd.readout import outcome, parse_answer
 
 FOLDER = Path("results/q2_runs")
-POINTS = list(range(12))                       # embedding .. after layer 10 (9.3)
+POINTS = list(range(12))                       # embedding to after layer 10
 GROUPS = {"digit": [10, 5, 10 / 3, 2.5], "slow": [100, 50]}
 N_RANDOM = 100
-MAX_OVERLAP = 0.1                              # squared cosine above which slow is made orthogonal to digit (9.2)
+MAX_OVERLAP = 0.1                              # see point_directions
 POS = {"a": A_POS, "b": B_POS}
 
 
@@ -35,10 +45,12 @@ def orthonormal(M, tol=1e-6):
 
 
 def point_directions(data, position):
-    """For each point: digit and slow directions, the rest of the number space, and the vectors.
+    """Per point: orthonormal directions of the fast ("digit") and slow circles, the rest of the
+    number space, and the vectors X.
 
-    rest: orthonormal directions spanning the 100 number vectors (centered), with
-    the digit and slow directions removed; the floor's random directions come from it.
+    rest: directions spanning the 100 centered number vectors with the digit and slow directions
+    removed; the random controls are drawn from it. overlap: the largest squared cosine between the
+    digit and slow directions; above MAX_OVERLAP, slow is made orthogonal to digit.
     """
     out = []
     for i in POINTS:
@@ -57,7 +69,7 @@ def point_directions(data, position):
 
 
 def random_directions(rest, k, rng):
-    """k orthonormal random directions inside the space spanned by `rest`."""
+    """k orthonormal random directions inside the space spanned by the rows of `rest`."""
     return orthonormal(rng.normal(size=(k, rest.shape[0])) @ rest)
 
 
@@ -110,6 +122,7 @@ def make_read_hooks(model, watch, store):
         here = {name: g[layer].to(model.cfg.device) for name, g in watch.items() if layer in g}
 
         def read(x, hook, layer=layer, here=here):
+            """Store the watched groups' activations of this layer."""
             acts = model.transcoders.encode_layer(x[:, EQ, :], layer)
             for name, feats in here.items():
                 store.setdefault(name, []).append(acts[:, feats].float())
@@ -131,6 +144,7 @@ def make_swap_hooks(model, pos, sources, directions, points=None):
         D = None if directions is None else torch.tensor(directions[i], dtype=torch.float32, device=model.cfg.device)
 
         def swap(act, hook, src=src, D=D):
+            """Replace the operand's vector, or its part along D."""
             x = act[:, pos, :].float()
             new = src if D is None else x - ((x - src) @ D.T) @ D
             act[:, pos, :] = new.to(act.dtype)
@@ -151,10 +165,12 @@ def make_clamp_hooks(model, group, clean, store):
         feats = feats.to(model.cfg.device)
 
         def read_input(x, hook, layer=layer, feats=feats):
+            """Read the group's current activations from the MLP input."""
             store[layer] = model.transcoders.encode_layer(x[:, EQ, :], layer)[:, feats]
             return x
 
         def fix_output(out, hook, layer=layer, W_dec=W_dec):
+            """Put the group back to its clean activations in the MLP output."""
             # (clean - current) x decoder: the feature's output becomes its clean value
             out[:, EQ, :] += ((clean[layer].to(W_dec.dtype) - store[layer]) @ W_dec).to(out.dtype)
             return out
@@ -207,11 +223,12 @@ def run_one(model, quads, position, dirs, directions, ref, watch, batch=64,
             points=None, source_X=None, clamp=None, save_logits=False):
     """One run: swap on every prompt; one row per prompt with outcomes, shift and change.
 
-    Descriptive options (9.8; the defaults give the main run):
-    points: swap only at these points; source_X: per point, (100, d) vectors to
-    take the partner's vector from (default: the collected vectors); clamp:
-    (group, clean) to hold a supernode at its clean values, clean being its
-    (n_prompts, n_features) activations in the clean run.
+    quads: (a, b, a2, b2) per prompt. dirs: output of point_directions. directions: per point, the
+    directions to swap, or None for the whole vector. ref: output of reference().
+    points: swap only at these points. source_X: per point, (100, d) vectors to take the partner's
+    vector from (default: the collected vectors). clamp: (group, clean) holds a supernode at its
+    clean values, clean being its (n_prompts, n_features) activations in the clean run.
+    save_logits: also save the logits of the clean and the target answer.
     """
     import torch
 
@@ -319,13 +336,13 @@ def summary(folder=FOLDER):
     return pd.DataFrame(rows)
 
 
-# ---- descriptive runs (preregistration 9.8, plus two additions) ----
+# ---- descriptive runs ----
 
 DESC_FOLDER = Path("results/q2_descriptive")
 FAST = [10, 5, 10 / 3, 2.5, 2]
 SLOW = [100, 50]
-N_POINT_PROMPTS = 200          # one-point runs: first 200 evaluation prompts (9.8)
-N_POINT_RANDOM = 20            # floor per point for the two groups (9.8)
+N_POINT_PROMPTS = 200          # single-point runs use the first 200 evaluation prompts
+N_POINT_RANDOM = 20            # random swaps per point and group
 
 
 def pair_set(name, position, pairs, seed=0):
@@ -384,20 +401,20 @@ def descriptive_plan():
     """(name, position, pair set, kind of run, detail)."""
     runs = []
     for p in ["a", "b"]:
-        # clamp test (9.8): digit swap with the last-digit supernode held at its clean values
+        # digit swap with the last-digit supernode held at its clean values
         runs.append((f"{p} digit swap clamped", p, "digit", "clamp", None))
-        # each period alone, plus the two groups on the same pair sets (9.8)
+        # each period alone, and the two groups on the same pair sets
         for T in Q2_PERIODS:
             runs.append((f"{p} period {T:g} swap", p, "fast" if T in FAST else "slow", "period", T))
         runs.append((f"{p} fast group swap", p, "fast", "group", "digit"))
         runs.append((f"{p} slow group swap", p, "slow", "group", "slow"))
-        # carry flip (addition): digit swap that changes the carry
+        # digit swap that changes the carry
         runs.append((f"{p} digit swap carry flip", p, "carry flip", "group", "digit"))
-        # sub-helix patching into a' + b (9.8): whole vector of a from one group or one period
+        # patching into a' + b: the vector of a rebuilt from one group or one period
         for kept, ps in [(GROUPS["digit"], "fast"), (GROUPS["slow"], "slow")] + [([T], "fast" if T in FAST else "slow") for T in Q2_PERIODS]:
             label = "digit group" if kept == GROUPS["digit"] else "slow group" if kept == GROUPS["slow"] else f"period {kept[0]:g}"
             runs.append((f"{p} sub-helix {label}", p, ps, "sub-helix", kept))
-        # one point at a time (9.8), first N_POINT_PROMPTS prompts
+        # one point at a time
         for g in ["digit", "slow"]:
             for i in POINTS:
                 runs.append((f"{p} {g} point {i:02d} swap", p, g, "point", (g, i, None)))
@@ -406,8 +423,7 @@ def descriptive_plan():
 
 
 def run_descriptive(model, data, pairs, seed=0, folder=DESC_FOLDER):
-    """Every run of descriptive_plan(), skipping the ones already saved. Watches the
-    comparison supernode too (addition)."""
+    """Every run of descriptive_plan() not saved yet. Watches the comparison supernode too."""
     import json
 
     from helixadd.helix import circle_directions, fit
@@ -428,6 +444,7 @@ def run_descriptive(model, data, pairs, seed=0, folder=DESC_FOLDER):
     fits = {p: [fit(np.arange(100), data[p][i], Q2_PERIODS)[1] for i in POINTS] for p in ["a", "b"]}
 
     def quads_for(pos, ps, kind):
+        """The (a, b, a2, b2) prompts of one run."""
         sub = pairs[:N_POINT_PROMPTS] if kind == "point" else pairs
         if ps in ("digit", "slow"):
             q = swap_pairs(ps, pos, sub, seed)
@@ -438,6 +455,7 @@ def run_descriptive(model, data, pairs, seed=0, folder=DESC_FOLDER):
         return q
 
     def ref_for(name_key, quads):
+        """The clean and target activations for these prompts, computed once and saved."""
         f = folder / "reference" / f"{name_key}.npz"
         if f.exists():
             z = np.load(f)
@@ -476,10 +494,10 @@ def run_descriptive(model, data, pairs, seed=0, folder=DESC_FOLDER):
         print(name, "saved")
 
 
-# ---- post hoc (decided after the descriptive runs; not part of any preregistered claim) ----
+# ---- swaps with T = 2, grid, line, removals, partial-helix patching ----
 
 POSTHOC_FOLDER = Path("results/q2_posthoc")
-DIGIT_WITH_2 = [10, 5, 10 / 3, 2.5, 2]      # the digit group with T = 2, the k = 50 harmonic of period 10
+DIGIT_WITH_2 = [10, 5, 10 / 3, 2.5, 2]      # the fast circles of the paper
 CORE_FAST = [10, 5, 2]
 N_POSTHOC_RANDOM = 20
 N_REMOVAL_RANDOM = 5
@@ -596,7 +614,7 @@ def run_posthoc(model, data, pairs, seed=0, folder=POSTHOC_FOLDER, only=None):
         print(name, "saved")
 
 
-# ---- carry check (post hoc, 2026-11-21) ----
+# ---- carry flips ----
 
 CARRY_FOLDER = Path("results/q2_carry")
 
@@ -637,7 +655,7 @@ def run_carry_check(model, data, pairs, seed=0, folder=CARRY_FOLDER, only=None):
             print(pos, label, "saved")
 
 
-# ---- swaps watched on the cluster groups ----
+# ---- swaps read on the final groups ----
 
 CLUSTER_SWAP_FOLDER = Path("results/q2_cluster_swaps")
 N_CLUSTER_RANDOM = 20

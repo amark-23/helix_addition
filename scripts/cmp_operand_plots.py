@@ -20,6 +20,7 @@ diag = np.arange(100)
 
 
 def pick(group):
+    """n features of one family, spread over its best variables, at random within each."""
     counts = group["best_var"].value_counts()
     share = np.maximum(1, np.round(N * counts / counts.sum()).astype(int))
     while share.sum() > N:
@@ -29,6 +30,7 @@ def pick(group):
 
 
 def page(chosen, title, out, label):
+    """Draw one page of operand plots and save it."""
     fig, axes = plt.subplots(4, 5, figsize=(14, 12))
     for ax in axes.flat:
         ax.axis("off")

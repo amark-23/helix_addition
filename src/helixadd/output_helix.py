@@ -1,8 +1,10 @@
-"""Is the answer a + b a helix at "="? The residual stream on the "=" token: collection (GPU) and analysis.
+"""Is the answer a + b a helix at "="? The residual stream on "=": collection and analysis.
 
-Two collections, both at the 17 points of helix.collect_numbers (embedding, after each layer):
-- per sum: the mean vector over every prompt with that sum, s = 0..198 (all 9,992 prompts);
-- per prompt: the vectors of N_PROMPTS random prompts, to separate the sum from a and b.
+collect             the vector at "=" at 17 points (as in helix.py): the mean for every sum 0..198 over all
+                    prompts, and the vectors of 2,000 random prompts (needs the GPU)
+analyse             held-out R^2 of nested linear models, and which periods the sum is written with
+collect_suppressed  the helix model refitted with the units or tens group switched off (needs the GPU)
+circle_strength     the strength of each circle of the sum in those runs, relative to the clean run
 """
 import numpy as np
 
@@ -116,8 +118,13 @@ def heldout_r2(X, Y, folds):
 
 
 def models(a, b, seed=0):
-    """The fits compared on single prompts. Everything at "=" depends only on a and b,
-    so the full lookup of the sum is the most any function of the sum can add."""
+    """The design matrices of the nested models, {name: matrix with one row per prompt}.
+
+    "a, b helices" is the operands alone; the others add circles in the sum, circles in a shuffled
+    sum (a control with as many terms), lookups of the sum's digits, or a lookup of the sum itself.
+    The vector at "=" depends only on a and b, so the full lookup is the most that any function of
+    the sum can add. "sum helix alone" leaves the operands out.
+    """
     s = a + b
     one_hot = lambda g: np.eye(g.max() + 1)[g][:, 1:]
     base = np.concatenate([helix_features(a), helix_features(b)], axis=1)
@@ -149,9 +156,8 @@ def analyse(data, seed=0):
 
 
 # ---- which pathway writes which circles of the sum helix ----
-# Switch off the units or the tens group at "=", collect the vector at "=" after layers 11-15
-# on the same 2,000 prompts, and refit the helix model. A circle that the switched-off group
-# writes should lose strength there; the other circles should not.
+# The units or the tens group is switched off at "=", and the helix model is refitted to the vectors
+# after layers 11-15 on the same 2,000 prompts. A circle written by that group loses strength.
 
 SUPPRESS_FOLDER = "results/output_helix_suppressed"
 SUPPRESS_POINTS = [12, 13, 14, 15, 16]          # after L11 .. after L15
@@ -221,6 +227,7 @@ def collect_suppressed(model, folder=SUPPRESS_FOLDER, data_folder=FOLDER, batch=
             store, kept = {}, {}
 
             def keep(x, hook):
+                """Store the vector at "=" after this layer."""
                 kept[names[hook.name]] = x[:, EQ, :].float().cpu()
                 return x
 

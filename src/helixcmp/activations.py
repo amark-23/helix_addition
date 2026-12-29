@@ -13,7 +13,10 @@ FOLDER = "results/cmp/eq_activations"
 
 
 def collect(model, folder=FOLDER, n=None):
-    """Same format as helixadd.activations.collect: one row per active (prompt, layer, feature)."""
+    """Same as helixadd.activations.collect, on the max prompts.
+
+    n: use only the first n pairs (for testing).
+    """
     params = {"model": MODEL_NAME, "transcoders": TRANSCODER_SET, "dtype": "float16", "prefix": PREFIX,
               "pairs": "all_pairs()" if n is None else f"all_pairs()[:{n}]", "position": "last",
               "circuit_tracer": md.version("circuit-tracer"), "transformers": md.version("transformers"),

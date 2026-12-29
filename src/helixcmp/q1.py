@@ -32,12 +32,14 @@ N_RANDOM = {"units": 20, "tens": 20, "broad rest": 10, "order": 10}
 
 
 def eval_pairs(clean_path="results/cmp/clean_accuracy/data.csv"):
+    """The 1,000 sampled pairs, minus those the model answers wrongly in the clean run."""
     clean = pd.read_csv(clean_path)
     wrong = set(zip(clean.loc[~clean["correct"], "a"], clean.loc[~clean["correct"], "b"]))
     return [(a, b) for a, b in sample_pairs(N_PROMPTS, seed=PROMPT_SEED) if (a, b) not in wrong]
 
 
 def feature_means(group, path=ACTS):
+    """Each feature's mean activation at the last token over all prompts (0 where it does not fire)."""
     acts = np.load(path)
     key = pd.MultiIndex.from_arrays([acts["layer"], acts["feature"]])
     total = pd.Series(acts["value"], index=key).groupby(level=[0, 1]).sum()
@@ -63,6 +65,7 @@ def groups(path=CLUSTERS, setting=SETTING):
 
 
 def plan():
+    """Every run as {name: group}. A "value" column sets features to that value instead of 0."""
     labels = pd.read_csv(LABELS)
     g = groups()
     runs = {"clean": g["units"].iloc[:0]}
@@ -77,6 +80,7 @@ def plan():
 
 
 def run_one(model, group, pairs, batch=64):
+    """One run: the group switched off (or set to "value") on every pair. One row per prompt."""
     from helixadd import intervene
 
     g = intervene.by_layer(group["layer"], group["feature"])

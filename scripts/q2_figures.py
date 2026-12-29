@@ -1,11 +1,12 @@
-"""Q2 figures (main, descriptive and post hoc runs).
+"""The circle interventions read on the labeled supernodes, in four panels.
 
-figures/q2_results.png, four panels:
 A. each supernode follows its own circles: swap shift vs random floor and ceiling;
 B. the grid: exact a' + b answer for fast parts plus slow periods;
 C. removal: which digit breaks when one part is set to the average;
 D. each period swapped alone: shift of the supernode it should drive.
 Operand a (b gives nearly the same numbers; see results/q2_analysis/).
+
+Output: figures/q2_results.png
 """
 from pathlib import Path
 
@@ -18,10 +19,12 @@ OP = "a"
 
 
 def load(folder, name):
+    """One run of a results folder."""
     return pd.read_csv(folder / f"{name.replace(' ', '_')}.csv")
 
 
 def mean(x):
+    """Mean of a column, ignoring NaN and infinite values."""
     x = np.asarray(x, float)
     return x[np.isfinite(x)].mean()
 

@@ -7,20 +7,23 @@ EXCLUDED = set(EXAMPLES)
 
 
 def make_prompt(a, b, few_shot=True):
+    """The prompt for max(a, b), with the four-example prefix or without it."""
     question = f"calc: max({a},{b})="
     return PREFIX + question if few_shot else question
 
 
 def answer(a, b):
+    """The correct answer."""
     return max(a, b)
 
 
 def all_pairs():
+    """Every pair from 0 to 99, without the prefix examples (9,996 pairs)."""
     return [(a, b) for a in range(100) for b in range(100) if (a, b) not in EXCLUDED]
 
 
 def sample_pairs(n, seed=0):
-    """n random pairs, half with a > b and half with a < b (a = b is too easy to be informative)."""
+    """n random pairs, half with a > b and half with a < b. Pairs with a = b are left out."""
     if n % 2:
         raise ValueError(f"n must be even, got {n}")
     rng = random.Random(seed)

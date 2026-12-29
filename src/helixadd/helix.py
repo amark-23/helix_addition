@@ -1,12 +1,28 @@
+"""The operands' vectors as helices: collection, spectrum, fit, patching, and the parts used by swaps.
+
+Points: the residual stream is read at 17 points, 0 = the embedding and i = after layer i - 1
+(point_name gives the hook). The interventions use points 0 to 11 (up to after layer 10).
+Basis: the number itself (the line), then cos and sin of 2 pi n / T for each period T.
+
+collect_numbers             the vector of every number 0..99 on each operand's token
+spectrum, basis, fit        Fourier spectrum over the numbers; helix fit; predict() rebuilds vectors
+run_patching                replace an operand's vector by its fit, in the same prompt
+run_corrupted               patch the fitted vector of a into the run a' + b (Kantamneni and Tegmark)
+run_corrupted_periods       the same with the period sets P4, P5 and P7 of the paper
+circle_directions, replace_along    the directions of chosen circles; a vector with that part replaced
+shift, change, off_target   how a group of features moves under a swap
+"""
 import numpy as np
 
 
 def spectrum(X):
-    """X: (100, d), row n = the activation for the number n.
-    Returns the share of the variance at each frequency k = 0..50."""
-    X = X - np.mean(X, axis=0)          # gap 1: remove the average vector over the 100 numbers
-    F = np.fft.rfft(X, axis=0)          # gap 2: transform along the numbers
-    power = np.sum(np.abs(F)**2, axis=1) # gap 3: strength per frequency, summed over the d dimensions
+    """Share of the variance over the numbers at each frequency k = 0..50 (period 100 / k).
+
+    X: (100, d), row n = the vector for the number n. Summed over the d dimensions.
+    """
+    X = X - np.mean(X, axis=0)
+    F = np.fft.rfft(X, axis=0)          # along the numbers
+    power = np.sum(np.abs(F)**2, axis=1)
     return power / power.sum()
 
 A_POS, B_POS = 40, 42          # positions of a and b in every prompt (44 tokens)
@@ -76,18 +92,21 @@ def collect_numbers(model, folder="results/number_acts", batch=100, seed=0):
     return {"a": a_acts, "b": b_acts}
 
 
+# The periods of Kantamneni and Tegmark (P4 in the paper).
 PERIODS = [2, 5, 10, 100]
 
 
 def basis(numbers, periods=PERIODS):
-    """(len(numbers), 1 + 2 * len(periods)): the linear term, then cos and sin for each period."""
-    n = np.asarray(numbers, dtype=float)           #the numebrs as a float array
-    columns = [n]                                  # gap 1: the linear term
-    for T in periods:
-        angle = 2 * np.pi * n / T                      # gap 2: the angle for period T
-        columns += [np.cos(angle), np.sin(angle)]       # gap 3: its cos and sin
-    return np.stack(columns, axis=1)
+    """The helix basis B(n), one row per number.
 
+    (len(numbers), 1 + 2 * len(periods)): the line (n itself), then cos and sin for each period.
+    """
+    n = np.asarray(numbers, dtype=float)
+    columns = [n]                                  # the line
+    for T in periods:
+        angle = 2 * np.pi * n / T
+        columns += [np.cos(angle), np.sin(angle)]
+    return np.stack(columns, axis=1)
 
 
 def fit_columns(B, X):
@@ -98,14 +117,17 @@ def fit_columns(B, X):
 
 
 def fit(numbers, X, periods=PERIODS):
-    """Fit X ≈ offset + basis(numbers) @ C. Returns (offset, C)."""
+    """Fit the helix X ≈ offset + basis(numbers) @ C.
+
+    X: (len(numbers), d). Returns offset (d,) and C (1 + 2 * len(periods), d). Row 0 of C is the
+    direction of the line; rows 1 + 2j and 2 + 2j span the circle of period j.
+    """
     return fit_columns(basis(numbers, periods), X)
 
 
 def predict(numbers, offset, C, periods=PERIODS):
     """The helix vectors for these numbers."""
-    return offset + basis(numbers, periods) @ C                                       # gap 6
-
+    return offset + basis(numbers, periods) @ C
 
 
 def point_name(i):
@@ -116,9 +138,9 @@ def point_name(i):
 def patch_logits(model, pairs, point, pos, vectors, answers=None):
     """Logit of the correct answer, with the vector at `pos` replaced at `point`.
 
-    pairs: [(a, b), ...]; vectors: (len(pairs), d), the replacement for each prompt,
-    or None for the normal run. answers: the answer whose logit is read for each
-    prompt (default a + b; the corrupted runs read the clean answer instead).
+    pairs: [(a, b), ...]. vectors: (len(pairs), d), the replacement for each prompt, or None for the
+    normal run. answers: the answer whose logit is read for each prompt (default a + b; the
+    corrupted runs read the clean answer instead).
     """
     import torch
 
@@ -128,17 +150,18 @@ def patch_logits(model, pairs, point, pos, vectors, answers=None):
     tokens = tokenize(model, [make_prompt(a, b) for a, b in pairs])
 
     def replace(act, hook):
-        act[:, pos, :] =  v                      # gap 1: which position, and with what
+        """Put the replacement vectors on the operand's token."""
+        act[:, pos, :] =  v
         return act
 
-    v = None if vectors is None else torch.tensor(vectors, dtype=model.cfg.dtype, device=model.cfg.device)   # gap 2
+    v = None if vectors is None else torch.tensor(vectors, dtype=model.cfg.dtype, device=model.cfg.device)
     hooks = [] if vectors is None else [(point_name(point), replace)]
     with torch.no_grad():
         logits = model.run_with_hooks(tokens, fwd_hooks=hooks)[:, -1, :]
     if answers is None:
         answers = [a + b for a, b in pairs]
     ids = [model.tokenizer.convert_tokens_to_ids(str(x)) for x in answers]
-    return logits[torch.arange(len(pairs)), ids].float().cpu().numpy()    # gap 3
+    return logits[torch.arange(len(pairs)), ids].float().cpu().numpy()
 
 
 METHODS = ["mean", "helix", "line only", "circles only", "pca 9"]
@@ -210,6 +233,7 @@ def run_patching(model, data, folder="results/helix_patching", seed=0, batch=100
         which = [row_of[a if position == "a" else b] for a, b in pairs]       # test row for each prompt
 
         def logits(point, vectors):
+            """Correct-answer logit of every prompt, in batches."""
             out = []
             for i in range(0, len(pairs), batch):
                 v = None if vectors is None else vectors[which[i:i + batch]]
@@ -230,7 +254,7 @@ def run_patching(model, data, folder="results/helix_patching", seed=0, batch=100
     return df
 
 
-# ---- the paper's version: patch into a run with a different number ----
+# ---- patching into a run with a different number ----
 
 CORRUPT_METHODS = ["layer patch", "helix", "circles only", "line only", "pca 9"]
 
@@ -281,6 +305,7 @@ def run_corrupted(model, data, folder="results/helix_patching_corrupted", seed=0
         which = [row_of[a if position == "a" else b] for (a, b), _ in triples]
 
         def logits(point, vectors):
+            """Clean-answer logit of every corrupted prompt, in batches."""
             out = []
             for i in range(0, len(triples), batch):
                 v = None if vectors is None else vectors[which[i:i + batch]]
@@ -300,6 +325,7 @@ def run_corrupted(model, data, folder="results/helix_patching_corrupted", seed=0
     save(folder, params, df)
     return df
 
+# The seven peaks of the operands' spectrum (P7 in the paper). All swaps and removals use this fit.
 Q2_PERIODS = [100, 50, 10, 5, 10 / 3, 2.5, 2]
 
 
@@ -335,6 +361,7 @@ def run_corrupted_periods(model, data, folder="results/helix_patching_periods", 
         which = [row_of[a if position == "a" else b] for (a, b), _ in triples]
 
         def logits(point, vectors):
+            """Clean-answer logit of every corrupted prompt, in batches."""
             out = []
             for i in range(0, len(triples), batch):
                 v = None if vectors is None else vectors[which[i:i + batch]]
@@ -357,39 +384,47 @@ def run_corrupted_periods(model, data, folder="results/helix_patching_periods", 
 
 
 def circle_directions(C, kept, periods=Q2_PERIODS):
-    """Orthonormal directions (k, d) of the periods in `kept`, from a fit's C."""
+    """Orthonormal directions (k, d) of the circles in `kept`, from a fit's C.
+
+    periods: the periods C was fitted with, in order. A circle gives two directions, except T = 2,
+    which gives one (sin(pi n) = 0 for every n).
+    """
     rows = []
     for T in kept:
         j = periods.index(T)
-        rows += [1 + 2*j,2 + 2*j]                  # gap 1: the cos and sin rows of C for period j
+        rows += [1 + 2*j,2 + 2*j]                  # the cos and sin rows of period j
     U, S, Vt = np.linalg.svd(C[rows], full_matrices=False)
     return Vt[S > 1e-6 * S[0]]                # orthonormal; drops the zero row (sin of T = 2)
 
 
 def replace_along(x, source, D):
-    """x with its part along the directions D taken from `source`
-    (for the swap: the vector of a' at the same point)."""
+    """x with its part along the directions D taken from `source` (the vector of a' at the same
+    point, for a swap).
+    """
     return x - np.dot(np.dot(x - source, D.T), D)
 
 
 def shift(s_swap, s_clean, s_target):
-    """Per prompt: how far s_swap moved from s_clean towards s_target (0 = not, 1 = all the way).
-    Each argument: (n_prompts, n_features)."""
-    moved = s_swap - s_clean                        # gap 1: the move caused by the swap
-    wanted = s_target - s_clean                     # gap 2: the move to the target
-    return (moved * wanted).sum(axis=1) / (wanted * wanted).sum(axis=1)    # gap 3: |wanted|^2, per prompt
+    """Per prompt: how far a group moved from the clean run towards the target run
+    (0 = unchanged, 1 = as in the target run).
+
+    Each argument is (n_prompts, n_features), the group's activations at "=".
+    """
+    moved = s_swap - s_clean
+    wanted = s_target - s_clean
+    return (moved * wanted).sum(axis=1) / (wanted * wanted).sum(axis=1)
 
 
 def change(s_swap, s_clean):
-    """Per prompt: |s_swap - s_clean| / |s_clean| (as in 7.2)."""
+    """Per prompt: the relative change |s_swap - s_clean| / |s_clean|."""
     return np.linalg.norm(s_swap - s_clean, axis=1) / np.linalg.norm(s_clean, axis=1)
 
 
 def off_target(s_swap, s_clean, s_target):
-    """Per prompt: the movement not towards the target, |moved - shift * wanted| / |s_clean|.
+    """Per prompt: the movement away from the target direction, |moved - shift * wanted| / |s_clean|.
 
-    Movement that matches the real a' + b run does not count. If the target equals
-    the clean run (shift undefined), all movement counts.
+    Movement that matches the real a' + b run does not count. If the target equals the clean run
+    (shift undefined), all movement counts.
     """
     moved = s_swap - s_clean
     wanted = s_target - s_clean

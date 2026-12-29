@@ -1,0 +1,125 @@
+number,first run,rerun
+"patching share, 4 periods, a, min",0.690693663162996,0.7909257438129654
+"patching share, 4 periods, a, max",0.7413838348229682,0.8425490287822275
+"patching share, 5 periods, a, min",0.9417254676321041,0.9681466557883012
+"patching share, 5 periods, a, max",0.9799689338758366,0.9897452214240778
+"patching share, 7 periods, a, min",0.9479717198937884,0.973083252492351
+"patching share, 7 periods, a, max",0.9824226132599094,0.9937653937769227
+"held-out R2, 4: 100, 10, 5, 2, a",0.3197640246572302,0.40123574281161234
+"held-out R2, 5: 100, 50, 10, 5, 2, a",0.4400226230068577,0.4917281516375838
+"held-out R2, 7: all, a",0.43287326857431757,0.4877547995403329
+"patching share, 4 periods, b, min",0.6871988265582933,0.7881722596356748
+"patching share, 4 periods, b, max",0.7380987610479798,0.8281959858515057
+"patching share, 5 periods, b, min",0.9322559157699694,0.9662832046528731
+"patching share, 5 periods, b, max",0.9830755901597753,1.0028471779713017
+"patching share, 7 periods, b, min",0.9333678051958445,0.9728531816935254
+"patching share, 7 periods, b, max",0.9805142355752303,1.005920865341499
+"held-out R2, 4: 100, 10, 5, 2, b",0.3030641214090521,0.38571457946595217
+"held-out R2, 5: 100, 50, 10, 5, 2, b",0.41317896085535377,0.47369493501259413
+"held-out R2, 7: all, b",0.4180299634184352,0.4801253215879862
+"addition, fast swap of a: target answer (%)",86.95208970438328,86.44240570846075
+"addition, fast swap of a: median shift, units",0.9956029,0.9942696
+"addition, fast swap of a: median change, units",0.9475913,0.9486136
+"addition, fast swap of a: median shift, tens",0.6641541,0.6497153
+"addition, fast swap of a: median change, tens",0.29393685,0.29448026
+"addition, slow swap of a: target answer (%)",95.09018036072145,73.24649298597194
+"addition, slow swap of a: median shift, units",0.88154573,0.6112939500000001
+"addition, slow swap of a: median change, units",0.32714830500000003,0.26648608500000004
+"addition, slow swap of a: median shift, tens",0.9568559,0.837540595
+"addition, slow swap of a: median change, tens",1.02668485,0.904060875
+"addition, fast swap of b: target answer (%)",88.50102669404517,87.782340862423
+"addition, fast swap of b: median shift, units",0.99401675,0.9942952
+"addition, fast swap of b: median change, units",0.926837235,0.925464165
+"addition, fast swap of b: median shift, tens",0.684753,0.67454235
+"addition, fast swap of b: median change, tens",0.284868895,0.28296408
+"addition, slow swap of b: target answer (%)",96.19238476953907,76.65330661322646
+"addition, slow swap of b: median shift, units",0.8591646,0.6241959800000001
+"addition, slow swap of b: median change, units",0.323344035,0.25555376500000004
+"addition, slow swap of b: median shift, tens",0.9439530700000001,0.83868085
+"addition, slow swap of b: median change, tens",0.999301225,0.89129285
+"subtraction, fast swap of a: target answer (%)",89.29663608562691,88.48114169215087
+"subtraction, fast swap of a: median shift, units",0.9983579,0.99662554
+"subtraction, fast swap of a: median change, units",0.8978074,0.8969614
+"subtraction, fast swap of a: median shift, tens",0.6735324,0.65859777
+"subtraction, fast swap of a: median change, tens",0.30463722,0.30324343
+"subtraction, slow swap of a: target answer (%)",97.9633401221996,88.39103869653768
+"subtraction, slow swap of a: median shift, units",0.7550559800000001,0.6635496999999999
+"subtraction, slow swap of a: median change, units",0.214847455,0.210684355
+"subtraction, slow swap of a: median shift, tens",0.9454813200000001,0.880054465
+"subtraction, slow swap of a: median change, tens",0.986993985,0.93433897
+"subtraction, fast swap of b: target answer (%)",90.44193216855088,89.61973278520041
+"subtraction, fast swap of b: median shift, units",0.99477476,0.99503666
+"subtraction, fast swap of b: median change, units",1.0128089,1.0107656
+"subtraction, fast swap of b: median shift, tens",0.6573943,0.64822716
+"subtraction, fast swap of b: median change, tens",0.32941088,0.3288183
+"subtraction, slow swap of b: target answer (%)",93.44262295081968,94.56967213114754
+"subtraction, slow swap of b: median shift, units",0.729069205,0.7146329499999999
+"subtraction, slow swap of b: median change, units",0.262065455,0.265304435
+"subtraction, slow swap of b: median shift, tens",0.9395212749999999,0.927154225
+"subtraction, slow swap of b: median change, tens",1.0642831,1.0520920500000002
+"swap of 10, 5, 2 only, a: target answer (%)",86.13659531090724,85.62691131498471
+"removal of digit+2, a: units wrong (%)",83.28236493374108,82.77268093781855
+"removal of digit+2, a: tens wrong (%)",19.877675840978593,18.654434250764528
+"removal of slow, a: units wrong (%)",0.20387359836901123,0.0
+"removal of slow, a: tens wrong (%)",86.23853211009175,65.13761467889908
+"removal of period 100, a: units wrong (%)",0.0,0.10193679918450561
+"removal of period 100, a: tens wrong (%)",35.16819571865443,3.771661569826707
+"removal of period 50, a: units wrong (%)",0.10193679918450561,0.0
+"removal of period 50, a: tens wrong (%)",56.4729867482161,41.896024464831804
+"removal of period 10, a: units wrong (%)",15.392456676860347,12.7420998980632
+"removal of period 10, a: tens wrong (%)",6.320081549439347,4.485219164118247
+"removal of period 5, a: units wrong (%)",8.970438328236494,7.64525993883792
+"removal of period 5, a: tens wrong (%)",1.9367991845056065,1.1213047910295617
+"removal of period 3.33333, a: units wrong (%)",0.0,0.0
+"removal of period 3.33333, a: tens wrong (%)",0.0,0.0
+"removal of period 2.5, a: units wrong (%)",0.0,0.0
+"removal of period 2.5, a: tens wrong (%)",0.0,0.0
+"removal of period 2, a: units wrong (%)",19.367991845056064,18.55249745158002
+"removal of period 2, a: tens wrong (%)",1.1213047910295617,1.1213047910295617
+"slow circles and line, swap of a: target answer (%)",,97.59519038076152
+"slow circles and line, swap of a: median shift, units",,0.898308475
+"slow circles and line, swap of a: median shift, tens",,0.97019805
+"removal of slow circles and line, a: units wrong (%)",,0.0
+"removal of slow circles and line, a: tens wrong (%)",,88.27726809378186
+"carry flip, fast+2, a: tens follow (%)",55.834242093784084,53.10796074154853
+"carry flip, fast+2+50, a: tens follow (%)",96.18320610687023,98.03707742639041
+"carry flip, fast+2, a: nearest-number rule (%)",83.91959798994975,85.80402010050251
+"swap of 10, 5, 2 only, b: target answer (%)",88.50102669404517,88.19301848049281
+"removal of digit+2, b: units wrong (%)",79.97946611909651,80.80082135523614
+"removal of digit+2, b: tens wrong (%)",18.993839835728956,18.275154004106774
+"removal of slow, b: units wrong (%)",0.3080082135523614,0.0
+"removal of slow, b: tens wrong (%)",80.18480492813141,58.41889117043121
+"removal of period 100, b: units wrong (%)",0.0,0.0
+"removal of period 100, b: tens wrong (%)",37.16632443531827,2.97741273100616
+"removal of period 50, b: units wrong (%)",0.10266940451745381,0.3080082135523614
+"removal of period 50, b: tens wrong (%)",52.15605749486652,35.42094455852156
+"removal of period 10, b: units wrong (%)",13.552361396303903,12.525667351129362
+"removal of period 10, b: tens wrong (%)",6.981519507186857,6.570841889117044
+"removal of period 5, b: units wrong (%)",7.289527720739219,7.084188911704311
+"removal of period 5, b: tens wrong (%)",1.4373716632443532,1.2320328542094456
+"removal of period 3.33333, b: units wrong (%)",0.0,0.0
+"removal of period 3.33333, b: tens wrong (%)",0.0,0.0
+"removal of period 2.5, b: units wrong (%)",0.0,0.0
+"removal of period 2.5, b: tens wrong (%)",0.0,0.0
+"removal of period 2, b: units wrong (%)",20.123203285420946,19.301848049281315
+"removal of period 2, b: tens wrong (%)",1.0266940451745379,1.4373716632443532
+"slow circles and line, swap of b: target answer (%)",,98.49699398797596
+"slow circles and line, swap of b: median shift, units",,0.89397047
+"slow circles and line, swap of b: median shift, tens",,0.9611636699999999
+"removal of slow circles and line, b: units wrong (%)",,0.0
+"removal of slow circles and line, b: tens wrong (%)",,82.95687885010267
+"carry flip, fast+2, b: tens follow (%)",57.26970033296337,56.38179800221975
+"carry flip, fast+2+50, b: tens follow (%)",99.00110987791344,99.44506104328525
+"carry flip, fast+2, b: nearest-number rule (%)",87.92884371029224,87.80177890724269
+"max, a_remove_fast: other operand when the edited one is larger (%)",77.89046653144015,76.47058823529412
+"max, a_remove_fast: larger operand still chosen (n)",109.0,116.0
+"max, a_remove_fast: of these, wrong digit (n)",42.0,45.0
+"max, a_remove_slow: other operand when the edited one is larger (%)",78.70182555780933,54.361054766734284
+"max, a_remove_slow: larger operand still chosen (n)",105.0,225.0
+"max, a_remove_slow: of these, wrong digit (n)",3.0,2.0
+"max, b_remove_fast: other operand when the edited one is larger (%)",79.75951903807615,80.96192384769539
+"max, b_remove_fast: larger operand still chosen (n)",101.0,95.0
+"max, b_remove_fast: of these, wrong digit (n)",26.0,24.0
+"max, b_remove_slow: other operand when the edited one is larger (%)",79.55911823647295,42.48496993987976
+"max, b_remove_slow: larger operand still chosen (n)",102.0,287.0
+"max, b_remove_slow: of these, wrong digit (n)",0.0,0.0

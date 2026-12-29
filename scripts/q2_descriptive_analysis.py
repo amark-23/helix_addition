@@ -1,5 +1,6 @@
-"""Q2 descriptive runs (preregistration 9.8, 9.12): summary tables.
+"""Summary tables of the descriptive circle runs: single periods, single points, clamp, carry flips.
 
+Input: results/q2_descriptive/ (notebook 09).
 Output: printed tables and results/q2_analysis/descriptive_*.csv.
 """
 from pathlib import Path
@@ -17,15 +18,18 @@ pd.set_option("display.width", 220)
 
 
 def load(name, folder=DESC):
+    """One run of results/q2_descriptive."""
     return pd.read_csv(folder / f"{name.replace(' ', '_')}.csv")
 
 
 def mean(x):
+    """Mean of a column, ignoring NaN and infinite values."""
     x = np.asarray(x, float)
     return x[np.isfinite(x)].mean()
 
 
 def summarize(df):
+    """One row of means for one run."""
     row = {c: (mean(df[c]) if c in df else np.nan) for c in COLS}
     row.update({f"rate {o}": (df["outcome"] == o).mean() for o in "UMB"})
     row["n"] = len(df)

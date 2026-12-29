@@ -1,18 +1,16 @@
-"""Preregistration 7.3: attribution graphs, summarized per prompt.
+"""Attribution graphs, summarized per prompt. Descriptive only.
 
-For each graph (circuit-tracer `attribute`), two descriptive measures:
-- influence share: how much of the influence on the answer flows through each
-  group of nodes (the five supernode groups at "=", mostly active and unclear
-  features at "=", features at other positions, error nodes, token embeddings);
-- edges between the two primary groups: for each pair of groups (source,
-  target), the average share of a target feature's direct input that comes
-  from the source group.
-Exploratory (not preregistered): the unclear share split further by the exact
-kinds of scripts/exact_kinds.py (unclear features that fire mostly on one exact
-operand value, sum or difference). These columns are parts of "influence
-unclear", so they are not counted in the shares that sum to 1.
-Node order in a circuit-tracer graph: [features, errors (layer x position),
-token embeddings, logits]; rows are targets, columns are sources.
+For each graph (circuit-tracer `attribute`), two measures:
+- influence share: how much of the influence on the answer flows through each group of nodes
+  (the five supernodes at "=", mostly active and unclear features at "=", features at other
+  positions, error nodes, token embeddings);
+- edges between the last-digit and magnitude supernodes: for each (source, target) pair, the
+  average share of a target feature's direct input that comes from the source group.
+The unclear share is also split by the exact kinds of scripts/exact_kinds.py. Those columns are
+parts of "influence unclear", so they are not counted in the shares that sum to 1.
+
+Node order in a circuit-tracer graph: features, errors (layer x position), token embeddings,
+logits. Rows are targets, columns are sources.
 """
 import pandas as pd
 
@@ -74,7 +72,7 @@ def summarize(graph, categories, exact=None):
     # the same columns for every graph (so rows can be appended to one CSV)
     row = {"replacement_score": replacement, "completeness_score": completeness, "n_feature_nodes": n_feat}
     row.update({f"influence {c}": float(share.get(c, 0.0)) for c in CATEGORIES})
-    if exact is not None:   # exploratory, parts of "influence unclear"
+    if exact is not None:   # parts of "influence unclear"
         part = pd.Series(influence[:n_feat].numpy(), index=node_exact).groupby(level=0).sum() / float(influence.sum())
         row.update({f"unclear part: {k}": float(part.get(k, 0.0)) for k in EXACT_KINDS})
 

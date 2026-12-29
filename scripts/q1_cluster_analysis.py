@@ -12,6 +12,7 @@ from helixadd.q1 import CLUSTER_FOLDER, CLUSTER_GROUPS, N_RANDOM, file_name
 
 
 def share(df, *outcomes):
+    """Share of prompts whose outcome is one of `outcomes`."""
     return df["outcome"].isin(outcomes).mean()
 
 

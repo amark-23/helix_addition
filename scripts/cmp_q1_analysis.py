@@ -17,6 +17,7 @@ GAPS = [0, 5, 10, 20, 40, 99]
 
 
 def save(df, name, params):
+    """Save one table with its parameters under OUT/name."""
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
     df.to_csv(d / "data.csv")
@@ -25,6 +26,7 @@ def save(df, name, params):
 
 
 def summary(d):
+    """Outcome shares of one run (percent), and how often the answer is the other operand."""
     changed = d["outcome"] != "N"
     same = d["same tens"]
     r = {k: (d["outcome"] == k).mean() * 100 for k in "NUMBX"}

@@ -1,6 +1,6 @@
-"""Q1 results: the decision rules of preregistration section 7, applied as written.
+"""Q1 results for the labeled supernodes: the pathway test, the internal test and the carry split.
 
-Output: printed report and tables in results/q1_analysis/.
+Input: results/q1_runs/ (notebook 03). Output: printed report and tables in results/q1_analysis/.
 """
 from pathlib import Path
 
@@ -28,7 +28,7 @@ for rule_name, strict in [("lenient (primary)", False), ("strict (sensitivity)",
     drops = pd.Series({g: A.logit_drop(df, g) for g in real[1:]}, name="mean logit drop")
     print(f"\nmean drop in the correct answer's logit:\n{drops.round(2).to_string()}")
 
-    # 7.1 primary rule (and the same rule for the robustness variants, 4.2)
+    # the pathway test, for the supernodes and their variants
     rows = [A.primary_rule(df, g, "last digit") for g in
             ["last digit", "last digit without max-min mod 10", "relaxed last digit"]]
     rows += [A.primary_rule(df, g, "magnitude") for g in
@@ -43,14 +43,14 @@ for rule_name, strict in [("lenient (primary)", False), ("strict (sensitivity)",
 
     if strict:
         continue
-    # 7.2 internal separation
+    # does switching off one supernode change the other one's activation?
     internal = pd.DataFrame([A.internal_rule(df, "last digit", "magnitude"),
                              A.internal_rule(df, "magnitude", "last digit")])
     internal.to_csv(OUT / "internal.csv", index=False)
     print(f"\n7.2 internal separation:\n{internal.round(3).to_string(index=False)}")
     print(f"SECONDARY RULE: {'PASS' if internal['passes'].all() else 'FAIL'}")
 
-    # 7.4 carry prediction
+    # both digits changed, on prompts with and without a carry
     ld = df[df["run"] == "last digit"]
     b_carry, b_nocarry = (ld[ld["carry"]]["outcome"] == "B").mean(), (ld[~ld["carry"]]["outcome"] == "B").mean()
     rng = np.random.default_rng(0)

@@ -1,4 +1,4 @@
-"""Q1 analysis: the decision rules of preregistration section 7, applied as written."""
+"""Q1 analysis: outcome rates, the pathway test against random groups, and the internal test."""
 from pathlib import Path
 
 import numpy as np
@@ -12,8 +12,11 @@ RUNS = Path("results/q1_runs/runs")
 
 
 def load_runs(names=None, strict=False):
-    """All runs as one table with a 'run' column. strict=True re-reads every
-    answer with the strict rule (section 5, sensitivity check)."""
+    """All runs as one table with a "run" column.
+
+    names: runs to load (default: the whole plan). strict: read every answer again with
+    readout.parse_answer_strict, as a sensitivity check.
+    """
     names = list(q1.plan()) if names is None else names
     parts = []
     for name in names:
@@ -37,6 +40,7 @@ def rates(df, subset="all"):
 
 
 def random_names(group):
+    """Names of the random groups drawn for `group`."""
     return [f"random | {group} | {k:03d}" for k in range(q1.N_RANDOM)]
 
 
@@ -49,8 +53,12 @@ def bootstrap_rate(df, cat, n=1000, seed=0):
 
 
 def primary_rule(df, group, kind):
-    """Section 7.1. kind 'last digit': no-carry prompts, U above random p95 and M
-    at most random p95. kind 'magnitude': all prompts, M above p95, U at most p95."""
+    """The pathway test for one group against its random groups.
+
+    kind "last digit": on prompts without a carry, U above the random 95th percentile and M at
+    most the random 95th percentile. kind "magnitude": on all prompts, the same with M and U
+    swapped. Returns a dict with both rates, their intervals, both thresholds and the verdict.
+    """
     subset = "no-carry" if kind == "last digit" else "all"
     effect, other = ("U", "M") if kind == "last digit" else ("M", "U")
     r = rates(df[df["run"].isin([group] + random_names(group))], subset)
@@ -70,7 +78,9 @@ def primary_rule(df, group, kind):
 
 
 def internal_change(df, run, watched):
-    """Section 7.2: mean over prompts of |S_after - S_before| / S_before for a watched group."""
+    """Mean over prompts of |S_after - S_before| / S_before, where S is the summed activation of
+    the watched group at "=" and `run` is the run compared with the clean one.
+    """
     col = f"S {watched}"
     before = df[df["run"] == "clean"].set_index(["a", "b"])[col]
     after = df[df["run"] == run].set_index(["a", "b"])[col]
@@ -78,6 +88,10 @@ def internal_change(df, run, watched):
 
 
 def internal_rule(df, group, watched):
+    """Does switching off `group` change the watched group more than its random groups do?
+
+    Passes if the change is at most the random 95th percentile.
+    """
     real = internal_change(df, group, watched)
     rand = [internal_change(df, r, watched) for r in random_names(group)]
     p95 = np.percentile(rand, 95)

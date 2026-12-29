@@ -1,4 +1,4 @@
-"""The numbers of the paper that use the helix fit: first run against results/rerun/ (notebook 31).
+"""The numbers of the paper that use the helix fit, from results/ and from results/rerun/ (notebook 31).
 
 Output: printed table and results/rerun/summary.csv.
 """
@@ -23,18 +23,22 @@ def add(what, f):
 
 
 def runs(name):
+    """Loader of one run, given the results root."""
     return lambda root: pd.read_csv(root / name)
 
 
 def share(name, test):
+    """Percentage of prompts of one run that pass `test`."""
     return lambda root: 100 * test(pd.read_csv(root / name)).mean()
 
 
 def wrong(kind):
+    """Test: the units ("U") or the tens ("M") are wrong, alone or together."""
     return lambda d: d["outcome"].isin([kind, "B"])
 
 
 def followed(d):
+    """Test: the tens are those of the target prompt."""
     return d["pred"] // 10 == (d["a2"] + d["b2"]) // 10
 
 
@@ -48,6 +52,7 @@ def nearest(root, p):
 
 
 def patch(root, p, periods, stat):
+    """Smallest or largest patching share over the points, for one operand and period set."""
     d = pd.read_csv(root / "helix_patching_periods/data.csv").query("position == @p")
     t = d.pivot_table(index="point", columns="method", values="logit difference")
     return getattr(t[periods] / t["layer patch"], stat)()
@@ -77,6 +82,13 @@ for p in "ab":
         f = f"q2_posthoc/runs/{p}_remove_{k.replace(' ', '_')}.csv"
         add(f"removal of {k}, {p}: units wrong (%)", share(f, wrong("U")))
         add(f"removal of {k}, {p}: tens wrong (%)", share(f, wrong("M")))
+    f = f"q2_slow_line/runs/{p}_swap_slow+line.csv"
+    add(f"slow circles and line, swap of {p}: target answer (%)", share(f, lambda d: d["predicted"]))
+    for g in ["units", "tens"]:
+        add(f"slow circles and line, swap of {p}: median shift, {g}", lambda r: runs(f)(r)[f"shift {g}"].median())
+    f = f"q2_slow_line/runs/{p}_remove_slow+line.csv"
+    add(f"removal of slow circles and line, {p}: units wrong (%)", share(f, wrong("U")))
+    add(f"removal of slow circles and line, {p}: tens wrong (%)", share(f, wrong("M")))
     for k in ["fast+2", "fast+2+50"]:
         add(f"carry flip, {k}, {p}: tens follow (%)", share(f"q2_carry/runs/{p}_carry_flip_{k}.csv", followed))
     add(f"carry flip, fast+2, {p}: nearest-number rule (%)", lambda r: nearest(r, p))

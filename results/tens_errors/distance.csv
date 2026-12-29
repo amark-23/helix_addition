@@ -1,0 +1,8 @@
+run,tens changed,within 5,tens moved by more than one
+"addition, last-digit supernode, zero",205,0.8097560975609757,0
+"addition, units cluster, zero",207,0.927536231884058,1
+"addition, units cluster, mean",137,0.9343065693430657,2
+"addition, fast circles of a removed",183,0.8743169398907104,4
+"addition, fast circles of b removed",178,0.848314606741573,3
+"subtraction, units cluster, zero",153,0.9803921568627451,0
+"subtraction, units cluster, mean",84,0.9523809523809523,0

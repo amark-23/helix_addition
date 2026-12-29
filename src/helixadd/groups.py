@@ -1,8 +1,7 @@
-"""The feature groups that Q1 switches off (preregistration 4.1, 4.2, 6, 8.2).
+"""Feature groups: supernodes of labeled features, and layer-matched random groups.
 
 A group is a DataFrame with one row per feature (columns layer, feature).
-intervene.by_layer(group["layer"], group["feature"]) turns it into the form
-the hooks need.
+intervene.by_layer(group["layer"], group["feature"]) turns it into the form the hooks need.
 """
 import numpy as np
 import pandas as pd
@@ -11,6 +10,7 @@ LABELS = "results/feature_labels/data.csv"
 
 
 def load_labels(path=LABELS):
+    """The final feature labels, one row per scored feature."""
     return pd.read_csv(path)
 
 
@@ -22,8 +22,11 @@ def supernode(labels, family):
 
 
 def random_group(labels, group, seed):
-    """A random group matched on layer to `group`: the same number of features
-    in every layer, drawn from the non-dense features, never from `group` itself."""
+    """A random group with the same number of features as `group` in every layer.
+
+    Drawn from the scored features that are not mostly active, never from `group` itself. Fails if
+    a layer has too few candidates (see random_near).
+    """
     rng = np.random.default_rng(seed)
     pool = labels[labels["role"] != "mostly active"][["layer", "feature"]]
     in_group = pool.merge(group, how="left", indicator=True)["_merge"] == "both"
@@ -33,15 +36,15 @@ def random_group(labels, group, seed):
     for layer, n in group["layer"].value_counts().sort_index().items():
         candidates = pool[pool["layer"] == layer]
         assert n <= len(candidates), f"layer {layer}: group has {n} features, pool only {len(candidates)}"
-        # GAP: pick n different rows of `candidates` at random, using rng, and append them to parts
         sampled = candidates.sample(n=n, random_state=rng)
         parts.append(sampled)
     return pd.concat(parts).reset_index(drop=True)
 
 
 def random_near(labels, group, seed):
-    """Like random_group (layer-matched, non-dense, never from the group), except that
-    when a layer has too few candidates, the missing features come from the nearest layer with spare ones."""
+    """Like random_group, but when a layer has too few candidates the missing features come from
+    the nearest layer that has spare ones.
+    """
     rng = np.random.default_rng(seed)
     pool = labels[labels["role"] != "mostly active"][["layer", "feature"]]
     pool = pool[(pool.merge(group, how="left", indicator=True)["_merge"] == "left_only").to_numpy()]

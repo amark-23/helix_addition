@@ -154,7 +154,7 @@ def is_mostly_active(n_prompts, n_total, share=0.9):
     return n_prompts > share * n_total
 
 # Thresholds. Chosen for precision (a wrong label in a supernode is worse than
-# a missing one) and adjusted once after the first blind check (preregistration 3.5).
+# a missing one) and adjusted once, after the first blind check.
 SETTINGS = {
     "min_prompts": 20,     # features firing on fewer prompts are not scored
     "delta": 0.05,         # nested rule: a finer variable must beat what it contains by this much

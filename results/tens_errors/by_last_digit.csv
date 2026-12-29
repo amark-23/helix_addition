@@ -1,0 +1,43 @@
+run,carry or borrow,last digit of the answer,prompts,tens up,tens down
+"addition, last-digit supernode, zero",False,0-2,48,0.0,0.0
+"addition, last-digit supernode, zero",False,3-6,200,0.01,0.0
+"addition, last-digit supernode, zero",False,7-9,250,0.28,0.0
+"addition, last-digit supernode, zero",True,0-2,255,0.0,0.3176470588235294
+"addition, last-digit supernode, zero",True,3-6,209,0.06698564593301436,0.07177033492822966
+"addition, last-digit supernode, zero",True,7-9,36,0.6388888888888888,0.0
+"addition, units cluster, zero",False,0-2,48,0.0,0.0
+"addition, units cluster, zero",False,3-6,200,0.07,0.0
+"addition, units cluster, zero",False,7-9,250,0.44,0.0
+"addition, units cluster, zero",True,0-2,255,0.0,0.1568627450980392
+"addition, units cluster, zero",True,3-6,209,0.08133971291866028,0.028708133971291867
+"addition, units cluster, zero",True,7-9,36,0.5555555555555556,0.0
+"addition, units cluster, mean",False,0-2,48,0.0,0.0
+"addition, units cluster, mean",False,3-6,200,0.025,0.0
+"addition, units cluster, mean",False,7-9,250,0.308,0.0
+"addition, units cluster, mean",True,0-2,255,0.0,0.16862745098039217
+"addition, units cluster, mean",True,3-6,209,0.014354066985645933,0.014354066985645933
+"addition, units cluster, mean",True,7-9,36,0.16666666666666666,0.0
+"addition, fast circles of a removed",False,0-2,48,0.0,0.10416666666666667
+"addition, fast circles of a removed",False,3-6,200,0.03,0.005
+"addition, fast circles of a removed",False,7-9,239,0.3138075313807531,0.0
+"addition, fast circles of a removed",True,0-2,249,0.0,0.3092369477911647
+"addition, fast circles of a removed",True,3-6,209,0.004784688995215311,0.06698564593301436
+"addition, fast circles of a removed",True,7-9,36,0.08333333333333333,0.027777777777777776
+"addition, fast circles of b removed",False,0-2,48,0.0,0.0625
+"addition, fast circles of b removed",False,3-6,200,0.04,0.01
+"addition, fast circles of b removed",False,7-9,243,0.2962962962962963,0.0
+"addition, fast circles of b removed",True,0-2,238,0.0,0.25630252100840334
+"addition, fast circles of b removed",True,3-6,209,0.04784688995215311,0.06698564593301436
+"addition, fast circles of b removed",True,7-9,36,0.2222222222222222,0.0
+"subtraction, units cluster, zero",False,0-2,247,0.0,0.17813765182186234
+"subtraction, units cluster, zero",False,3-6,201,0.0,0.03482587064676617
+"subtraction, units cluster, zero",False,7-9,52,0.2692307692307692,0.0
+"subtraction, units cluster, zero",True,0-2,33,0.0,0.15151515151515152
+"subtraction, units cluster, zero",True,3-6,208,0.03365384615384615,0.009615384615384616
+"subtraction, units cluster, zero",True,7-9,259,0.2857142857142857,0.0
+"subtraction, units cluster, mean",False,0-2,247,0.0,0.0931174089068826
+"subtraction, units cluster, mean",False,3-6,201,0.0,0.0
+"subtraction, units cluster, mean",False,7-9,52,0.038461538461538464,0.0
+"subtraction, units cluster, mean",True,0-2,33,0.0,0.0
+"subtraction, units cluster, mean",True,3-6,208,0.0,0.0
+"subtraction, units cluster, mean",True,7-9,259,0.2277992277992278,0.0

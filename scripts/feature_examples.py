@@ -1,4 +1,4 @@
-"""Six labeled example features at "=", for slides: three last-digit, three tens.
+"""Six labeled example features at "=": three last-digit, three tens (Fig. 4 of the paper).
 
 Output: figures/feature_examples.png
 """

@@ -8,6 +8,7 @@ SEED = 0
 
 
 def number_token_ids(model):
+    """Token ids of the numbers 0-999."""
     return [model.tokenizer.convert_tokens_to_ids(str(n)) for n in NUMBERS]
 
 
@@ -25,6 +26,9 @@ def decoder_logits(model, layer, features):
 
 
 def run(model, folder="results/mod100_logits"):
+    """Logits of the number tokens for every mod 100 feature and for N_RANDOM unclear features of
+    layer 15 (needs the GPU). Saved to `folder`; returns the same arrays.
+    """
     import json
     from pathlib import Path
 

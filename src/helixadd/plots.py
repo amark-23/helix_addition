@@ -1,3 +1,4 @@
+"""Operand plots: a feature's activation at "=" for every a and b."""
 import numpy as np
 
 from helixadd.scoring import N_FEATURES
@@ -14,6 +15,7 @@ def operand_grid(data, layer, feature):
 
 
 def draw(ax, grid, title):
+    """Draw one operand plot on an axis (b to the right, a upwards)."""
     ax.imshow(grid, origin="lower", cmap="viridis")
     ax.set_title(title, fontsize=8)
     ax.set_xticks([0, 50, 99])

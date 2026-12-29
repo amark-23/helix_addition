@@ -20,6 +20,7 @@ BINS = {"gap": [0, 5, 10, 20, 40, 99], "max": [-1, 19, 39, 59, 79, 99]}
 
 
 def save(df, name, params):
+    """Save one table with its parameters under OUT/name."""
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
     df.to_csv(d / "data.csv")
@@ -28,6 +29,7 @@ def save(df, name, params):
 
 
 def summary(d, op):
+    """Shares of changed answers in one run (percent). op: the edited operand, or None for the clean run."""
     changed = d["outcome"] != "N"
     other = d["other operand"]
     r = {"changed": changed.mean() * 100, "other operand": other.mean() * 100,

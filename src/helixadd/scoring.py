@@ -1,25 +1,23 @@
-"""How well a variable explains a feature: R^2 of group means (eta squared).
+"""How much of a feature's variance a variable accounts for: R^2 of the group means (eta squared).
 
-Every function here computes R^2 = 1 - SS_within / SS_tot for some way of
-grouping the prompts. r2_groups is the plain definition (one feature, one
-grouping); the others compute the same thing for every feature at once and are
-tested against it (tests/test_labels.py).
+Every function computes R^2 = 1 - SS_within / SS_total for some way of grouping the prompts.
+r2_groups is the plain definition (one feature, one grouping). The others compute the same
+quantity for every feature at once.
 """
 import numpy as np
 
 
 def r2_groups(x, groups):
-    """Fraction of the variance of x explained by the group means (eta squared).
+    """Share of the variance of x accounted for by the group means.
 
     x: activations, one per prompt. groups: group number of each prompt.
-    R^2 = 1 - SS_within / SS_tot.
     """
-    total =    ((x - x.mean())**2).sum()       # SS_tot = Σ (xᵢ − x̄)²
+    total =    ((x - x.mean())**2).sum()
     inside = 0.0
     for g in np.unique(groups):
-        v = x[groups == g]                     #activations in group g
-        inside += ((v - v.mean())**2).sum()    # Σ over group g of (xᵢ − x̄_g)²
-    return 1-inside/total                      # R² = 1 − SS_within / SS_tot
+        v = x[groups == g]
+        inside += ((v - v.mean())**2).sum()
+    return 1-inside/total
 
 
 N_FEATURES = 131072   # transcoder features per layer
@@ -89,11 +87,10 @@ RANGE_LENGTHS = (5, 10, 20, 40)
 
 
 def range_r2(X, values, lengths=RANGE_LENGTHS):
-    """Best "value in [lo, lo + L)" split for every feature (Nikankin-style ranges).
+    """Best split of the form "value in [lo, lo + L)" for every feature.
 
-    Tries every start lo and every length L, each as a 2-group variable
-    (inside the range / outside). Returns, per feature, the best R^2 and the
-    lo and L that achieved it. Same R^2 as r2_groups on the 2 groups.
+    Tries every start lo and every length L, each as a two-group variable (inside or outside the
+    range). Returns, per feature, the best R^2 and the lo and L that gave it.
     """
     N = len(values)
     mean = X.mean(axis=0)

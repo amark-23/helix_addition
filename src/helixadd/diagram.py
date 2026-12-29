@@ -1,4 +1,8 @@
-"""Path diagram for one prompt: kept graph nodes grouped into boxes, edges summed between boxes."""
+"""Path diagrams for single prompts: the nodes of a pruned attribution graph grouped into boxes.
+
+box_of and box_edges build the coarse diagram (scripts/path_diagram.py). The rest builds the
+finer one (scripts/path_diagram_fine.py), with boxes named after the property a feature tracks.
+"""
 import numpy as np
 import pandas as pd
 
@@ -17,7 +21,6 @@ def box_of(node, categories):
         if node["pos"] == B_POS:
             return "b token"
         return "other tokens"
-    # from here on, the node is a feature
     if node["pos"] == A_POS:
         return "features on a"
     if node["pos"] == B_POS:
@@ -36,13 +39,13 @@ def box_edges(folder, categories):
     edges["source box"] = nodes.loc[edges["source"], "box"].values
     edges["target box"] = nodes.loc[edges["target"], "box"].values
 
-    edges = edges[edges["source box"] != edges["target box"]]   # drop arrows from a box to itself
+    edges = edges[edges["source box"] != edges["target box"]]   # no arrows from a box to itself
     return edges.groupby(["source box", "target box"])["weight"].sum().reset_index()
 
 
 # ---- finer boxes, as in Anthropic's diagrams ----
 
-# boxes at "=": by the variable a feature tracks best (final labels), whatever its family
+# Box of a feature at "=", from the variable it tracks best (final labels), whatever its family.
 EQ_BOX_OF_VARIABLE = {
     "units (a, b)": "units of a, b", "min mod 10": "smaller ends in", "max mod 10": "larger ends in",
     "sum mod 10": "sum ends in", "tens (a, b)": "tens of a, b", "tens separate": "tens of a, b",
@@ -122,6 +125,7 @@ def operand_feature_acts(model, feats, position, batch=50):
             idx = torch.tensor([f for _, f in items], device=model.cfg.device)
 
             def read(x, hook, layer=layer, idx=idx):
+                """Store the watched features' activations on the operand's token."""
                 store[layer] = model.transcoders.encode_layer(x[:, pos, :], layer)[:, idx].float().cpu().numpy()
                 return x
 

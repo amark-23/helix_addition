@@ -7,5 +7,8 @@ __pycache__/
 # viewer files for notebook 05 (70 MB each; notebook 05 rebuilds them)
 results/path_diagram/viewer/
 
+# over the 100 MB limit of GitHub (rebuilt by notebook 23)
+results/eq_resid/data.npz
+
 # kept locally, not published
 preregistration.md
