@@ -49,8 +49,8 @@ def overview():
     box(1, 11, 10, 8, "operands\n$a$, $b$\n(own tokens)", GREY, True)
     box(19, 19, 17, 8, "fast circles\n$T = 10, 5, 2$", UNITS)
     box(19, 3, 17, 8, "slow circles\n$T = 100, 50$", TENS)
-    box(44, 19, 19, 8, "units pathway\nat \"=\", L8--14", UNITS, True)
-    box(44, 3, 19, 8, "tens pathway\nat \"=\", L8--14", TENS, True)
+    box(44, 19, 19, 8, "units pathway\nat \"=\"\nL11–15", UNITS, True)
+    box(44, 3, 19, 8, "tens pathway\nat \"=\"\nmostly L8–14", TENS, True)
     box(71, 11, 13, 8, "answer helix\n$h(a+b)$ at \"=\"\nafter L14", GREY, True)
     box(90, 11, 9, 8, "answer\ntoken", GREY)
     arrow(11.5, 16, 18.5, 23); arrow(11.5, 14, 18.5, 7)
@@ -58,7 +58,7 @@ def overview():
     arrow(63.5, 23, 70.5, 17, UNITS); arrow(63.5, 7, 70.5, 13, TENS)
     arrow(84.5, 15, 89.5, 15)
     arrow(53.5, 18.5, 53.5, 11.5, "#444444", ls="--")
-    ax.text(54.5, 15, "carry", fontsize=7, va="center")
+    ax.text(54.5, 15, "units\ninformation", fontsize=7, va="center")
     ax.text(40, 28.7, "reads", fontsize=7, ha="center", color="#444444")
     ax.text(67, 28.7, "writes", fontsize=7, ha="center", color="#444444")
     save(fig, "overview")
@@ -68,7 +68,7 @@ def overview():
 def circles():
     X = np.load("results/number_acts/data.npz")["a"]
     point = 11                                         # after layer 10
-    mean, C = fit(np.arange(100), X[point], Q2_PERIODS)
+    C = fit(np.arange(100), X[point], Q2_PERIODS)[1]
     n = np.arange(100)
     periods = [100, 50, 10, 5, 2]
     fig, axes = plt.subplots(1, 5, figsize=(WIDE, 1.65))
@@ -81,7 +81,7 @@ def circles():
         cmap = "tab10" if T <= 10 else "viridis"
         ax.scatter(Z[:, 0], Z[:, 1], c=color, cmap=cmap, s=7, vmin=0, vmax=(9 if T <= 10 else 99))
         ax.set_title(f"$T = {T}$"); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("equal", "datalim")
-    fig.suptitle("Numbers 0--99 on the circle planes of the fit (operand $a$, after layer 10; colour: "
+    fig.suptitle("Numbers 0–99 on the circle planes of the fit (operand $a$, after layer 10; colour: "
                  "$n$ mod $T$ for $T \\leq 10$, $n$ otherwise)", fontsize=7, y=0.02)
     save(fig, "circles")
 

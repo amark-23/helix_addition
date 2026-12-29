@@ -4,7 +4,7 @@ For each period set, operand and point: fit the helix on 80 numbers
 (helixadd.helix.fit), predict the other 20, and record the share of their
 variance explained. 10 random splits per point.
 
-Output: results/period_sets/data.csv, params.json.
+Output: results/rerun/period_sets/data.csv, params.json.
 """
 import json
 from pathlib import Path
@@ -33,13 +33,13 @@ for name, periods in SETS.items():
             for split in range(N_SPLITS):
                 order = rng.permutation(100)
                 train, test = order[:N_TRAIN], order[N_TRAIN:]
-                mean, C = fit(train, X[train], periods)
-                error = X[test] - predict(test, mean, C, periods)
+                offset, C = fit(train, X[train], periods)
+                error = X[test] - predict(test, offset, C, periods)
                 spread = X[test] - X[test].mean(axis=0)
                 rows.append({"set": name, "position": position, "point": point, "split": split,
                              "explained": 1 - (error ** 2).sum() / (spread ** 2).sum()})
 
-folder = Path("results/period_sets")
+folder = Path("results/rerun/period_sets")
 folder.mkdir(parents=True, exist_ok=True)
 df = pd.DataFrame(rows)
 df.to_csv(folder / "data.csv", index=False)

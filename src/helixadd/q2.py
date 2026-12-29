@@ -43,13 +43,13 @@ def point_directions(data, position):
     out = []
     for i in POINTS:
         X = data[position][i]
-        mean, C = fit(np.arange(100), X, Q2_PERIODS)
+        C = fit(np.arange(100), X, Q2_PERIODS)[1]
         digit = circle_directions(C, GROUPS["digit"])
         slow = circle_directions(C, GROUPS["slow"])
         overlap = float((np.linalg.svd(digit @ slow.T, compute_uv=False) ** 2).max())
         if overlap > MAX_OVERLAP:
             slow = orthonormal(slow - slow @ digit.T @ digit)
-        span = orthonormal(X - mean)
+        span = orthonormal(X - X.mean(axis=0))
         both = orthonormal(np.vstack([digit, slow]))      # digit and slow need not be orthogonal
         rest = orthonormal(span - span @ both.T @ both)
         out.append({"digit": digit, "slow": slow, "rest": rest, "X": X, "overlap": overlap})
@@ -519,9 +519,9 @@ def posthoc_plan():
     return runs
 
 
-def run_posthoc(model, data, pairs, seed=0, folder=POSTHOC_FOLDER):
+def run_posthoc(model, data, pairs, seed=0, folder=POSTHOC_FOLDER, only=None):
     """Every run of posthoc_plan(), skipping the ones already saved. Logits of the clean and
-    the target answer are saved in every run."""
+    the target answer are saved in every run. only: names of the runs to do (default: all)."""
     import json
 
     from helixadd.groups import load_labels, supernode
@@ -542,7 +542,7 @@ def run_posthoc(model, data, pairs, seed=0, folder=POSTHOC_FOLDER):
     cache = {}
     for name, pos, ps, kind, detail in posthoc_plan():
         f = folder / "runs" / f"{name.replace(' ', '_')}.csv"
-        if f.exists():
+        if f.exists() or (only is not None and name not in only):
             continue
         if pos not in cache:
             dirs = point_directions(data, pos)
@@ -601,10 +601,10 @@ def run_posthoc(model, data, pairs, seed=0, folder=POSTHOC_FOLDER):
 CARRY_FOLDER = Path("results/q2_carry")
 
 
-def run_carry_check(model, data, pairs, seed=0, folder=CARRY_FOLDER):
+def run_carry_check(model, data, pairs, seed=0, folder=CARRY_FOLDER, only=None):
     """Carry-flip swaps with growing parts of the helix: fast + T = 2, + T = 50, + T = 100,
     all circles, and the whole vector. If the tens follow the new carry only once the slow
-    circles are swapped too, the tens read the carry from the slow circles."""
+    circles are swapped too, the tens read the carry from the slow circles. only: labels of the parts to do."""
     import json
 
     from helixadd.groups import load_labels, supernode
@@ -628,7 +628,7 @@ def run_carry_check(model, data, pairs, seed=0, folder=CARRY_FOLDER):
         ref = None
         for label, kept in parts:
             f = folder / "runs" / f"{pos}_carry_flip_{label.replace(' ', '_')}.csv"
-            if f.exists():
+            if f.exists() or (only is not None and label not in only):
                 continue
             if ref is None:
                 ref = reference(model, quads, watch)

@@ -90,17 +90,21 @@ def basis(numbers, periods=PERIODS):
 
 
 
+def fit_columns(B, X):
+    """Least squares with an intercept: X ≈ offset + B @ C. Returns (offset, C)."""
+    mean_B, mean_X = B.mean(axis=0), X.mean(axis=0)
+    C = np.linalg.lstsq(B - mean_B, X - mean_X, rcond=None)[0]
+    return mean_X - mean_B @ C, C
+
+
 def fit(numbers, X, periods=PERIODS):
-    """Fit X ≈ mean + basis(numbers) @ C. Returns (mean, C)."""
-    mean = np.mean(X, axis=0)                                       # gap 4: the average vector over these numbers
-    B = basis(numbers, periods)
-    C = np.linalg.lstsq(B, X - mean, rcond=None)[0]       # gap 5: what B @ C should match
-    return mean, C
+    """Fit X ≈ offset + basis(numbers) @ C. Returns (offset, C)."""
+    return fit_columns(basis(numbers, periods), X)
 
 
-def predict(numbers, mean, C, periods=PERIODS):
+def predict(numbers, offset, C, periods=PERIODS):
     """The helix vectors for these numbers."""
-    return mean + basis(numbers, periods) @ C                                       # gap 6
+    return offset + basis(numbers, periods) @ C                                       # gap 6
 
 
 
@@ -164,8 +168,8 @@ def replacement(method, X, train, test, periods=PERIODS):
         V = np.linalg.svd(X[train] - mean, full_matrices=False)[2][:9]
         return mean + (X[test] - mean) @ V.T @ V
     columns = {"helix": slice(None), "line only": slice(0, 1), "circles only": slice(1, None)}[method]
-    C = np.linalg.lstsq(basis(train, periods)[:, columns], X[train] - mean, rcond=None)[0]
-    return mean + basis(test, periods)[:, columns] @ C
+    offset, C = fit_columns(basis(train, periods)[:, columns], X[train])
+    return offset + basis(test, periods)[:, columns] @ C
 
 
 def patching_pairs(position, test, seed=0):
